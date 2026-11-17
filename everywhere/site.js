@@ -132,4 +132,11 @@
   }
   // some sites settle their theme after load
   addEventListener('load', apply, { once: true });
+
+  // publish the current path on <html data-ht-path> so skins can mark the
+  // active nav item on sites that don't flag it themselves (single-page apps)
+  const setPath = () => { root.dataset.htPath = location.pathname; };
+  setPath();
+  if (window.navigation) navigation.addEventListener('currententrychange', setPath);
+  addEventListener('popstate', setPath);
 })();

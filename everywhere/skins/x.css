@@ -1,1 +1,97 @@
-/* Nothing skin: x. Scoped to html.ht-skin-x (see core.css for tokens). */
+/* =====================================================================
+   Nothing skin: X
+   Hooks onto X's data-testid attributes, roles and <time>; follows X's own
+   theme (Lights out / Dim go to Nothing black, Default to Nothing paper).
+   site.js publishes the current path as html[data-ht-path] so the active
+   nav item can be marked.
+   ===================================================================== */
+
+/* ---------- type (icons are SVG; the font swap is safe) ---------- */
+html.ht-skin-x body,
+html.ht-skin-x body *:not(code, pre) { font-family: var(--n-sans) !important; }
+html.ht-skin-x :is(article time, [data-testid="User-Name"] a[tabindex="-1"] span, [role="tab"] span, [data-testid="trend"] > div > div:first-child span) {
+  font-family: var(--n-mono) !important;
+  font-size: 12px !important;
+  letter-spacing: .04em !important;
+}
+html.ht-skin-x [role="tab"] span { text-transform: uppercase !important; letter-spacing: .1em !important; font-size: 12px !important; }
+/* engagement counts in dot matrix */
+html.ht-skin-x :is([data-testid="reply"], [data-testid="retweet"], [data-testid="unretweet"], [data-testid="like"], [data-testid="unlike"]) [data-testid="app-text-transition-container"] span {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  letter-spacing: .03em !important;
+}
+
+/* ---------- base ---------- */
+html.ht-skin-x,
+html.ht-skin-x body,
+html.ht-skin-x [data-testid="primaryColumn"],
+html.ht-skin-x header[role="banner"] > div > div { background-color: var(--n-bg) !important; }
+html.ht-skin-x [data-testid="primaryColumn"] { border-color: var(--n-line) !important; }
+/* sticky header over the timeline */
+html.ht-skin-x [data-testid="primaryColumn"] > div > div:first-child > div:first-child { background-color: color-mix(in srgb, var(--n-bg) 88%, transparent) !important; }
+
+/* posts: hairline separators */
+html.ht-skin-x [data-testid="cellInnerDiv"] > div { border-bottom-color: var(--n-line) !important; }
+html.ht-skin-x article[data-testid="tweet"] { transition: background-color .2s; }
+html.ht-skin-x article[data-testid="tweet"]:hover { background-color: var(--n-hover) !important; }
+html.ht-skin-x [data-testid="tweetText"] { font-size: 15px !important; line-height: 1.5 !important; letter-spacing: -.003em !important; }
+html.ht-skin-x [data-testid="tweetText"] a, html.ht-skin-x [data-testid="tweetText"] a span { color: var(--n-link) !important; }
+html.ht-skin-x [data-testid="tweetPhoto"], html.ht-skin-x [data-testid="videoComponent"] { border-radius: 16px !important; }
+html.ht-skin-x article time { color: var(--n-fg-3) !important; }
+
+/* ---------- left nav ---------- */
+html.ht-skin-x header[role="banner"] nav a span {
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .1em !important;
+  font-size: 14px !important;
+}
+html.ht-skin-x header[role="banner"] nav a > div { border-radius: 999px !important; position: relative; }
+/* active item: red dot (X doesn't flag it, so match the current path) */
+html.ht-skin-x:is([data-ht-path="/home"]) [data-testid="AppTabBar_Home_Link"] > div::after,
+html.ht-skin-x:is([data-ht-path="/explore"], [data-ht-path^="/search"]) [data-testid="AppTabBar_Explore_Link"] > div::after,
+html.ht-skin-x[data-ht-path^="/notifications"] [data-testid="AppTabBar_Notifications_Link"] > div::after,
+html.ht-skin-x[data-ht-path^="/messages"] [data-testid="AppTabBar_DirectMessage_Link"] > div::after,
+html.ht-skin-x[data-ht-path^="/i/connect_people"] [data-testid="AppTabBar_Follow_Link"] > div::after {
+  content: ''; position: absolute; right: 6px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 50%; background: var(--n-red);
+}
+/* Post: white (or black) pill, mono caps */
+html.ht-skin-x [data-testid="SideNav_NewTweet_Button"] {
+  background-color: var(--n-fg) !important;
+  border-color: var(--n-fg) !important;
+}
+html.ht-skin-x [data-testid="SideNav_NewTweet_Button"] span {
+  color: var(--n-on-fg) !important;
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .12em !important;
+  font-size: 13px !important;
+}
+
+/* ---------- tabs (For you / Following) ---------- */
+html.ht-skin-x [role="tab"][aria-selected="true"] > div > div > div { background-color: var(--n-red) !important; height: 2px !important; border-radius: 2px !important; }
+
+/* ---------- right column ---------- */
+html.ht-skin-x form[role="search"] div:has(> input),
+html.ht-skin-x [data-testid="SearchBox_Search_Input"] { background-color: transparent !important; }
+html.ht-skin-x form[role="search"] > div > div { border: 1px solid var(--n-line) !important; border-radius: 999px !important; background-color: transparent !important; }
+html.ht-skin-x form[role="search"] input::placeholder { font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; }
+html.ht-skin-x [data-testid="sidebarColumn"] :is(section, aside) {
+  background-color: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: var(--n-radius) !important;
+}
+html.ht-skin-x [data-testid="sidebarColumn"] :is(section, aside) h2 span {
+  font-family: var(--n-dot) !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: .02em; font-size: 20px !important;
+}
+
+/* ---------- menus + dialogs ---------- */
+html.ht-skin-x [role="menu"], html.ht-skin-x [data-testid="Dropdown"] {
+  background-color: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: var(--n-radius) !important;
+}
+html.ht-skin-x [role="dialog"] [aria-modal="true"] { border-radius: 22px !important; }
