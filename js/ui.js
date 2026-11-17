@@ -83,12 +83,17 @@ export function toast(msg, { action, onAction, ms = 2600 } = {}) {
 }
 
 // The light strip in the corner (Nothing-inspired theme).
+let glyphTimer;
 export function pulseGlyph(kind = 'soft') {
   const g = $('.glyphs');
   if (!g) return;
   g.classList.remove('pulse', 'pulse-strong');
   void g.offsetWidth;
   g.classList.add(kind === 'strong' ? 'pulse-strong' : 'pulse');
+  // drop the class afterwards so the red light breathes again and the
+  // strip's own states (focus meter, break wave) take over
+  clearTimeout(glyphTimer);
+  glyphTimer = setTimeout(() => g.classList.remove('pulse', 'pulse-strong'), kind === 'strong' ? 3200 : 1400);
 }
 
 // A small burst of dots, used when finishing a task.

@@ -148,6 +148,26 @@
 [data-theme="nothing"] .glyphs i:nth-child(3) { width: 10px; }
 [data-theme="nothing"] .glyphs i:nth-child(4) { width: 4px; background: var(--accent); opacity: .9; animation: breathe 3.6s ease-in-out infinite; }
 [data-theme="nothing"] .glyphs i:nth-child(5) { width: 14px; }
+/* strip states, set by js/widgets/glyphs.js */
+/* focus: bars 1, 2, 3 and 5 fill as a progress meter; the red light is REC */
+[data-theme="nothing"] .glyphs.focus i:not(:nth-child(4)) {
+  opacity: 1;
+  background: linear-gradient(90deg, var(--fg) var(--f, 0%), color-mix(in srgb, var(--fg-3) 40%, transparent) var(--f, 0%));
+}
+[data-theme="nothing"] .glyphs.focus i:nth-child(4) { opacity: 1; animation: rec 2s steps(1) infinite; }
+[data-theme="nothing"] .glyphs.focus.paused i:nth-child(4) { animation: none; opacity: .45; }
+[data-theme="nothing"] .glyphs.focus.final i:nth-child(4) { animation: rec .6s steps(1) infinite; box-shadow: 0 0 8px var(--accent); }
+/* break: a slow wave runs along the strip */
+[data-theme="nothing"] .glyphs.break i { animation: wave 3s ease-in-out infinite; animation-delay: calc(var(--n) * 200ms); }
+[data-theme="nothing"] .glyphs.break i:nth-child(4) { animation: none; opacity: .9; }
+/* late at night it dims and breathes slower */
+[data-theme="nothing"] .glyphs.night:not(.focus) { opacity: .55; }
+[data-theme="nothing"] .glyphs.night i:nth-child(4) { animation-duration: 6s; }
+/* typing in search taps the bars, like the lights reacting to sound */
+[data-theme="nothing"] .glyphs i.tap { animation: tap .42s var(--ease); }
+@keyframes rec { 0% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes wave { 0%, 100% { opacity: .3; } 50% { opacity: 1; background: var(--fg); } }
+@keyframes tap { 0% { opacity: 1; background: var(--fg); box-shadow: 0 0 8px var(--fg); } }
 [data-theme="nothing"] .glyphs.pulse i { animation: glyph .9s var(--ease) both; animation-delay: calc(var(--n) * 70ms); }
 [data-theme="nothing"] .glyphs.pulse-strong i { animation: glyph-strong 1.4s var(--ease) 2 both; animation-delay: calc(var(--n) * 60ms); }
 [data-theme="nothing"] .glyphs i:nth-child(1) { --n: 0; }

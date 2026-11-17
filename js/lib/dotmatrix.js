@@ -43,6 +43,65 @@ export function dotSVG(text, { cell = 10, r = 3.6, label = '' } = {}) {
   return `<svg class="dm" viewBox="0 0 ${w} ${h}" ${a11y}>${dots}</svg>`;
 }
 
+const isOn = (cls) => /(^| )on( |$)/.test(cls || '');
+const popTimers = new WeakMap();
+
+function clearPops(svg, ms) {
+  clearTimeout(popTimers.get(svg));
+  popTimers.set(svg, setTimeout(() => svg.querySelectorAll('.pop').forEach((c) => c.classList.remove('pop')), ms));
+}
+
+/**
+ * Show `text` in `host` as dot matrix, moving only the dots that change.
+ * Dots that go out fade first, then the new ones light top to bottom with a
+ * small pop, so a digit re-forms instead of swapping. When the shape changes
+ * (or on first paint) the whole panel sweeps on from the left.
+ * Circles are emitted column by column, 7 per column, so index -> (col, row).
+ */
+export function morphDots(host, text, { animate = true, intro = false, ...opts } = {}) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = dotSVG(text, opts);
+  const next = tmp.firstElementChild;
+  const old = host.querySelector('svg.dm');
+
+  if (!old || old.childElementCount !== next.childElementCount) {
+    if (!animate || !intro) return host.replaceChildren(next);
+    const want = [...next.children].map((c) => c.getAttribute('class'));
+    for (const c of next.children) c.setAttribute('class', 'off');
+    host.replaceChildren(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      [...next.children].forEach((c, i) => {
+        c.style.setProperty('--d', `${Math.floor(i / 7) * 20 + (i % 7) * 9}ms`);
+        c.setAttribute('class', isOn(want[i]) ? `${want[i]} pop` : want[i]);
+      });
+      clearPops(next, 1800);
+    }));
+    return;
+  }
+
+  const nc = next.children;
+  let changed = false;
+  [...old.children].forEach((c, i) => {
+    const want = nc[i].getAttribute('class');
+    const was = isOn(c.getAttribute('class'));
+    if (was === isOn(want)) return;
+    changed = true;
+    const row = i % 7;
+    const col = Math.floor(i / 7) % 6;
+    if (!animate) {
+      c.style.removeProperty('--d');
+      c.setAttribute('class', want);
+    } else if (was) {
+      c.style.setProperty('--d', `${row * 18}ms`); // out first, top to bottom
+      c.setAttribute('class', want);
+    } else {
+      c.style.setProperty('--d', `${220 + row * 45 + col * 14}ms`); // then rain in
+      c.setAttribute('class', `${want} pop`);
+    }
+  });
+  if (changed && animate) clearPops(old, 1400);
+}
+
 const ICONS = {
   sun: [
     '000010000',

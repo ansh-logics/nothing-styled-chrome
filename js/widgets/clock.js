@@ -1,6 +1,6 @@
 import * as store from '../store.js';
-import { $, $$, pad, toast } from '../ui.js';
-import { dotSVG } from '../lib/dotmatrix.js';
+import { $, $$, pad, toast, reducedMotion } from '../ui.js';
+import { morphDots } from '../lib/dotmatrix.js';
 
 function greetingFor(h) {
   if (h < 5) return 'Burning the midnight oil';
@@ -26,6 +26,7 @@ export function mountClock() {
   const hourDots = $$('i', dpDots);
 
   let lastKey = '';
+  let first = true;
 
   function render(force = false) {
     const now = new Date();
@@ -39,7 +40,10 @@ export function mountClock() {
     if (key === lastKey && !force) return;
     lastKey = key;
 
-    dots.innerHTML = dotSVG(str);
+    // digits re-form dot by dot (Nothing theme, visible tab, motion allowed)
+    const animate = !reducedMotion() && !document.hidden && document.documentElement.dataset.theme === 'nothing';
+    morphDots(dots, str, { animate, intro: first });
+    first = false;
     text.innerHTML = `${dh}<span class="colon">:</span>${pad(m)}`;
     mer.textContent = h24 ? '' : h < 12 ? 'AM' : 'PM';
     sr.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: !h24 });

@@ -3,7 +3,7 @@
 // headphones. Runs on events and timers only (no animation loop), pauses when
 // the tab is hidden, and respects reduced motion.
 import * as store from '../store.js';
-import { $, reducedMotion } from '../ui.js';
+import { $, reducedMotion, pulseGlyph } from '../ui.js';
 
 /* ---------------- sprite ----------------
    11 x 9 dots. Eyes and mouths are *missing* dots (holes in the body). */
@@ -221,6 +221,7 @@ export function boop() {
   }
   play('squish', 380);
   react('happy', 1100);
+  pulseGlyph();
   const h = new Date().getHours();
   say(Math.random() < 0.2 ? (h < 11 ? pick(SAY.morning) : h >= 22 ? pick(SAY.night) : pick(SAY.boop)) : pick(SAY.boop));
 }

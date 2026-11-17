@@ -26,6 +26,16 @@
 .dm .off { fill: var(--dot-off); transition: fill .4s var(--ease); }
 .dm .on { fill: var(--fg); transition: fill .4s var(--ease); }
 .clock-dots .dm .c { fill: var(--accent); animation: blink 2s steps(1) infinite; }
+/* re-forming digits: each changing dot waits its turn (--d), new dots pop on */
+.clock-dots .dm circle { transform-box: fill-box; transform-origin: center; transition-delay: var(--d, 0ms); }
+.clock-dots .dm .pop { animation: dot-pop .5s var(--ease) var(--d, 0ms) both; }
+.clock-dots .dm .c.pop { fill: var(--accent); }
+@keyframes dot-pop {
+  0% { transform: scale(1); fill: var(--dot-off); }
+  35% { transform: scale(.45); fill: var(--fg); }
+  70% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
 .clock-text {
   font: 200 clamp(76px, 15vw, 172px) / .92 var(--font-display);
   letter-spacing: -.045em;

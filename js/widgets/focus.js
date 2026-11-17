@@ -58,6 +58,19 @@ function chime() {
 
 export const isRunning = () => !!store.get('focus').running;
 
+/** Where the timer is, for the light strip. */
+export function focusProgress() {
+  const f = state();
+  const ms = left(f);
+  return {
+    phase: f.phase,
+    running: !!f.running,
+    paused: !f.running && !!f.remaining,
+    ms,
+    progress: Math.min(1, Math.max(0, 1 - ms / duration(f.phase))),
+  };
+}
+
 export function toggleFocus() {
   unlockAudio();
   const f = state();

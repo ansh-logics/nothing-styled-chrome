@@ -10,6 +10,7 @@ import { mountWeather } from './widgets/weather.js';
 import { mountQuote } from './widgets/quote.js';
 import { mountNote } from './widgets/note.js';
 import { mountPet } from './widgets/pet.js';
+import { mountGlyphs } from './widgets/glyphs.js';
 import { initSettings, openSettings } from './settings.js';
 import { initPalette } from './palette.js';
 import { initKeys } from './keys.js';
@@ -41,6 +42,7 @@ async function start() {
   safely('quote', mountQuote);
   safely('note', mountNote);
   safely('pet', mountPet);
+  safely('glyphs', mountGlyphs);
   safely('settings', initSettings);
   safely('palette', initPalette);
   safely('keys', initKeys);
