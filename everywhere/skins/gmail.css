@@ -11,10 +11,10 @@ html.ht-skin-gmail body,
 html.ht-skin-gmail body *:not(.a3s, .a3s *, .editable, .editable *) {
   font-family: var(--n-sans) !important;
 }
-html.ht-skin-gmail :is(.xW, .xW span, .g3, .bsU, .Dj, .Dj span, .ar, .at, .av, .go, .aKz, .aKw, .J-J5-Ji.amH) {
+html.ht-skin-gmail :is(.xW, .xW span, .g3, .aeN:not(.bhZ) .bsU, .Dj, .Dj span, .ar, .at, .av, .go, .aKz, .aKw, .J-J5-Ji.amH) {
   font-family: var(--n-mono) !important;
 }
-html.ht-skin-gmail :is(.xW span, .bsU, .Dj span, .av, .aKz, .aKw) {
+html.ht-skin-gmail :is(.xW span, .aeN:not(.bhZ) .bsU, .Dj span, .av, .aKz, .aKw) {
   text-transform: uppercase !important;
   letter-spacing: .06em !important;
   font-size: 11.5px !important;
@@ -52,18 +52,15 @@ html.ht-skin-gmail form[role="search"] input::placeholder {
 html.ht-skin-gmail .TO { border-radius: 999px !important; position: relative; }
 html.ht-skin-gmail .TO:not(.nZ):hover { background: var(--n-hover) !important; }
 html.ht-skin-gmail .TO.nZ { background: transparent !important; box-shadow: inset 0 0 0 1px var(--n-line) !important; }
-html.ht-skin-gmail .TO.nZ :is(.nU, .nU a, .bsU) { color: var(--n-fg) !important; font-weight: 700 !important; }
+html.ht-skin-gmail .TO.nZ :is(.nU, .nU a), html.ht-skin-gmail .aeN:not(.bhZ) .TO.nZ .bsU { color: var(--n-fg) !important; font-weight: 700 !important; }
 html.ht-skin-gmail .TO.nZ::after {
   content: ''; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
   border-radius: 50%; background: var(--n-red); pointer-events: none;
 }
 html.ht-skin-gmail .TO :is(.nU, .nU a) { color: var(--n-fg-2) !important; }
-html.ht-skin-gmail .bsU { color: var(--n-fg-2) !important; }
-/* collapsed nav: compact mono count badges that fit Gmail's small red pill */
-html.ht-skin-gmail .aeN.bhZ .bsU {
-  font-family: var(--n-mono) !important; text-transform: none !important; letter-spacing: 0 !important;
-  font-size: 9.5px !important; color: #fff !important;
-}
+html.ht-skin-gmail .aeN:not(.bhZ) .bsU { color: var(--n-fg-2) !important; }
+/* collapsed nav: Gmail shows count badges as small red dots (font-size 0); every
+   .bsU rule below is limited to the expanded nav so those dots stay untouched */
 
 /* compose: a hairline pill with mono caps */
 html.ht-skin-gmail .T-I.T-I-KE {
@@ -137,4 +134,4 @@ html.ht-skin-gmail .T-ays {
 }
 
 /* ---------- dark (Gmail's dark theme underneath) ---------- */
-html.ht-skin-gmail.ht-dark :is(.TO .nU a, .bsU, .nU) { color: var(--n-fg-2) !important; }
+html.ht-skin-gmail.ht-dark :is(.TO .nU a, .nU), html.ht-skin-gmail.ht-dark .aeN:not(.bhZ) .bsU { color: var(--n-fg-2) !important; }
