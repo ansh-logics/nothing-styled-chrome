@@ -1,0 +1,138 @@
+/* ---------- Apple-inspired theme ----------
+   Frosted glass over soft colour, calm system type, gentle depth and springy motion.
+   An original design. It uses the platform's own system font stack; no fonts are bundled. */
+
+[data-theme="apple"] {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-label: var(--font);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --label-track: -.005em;
+  --label-case: none;
+  --title-weight: 600;
+  --title-size: 13.5px;
+  --heading-weight: 650;
+  --heading-track: -.01em;
+  --heading-case: none;
+
+  --radius: 26px;
+  --radius-btn: 12px;
+  --radius-input: 12px;
+  --radius-field: 18px;
+  --radius-ico: 15px;
+  --radius-toast: 16px;
+  --gap: 18px;
+
+  --ease: cubic-bezier(.25, .8, .25, 1);
+  --ease-spring: cubic-bezier(.34, 1.45, .64, 1);
+
+  --blur: blur(28px) saturate(170%);
+}
+
+[data-theme="apple"][data-mode="light"] {
+  color-scheme: light;
+  --bg: #eef1f7;
+  --fg: #1d1d1f;
+  --fg-2: #6e6e73;
+  --fg-3: #a1a1a6;
+  --line: rgba(0,0,0,.08);
+  --card: rgba(255,255,255,.58);
+  --card-border: 1px solid rgba(255,255,255,.75);
+  --shadow: 0 1px 1px rgba(0,0,0,.03), 0 6px 16px -6px rgba(30,40,80,.10), 0 24px 48px -24px rgba(30,40,80,.18);
+  --shadow-lg: 0 2px 6px rgba(0,0,0,.05), 0 30px 80px -20px rgba(30,40,80,.35);
+  --hover: rgba(0,0,0,.05);
+  --chip: rgba(255,255,255,.55);
+  --field: rgba(255,255,255,.7);
+  --field-shadow: 0 1px 1px rgba(0,0,0,.03), 0 10px 30px -12px rgba(30,40,80,.2);
+  --tile-bg: rgba(255,255,255,.75);
+  --tile-border: 1px solid rgba(255,255,255,.9);
+  --tile-shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 18px -8px rgba(30,40,80,.25);
+  --accent: #0a72f0;
+  --accent-soft: rgba(10,114,240,.18);
+  --primary-bg: #0a72f0;
+  --primary-fg: #fff;
+  --danger: #e5352b;
+  --focus: #0a72f0;
+  --switch-off: rgba(120,120,128,.24);
+  --switch-on: #30c75a;
+  --switch-knob: #fff;
+  --seg-on: #fff;
+  --seg-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.04);
+  --dialog-bg: rgba(248,249,252,.82);
+  --scrim: rgba(30,35,50,.18);
+  --toast-bg: rgba(30,30,32,.88);
+  --toast-fg: #f5f5f7;
+  --toast-act: #4da3ff;
+  --blob-1: #b9cdfd;
+  --blob-2: #f7c6dd;
+  --blob-3: #fde2b8;
+}
+
+[data-theme="apple"][data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #08090d;
+  --fg: #f5f5f7;
+  --fg-2: #a1a1a6;
+  --fg-3: #6e6e73;
+  --line: rgba(255,255,255,.09);
+  --card: rgba(36,37,44,.5);
+  --card-border: 1px solid rgba(255,255,255,.08);
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -24px rgba(0,0,0,.6);
+  --shadow-lg: 0 30px 80px -20px rgba(0,0,0,.8);
+  --hover: rgba(255,255,255,.07);
+  --chip: rgba(255,255,255,.07);
+  --field: rgba(40,41,48,.6);
+  --field-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 16px 40px -18px rgba(0,0,0,.7);
+  --tile-bg: rgba(50,51,60,.6);
+  --tile-border: 1px solid rgba(255,255,255,.08);
+  --tile-shadow: 0 10px 22px -10px rgba(0,0,0,.7);
+  --accent: #3b9bff;
+  --accent-soft: rgba(59,155,255,.22);
+  --primary-bg: #2f8fff;
+  --primary-fg: #fff;
+  --danger: #ff5a4f;
+  --focus: #3b9bff;
+  --switch-off: rgba(120,120,128,.36);
+  --switch-on: #32d35e;
+  --switch-knob: #fff;
+  --seg-on: rgba(255,255,255,.14);
+  --seg-shadow: 0 1px 3px rgba(0,0,0,.3);
+  --dialog-bg: rgba(28,29,35,.82);
+  --scrim: rgba(0,0,0,.45);
+  --toast-bg: rgba(245,245,247,.92);
+  --toast-fg: #1d1d1f;
+  --toast-act: #0a72f0;
+  --blob-1: #1d3a8a;
+  --blob-2: #5a1f6b;
+  --blob-3: #0f5a63;
+}
+
+/* Soft drifting colour behind the glass */
+[data-theme="apple"] .dotgrid { display: none; }
+[data-theme="apple"] .blobs { filter: blur(80px) saturate(120%); opacity: .9; }
+[data-theme="apple"][data-mode="dark"] .blobs { opacity: .55; }
+[data-theme="apple"] .blobs i {
+  position: absolute; display: block; border-radius: 50%;
+  width: 55vmax; height: 55vmax;
+  animation: drift 38s ease-in-out infinite alternate;
+}
+[data-theme="apple"] .blobs i:nth-child(1) { background: var(--blob-1); left: -12vmax; top: -18vmax; }
+[data-theme="apple"] .blobs i:nth-child(2) { background: var(--blob-2); right: -14vmax; top: 6vmax; animation-duration: 46s; animation-delay: -12s; }
+[data-theme="apple"] .blobs i:nth-child(3) { background: var(--blob-3); left: 18vmax; bottom: -30vmax; animation-duration: 52s; animation-delay: -24s; }
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vmax, 4vmax) scale(1.08); }
+  100% { transform: translate(-4vmax, 7vmax) scale(.95); }
+}
+
+/* Secret ripple: a soft halo */
+[data-theme="apple"] .ripple {
+  left: 50%; top: 26%;
+  width: 180vmax; height: 180vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 40%, var(--accent-soft) 48%, rgba(255,255,255,.35) 50%, transparent 56%);
+  transform: translate(-50%, -50%) scale(0);
+}
+
+[data-theme="apple"] .card:hover { transform: translateY(-2px); }
+[data-theme="apple"] .glyphs { display: none; }

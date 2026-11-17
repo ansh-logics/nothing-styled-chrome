@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-theme="nothing" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>New Tab</title>
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nothing.css">
+  <link rel="stylesheet" href="css/apple.css">
+  <link rel="stylesheet" href="css/widgets.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#q">Skip to search</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="dotgrid"></div>
+    <div class="blobs"><i></i><i></i><i></i></div>
+    <div class="ripple"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="glyphs only-nothing" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="btn-theme" data-icon="theme" title="Switch theme (T)" aria-label="Switch theme"></button>
+      <button type="button" class="icon-btn" id="btn-palette" data-icon="command" title="Command palette (⌘K / Ctrl+K)" aria-label="Open command palette"></button>
+      <button type="button" class="icon-btn" id="btn-settings" data-icon="settings" title="Settings (,)" aria-label="Open settings"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-label="Clock and search">
+      <p class="date" id="date"></p>
+      <button type="button" class="clock" id="clock" title="Click to switch 12/24-hour">
+        <span class="clock-dots only-nothing" aria-hidden="true"></span>
+        <span class="clock-text only-apple" aria-hidden="true"></span>
+        <span class="clock-mer" id="clock-mer" aria-hidden="true"></span>
+        <span class="sr-only" id="clock-sr"></span>
+      </button>
+      <h1 class="greeting" id="greeting"></h1>
+      <div class="dayprog" id="dayprog">
+        <span class="dp-dots only-nothing" aria-hidden="true"></span>
+        <span class="dp-bar only-apple" aria-hidden="true"><span></span></span>
+        <span class="dp-label"></span>
+      </div>
+
+      <form class="search" id="search" role="search" autocomplete="off">
+        <button type="button" class="engine" id="engine" title="Change search engine"></button>
+        <label class="sr-only" for="q">Search the web or type a URL</label>
+        <input id="q" name="q" type="text" spellcheck="false" placeholder="Search or type a URL" enterkeyhint="go">
+        <kbd class="hint" aria-hidden="true">/</kbd>
+      </form>
+    </section>
+
+    <nav class="links" id="links" data-widget="links" aria-label="Quick links"></nav>
+
+    <section class="grid" id="grid" aria-label="Widgets">
+      <article class="card" id="w-focus" data-widget="focus" aria-labelledby="t-focus"></article>
+      <article class="card" id="w-todo" data-widget="todo" aria-labelledby="t-todo"></article>
+      <article class="card" id="w-weather" data-widget="weather" aria-labelledby="t-weather"></article>
+      <article class="card" id="w-quote" data-widget="quote" aria-labelledby="t-quote"></article>
+      <article class="card" id="w-note" data-widget="note" aria-labelledby="t-note"></article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <button type="button" class="linkish" id="btn-keys" data-icon="keyboard">Shortcuts <kbd>?</kbd></button>
+  </footer>
+
+  <!-- Settings drawer -->
+  <dialog class="drawer" id="settings" aria-labelledby="settings-title">
+    <div class="drawer-in">
+      <header class="drawer-h">
+        <h2 id="settings-title">Settings</h2>
+        <button type="button" class="icon-btn" data-close data-icon="x" aria-label="Close settings"></button>
+      </header>
+
+      <div class="drawer-body">
+        <section class="set" id="sec-theme">
+          <h3>Theme</h3>
+          <div class="theme-pick" role="radiogroup" aria-label="Theme">
+            <label class="theme-card t-nothing">
+              <input type="radio" name="theme" value="nothing">
+              <span class="tp-preview" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+              <span class="tp-name">Nothing-inspired</span>
+              <span class="tp-desc">Monochrome, dot-matrix, one red light</span>
+            </label>
+            <label class="theme-card t-apple">
+              <input type="radio" name="theme" value="apple">
+              <span class="tp-preview" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+              <span class="tp-name">Apple-inspired</span>
+              <span class="tp-desc">Frosted glass, soft depth, calm type</span>
+            </label>
+          </div>
+          <div class="field">
+            <span class="field-l" id="lbl-mode">Appearance</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lbl-mode">
+              <label><input type="radio" name="mode" value="system"><span>System</span></label>
+              <label><input type="radio" name="mode" value="light"><span>Light</span></label>
+              <label><input type="radio" name="mode" value="dark"><span>Dark</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="set" id="sec-you">
+          <h3>You</h3>
+          <label class="field">
+            <span class="field-l">Name for the greeting</span>
+            <input class="input" type="text" id="set-name" maxlength="40" placeholder="Optional">
+          </label>
+          <label class="field row">
+            <span class="field-l">24-hour clock</span>
+            <input class="switch" type="checkbox" id="set-clock24">
+          </label>
+          <label class="field">
+            <span class="field-l">Search engine</span>
+            <select class="input" id="set-engine">
+              <option value="google">Google</option>
+              <option value="duckduckgo">DuckDuckGo</option>
+              <option value="brave">Brave Search</option>
+              <option value="bing">Bing</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="set" id="sec-weather">
+          <h3>Weather</h3>
+          <p class="set-now">Location: <strong id="set-place">not set</strong></p>
+          <form class="field inline" id="set-city-form">
+            <label class="sr-only" for="set-city">City</label>
+            <input class="input" type="text" id="set-city" placeholder="Search a city…">
+            <button type="submit" class="btn">Find</button>
+          </form>
+          <ul class="results" id="set-results" aria-live="polite"></ul>
+          <button type="button" class="btn ghost" id="set-locate" data-icon="pin">Use my location</button>
+          <div class="field">
+            <span class="field-l" id="lbl-units">Units</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lbl-units">
+              <label><input type="radio" name="units" value="celsius"><span>°C</span></label>
+              <label><input type="radio" name="units" value="fahrenheit"><span>°F</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="set" id="sec-focus">
+          <h3>Focus timer</h3>
+          <div class="two">
+            <label class="field">
+              <span class="field-l">Focus (min)</span>
+              <input class="input" type="number" id="set-focus" min="1" max="120" step="1">
+            </label>
+            <label class="field">
+              <span class="field-l">Break (min)</span>
+              <input class="input" type="number" id="set-break" min="1" max="60" step="1">
+            </label>
+          </div>
+          <label class="field row">
+            <span class="field-l">Chime when a session ends</span>
+            <input class="switch" type="checkbox" id="set-sound">
+          </label>
+        </section>
+
+        <section class="set" id="sec-widgets">
+          <h3>Show on the page</h3>
+          <div class="checks">
+            <label class="field row"><span class="field-l">Quick links</span><input class="switch" type="checkbox" data-w="links"></label>
+            <label class="field row"><span class="field-l">Focus timer</span><input class="switch" type="checkbox" data-w="focus"></label>
+            <label class="field row"><span class="field-l">To-do</span><input class="switch" type="checkbox" data-w="todo"></label>
+            <label class="field row"><span class="field-l">Weather</span><input class="switch" type="checkbox" data-w="weather"></label>
+            <label class="field row"><span class="field-l">Daily quote</span><input class="switch" type="checkbox" data-w="quote"></label>
+            <label class="field row"><span class="field-l">Scratch note</span><input class="switch" type="checkbox" data-w="note"></label>
+          </div>
+        </section>
+
+        <section class="set" id="sec-data">
+          <h3>Your data</h3>
+          <p class="muted small">Everything stays in your browser. Settings sync through your browser profile if sync is on.</p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="set-export">Export</button>
+            <label class="btn" for="set-import-file">Import</label>
+            <input type="file" id="set-import-file" accept="application/json,.json" hidden>
+            <button type="button" class="btn danger" id="set-reset">Reset all</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Command palette -->
+  <dialog class="palette" id="palette" aria-label="Command palette">
+    <div class="palette-in">
+      <div class="palette-field">
+        <span data-icon="search" aria-hidden="true"></span>
+        <input type="text" id="palette-q" placeholder="Type a command, a link, or anything to search…" autocomplete="off" spellcheck="false"
+          role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox" aria-label="Results"></ul>
+    </div>
+  </dialog>
+
+  <!-- Link editor -->
+  <dialog class="modal" id="link-dialog" aria-labelledby="link-title">
+    <form method="dialog" class="modal-in" id="link-form">
+      <h2 id="link-title">Add link</h2>
+      <label class="field">
+        <span class="field-l">Name</span>
+        <input class="input" type="text" id="link-name" maxlength="40" placeholder="e.g. Figma">
+      </label>
+      <label class="field">
+        <span class="field-l">Address</span>
+        <input class="input" type="text" id="link-url" required placeholder="figma.com">
+      </label>
+      <div class="btn-row end">
+        <button type="button" class="btn danger ghost" id="link-delete">Remove</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Shortcuts -->
+  <dialog class="modal" id="keys-dialog" aria-labelledby="keys-title">
+    <div class="modal-in">
+      <h2 id="keys-title">Keyboard shortcuts</h2>
+      <dl class="keys">
+        <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+        <div><dt><kbd>⌘</kbd><kbd>K</kbd> or <kbd>Ctrl</kbd><kbd>K</kbd></dt><dd>Command palette</dd></div>
+        <div><dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Open quick link (<kbd>Shift</kbd> for a new tab)</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>Switch theme</dd></div>
+        <div><dt><kbd>D</kbd></dt><dd>Cycle system / light / dark</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Start or pause focus</dd></div>
+        <div><dt><kbd>A</kbd></dt><dd>Add a to-do</dd></div>
+        <div><dt><kbd>N</kbd></dt><dd>Write in the note</dd></div>
+        <div><dt><kbd>,</kbd></dt><dd>Settings</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Close / leave a field</dd></div>
+      </dl>
+      <p class="muted small">There may also be a secret. Old-school gamers know the code.</p>
+      <div class="btn-row end"><button type="button" class="btn primary" data-close>Got it</button></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

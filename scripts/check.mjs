@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+// Static checks: manifest shape, referenced files exist, MV3 CSP-safe HTML,
+// no remote scripts, every JS file parses, and every import resolves.
+// Run: node scripts/check.mjs
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname, resolve, relative } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const errors = [];
+const ok = (msg) => console.log('  ok  ' + msg);
+const fail = (msg) => { errors.push(msg); console.log('  FAIL ' + msg); };
+
+// 1. manifest
+let manifest;
+try {
+  manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
+  ok('manifest.json is valid JSON');
+} catch (e) {
+  fail('manifest.json: ' + e.message);
+  process.exit(1);
+}
+manifest.manifest_version === 3 ? ok('manifest_version 3') : fail('manifest_version must be 3');
+for (const k of ['name', 'version', 'description']) manifest[k] ? ok(`has ${k}`) : fail(`missing ${k}`);
+/^\d+(\.\d+){0,3}$/.test(manifest.version) ? ok('version format') : fail('bad version format');
+const newtab = manifest.chrome_url_overrides?.newtab;
+newtab ? ok('chrome_url_overrides.newtab = ' + newtab) : fail('missing chrome_url_overrides.newtab');
+const refs = [newtab, ...Object.values(manifest.icons || {})].filter(Boolean);
+for (const r of refs) existsSync(join(root, r)) ? ok('exists: ' + r) : fail('missing file: ' + r);
+const allowedPerms = new Set(['storage', 'favicon']);
+for (const p of manifest.permissions || []) allowedPerms.has(p) ? ok('permission: ' + p) : fail('unexpected permission: ' + p);
+
+// 2. HTML: no inline scripts or inline event handlers (MV3 CSP), local assets only
+const html = readFileSync(join(root, newtab), 'utf8');
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+for (const [, attrs, body] of scripts) {
+  if (body.trim()) fail('inline <script> body found (blocked by MV3 CSP)');
+  const src = attrs.match(/src="([^"]+)"/)?.[1];
+  if (!src) continue;
+  if (/^(https?:)?\/\//.test(src)) fail('remote script: ' + src);
+  else existsSync(join(root, src)) ? ok('script exists: ' + src) : fail('missing script: ' + src);
+}
+for (const [, href] of html.matchAll(/<link[^>]+href="([^"]+)"/gi)) {
+  if (/^(https?:)?\/\//.test(href)) fail('remote stylesheet: ' + href);
+  else existsSync(join(root, href)) ? ok('stylesheet exists: ' + href) : fail('missing stylesheet: ' + href);
+}
+/\son[a-z]+\s*=/i.test(html) ? fail('inline event handler attribute in HTML') : ok('no inline event handlers in HTML');
+
+// 3. JS: parse each file, resolve relative imports, look for risky patterns
+const walk = (d) => readdirSync(d).flatMap((f) => {
+  const p = join(d, f);
+  return statSync(p).isDirectory() ? walk(p) : [p];
+});
+const jsFiles = walk(join(root, 'js')).filter((f) => f.endsWith('.js'));
+for (const f of jsFiles) {
+  const rel = relative(root, f);
+  const src = readFileSync(f, 'utf8');
+  const isModule = /^\s*(import|export)\s/m.test(src);
+  try {
+    if (isModule) execFileSync(process.execPath, ['--input-type=module', '--check'], { input: src, stdio: ['pipe', 'pipe', 'pipe'] });
+    else execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' });
+    ok('parses: ' + rel);
+  } catch (e) {
+    fail(`syntax error in ${rel}: ${String(e.stderr || e.message).split('\n').slice(0, 5).join(' ')}`);
+  }
+  for (const [, spec] of src.matchAll(/(?:import|from)\s+['"]([^'"]+)['"]/g)) {
+    if (!spec.startsWith('.')) { fail(`${rel}: non-relative import "${spec}"`); continue; }
+    existsSync(resolve(dirname(f), spec)) || fail(`${rel}: import not found "${spec}"`);
+  }
+  // named imports must be exported by the target
+  for (const [, names, spec] of src.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"](\.[^'"]+)['"]/g)) {
+    const target = resolve(dirname(f), spec);
+    if (!existsSync(target)) continue;
+    const tsrc = readFileSync(target, 'utf8');
+    for (const raw of names.split(',')) {
+      const name = raw.trim().split(/\s+as\s+/)[0];
+      if (!name) continue;
+      const safe = name.replace(/[$]/g, '\\$');
+      const re = new RegExp(`export\\s+(async\\s+)?(function|const|let|class)\\s+${safe}(?![\\w$])`);
+      re.test(tsrc) || fail(`${rel}: "${name}" is not exported by ${spec}`);
+    }
+  }
+  if (/\beval\s*\(|new Function\s*\(/.test(src)) fail(`${rel}: eval/new Function is blocked by MV3 CSP`);
+  if (/<script[^>]+src=["']https?:/i.test(src)) fail(`${rel}: injects a remote script`);
+  if (/\son(error|load|click)\s*=\s*["']/i.test(src)) fail(`${rel}: inline event handler in a template string`);
+}
+
+// 4. every element id the JS looks up exists in the HTML or is created by a widget template
+const allJs = jsFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
+const idsInHtml = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+const idsInJsTemplates = new Set([...allJs.matchAll(/\bid="([^"$]+)"/g)].map((m) => m[1]));
+const looked = new Set([...allJs.matchAll(/\$\(\s*['"`]#([\w-]+)['"`]/g)].map((m) => m[1]));
+for (const id of looked) {
+  idsInHtml.has(id) || idsInJsTemplates.has(id) ? null : fail(`#${id} is looked up in JS but never defined`);
+}
+ok(`${looked.size} element ids looked up, all defined`);
+
+console.log(errors.length ? `\n${errors.length} problem(s) found.` : '\nAll static checks passed.');
+process.exit(errors.length ? 1 : 0);
