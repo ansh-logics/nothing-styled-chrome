@@ -47,7 +47,7 @@ html.ht-skin.ht-dark {
 }
 
 html.ht-skin ::selection { background: var(--n-red) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
-html.ht-skin :focus-visible { outline: 2px solid var(--n-red) !important; outline-offset: 2px !important; }
+html.ht-skin :focus-visible:not(input, textarea, select, [contenteditable], [contenteditable] *) { outline: 2px solid var(--n-red) !important; outline-offset: 2px !important; }
 html.ht-skin { accent-color: var(--n-red); caret-color: var(--n-red); }
 
 /* Utility building blocks a skin can opt into by class (applied in skin CSS via selectors) */

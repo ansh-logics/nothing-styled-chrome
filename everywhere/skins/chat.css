@@ -1,1 +1,112 @@
-/* Nothing skin: chat. Scoped to html.ht-skin-chat (see core.css for tokens). */
+/* =====================================================================
+   Nothing skin: chat apps (ChatGPT and Claude.ai)
+   ChatGPT: colours come from a value-based remap in site.js (your accent
+   colour becomes Nothing red). Claude.ai: its HSL-triple tokens are
+   overridden here per light/dark mode. Both get Nothing type, a hairline
+   composer, mono sidebar labels and a red dot on the open chat.
+   html[data-ht-host] tells the two apart.
+   ===================================================================== */
+
+/* ---------- shared type ---------- */
+html.ht-skin-chat body,
+html.ht-skin-chat body *:not(code, code *, pre, pre *, kbd, samp, .katex, .katex *) { font-family: var(--n-sans) !important; }
+html.ht-skin-chat :is(code, pre, kbd, samp) { font-family: var(--n-mono) !important; }
+html.ht-skin-chat nav h2,
+html.ht-skin-chat nav h3,
+html.ht-skin-chat [data-testid="sidebar"] h3,
+html.ht-skin-chat [data-testid="sidebar"] :is(h2, [role="heading"]) {
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .12em !important;
+  font-size: 11px !important;
+  color: var(--n-fg-3) !important;
+}
+/* open chat: red dot */
+html.ht-skin-chat nav a[aria-current="page"],
+html.ht-skin-chat [data-testid="sidebar"] a[aria-current="page"] { position: relative; }
+html.ht-skin-chat nav a[aria-current="page"]::after,
+html.ht-skin-chat [data-testid="sidebar"] a[aria-current="page"]::after {
+  content: ''; position: absolute; right: 8px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 50%; background: var(--n-red); pointer-events: none;
+}
+
+/* ---------- ChatGPT ---------- */
+html.ht-skin-chat[data-ht-host="chatgpt.com"] #prompt-textarea { font-size: 16px !important; }
+html.ht-skin-chat[data-ht-host="chatgpt.com"] form[data-type="unified-composer"] > div,
+html.ht-skin-chat[data-ht-host="chatgpt.com"] [data-composer-surface="true"] {
+  box-shadow: inset 0 0 0 1px var(--n-line) !important;
+  border-radius: 28px !important;
+}
+html.ht-skin-chat[data-ht-host="chatgpt.com"] [data-message-author-role="user"] .whitespace-pre-wrap { letter-spacing: -.003em; }
+html.ht-skin-chat[data-ht-host="chatgpt.com"] .markdown :is(h1, h2, h3) { letter-spacing: -.012em !important; }
+html.ht-skin-chat[data-ht-host="chatgpt.com"] .markdown a { color: var(--n-link) !important; }
+
+/* ---------- Claude.ai tokens (HSL triples) ---------- */
+html.ht-skin-chat[data-ht-host="claude.ai"] {
+  --font-ui: var(--n-sans) !important;
+  --font-sans: var(--n-sans) !important;
+  --font-sans-serif: var(--n-sans) !important;
+  --font-anthropic-sans: var(--n-sans) !important;
+  --font-user-message: var(--n-sans) !important;
+  --font-claude-response: var(--n-sans) !important;
+  --font-ui-serif: var(--n-sans) !important;
+  --font-mono: var(--n-mono) !important;
+  --accent-brand: 358 79% 47% !important;
+  --brand-000: 358 79% 40% !important;
+  --brand-100: 358 79% 47% !important;
+  --brand-200: 358 79% 52% !important;
+  --accent-main-000: 358 79% 40% !important;
+  --accent-main-100: 358 79% 47% !important;
+  --accent-main-200: 358 79% 52% !important;
+}
+html.ht-skin-chat.ht-dark[data-ht-host="claude.ai"],
+html.ht-skin-chat.ht-dark[data-ht-host="claude.ai"] :is(body, .cds-root) {
+  /* current design-system surfaces (re-declared on body and .cds-root) */
+  --cds-surface-0: #000 !important;
+  --cds-surface-1: #000 !important;
+  --cds-surface-2: #0b0b0b !important;
+  --cds-surface-3: #0b0b0b !important;
+  --cds-surface-panel: #0b0b0b !important;
+  --cds-surface-popover: #141414 !important;
+  --df-web-sidebar-bg: #050505 !important;
+  --df-sidebar-bg: #050505 !important;
+  /* older HSL tokens */
+  --bg-000: 0 0% 4.3% !important;
+  --bg-100: 0 0% 0% !important;
+  --bg-200: 0 0% 0% !important;
+  --bg-300: 0 0% 2.4% !important;
+  --bg-400: 0 0% 0% !important;
+  --bg-500: 0 0% 0% !important;
+  --text-000: 0 0% 95.7% !important;
+  --text-100: 0 0% 95.7% !important;
+  --text-300: 0 0% 60.8% !important;
+  --text-400: 0 0% 45% !important;
+  --text-500: 0 0% 36% !important;
+}
+html.ht-skin-chat:not(.ht-dark)[data-ht-host="claude.ai"],
+html.ht-skin-chat:not(.ht-dark)[data-ht-host="claude.ai"] :is(body, .cds-root) {
+  --cds-surface-0: #f2f2ef !important;
+  --cds-surface-1: #f7f7f4 !important;
+  --cds-surface-2: #fafaf8 !important;
+  --cds-surface-3: #fafaf8 !important;
+  --cds-surface-panel: #fafaf8 !important;
+  --cds-surface-popover: #fafaf8 !important;
+  --df-web-sidebar-bg: #ebebe7 !important;
+  --df-sidebar-bg: #ebebe7 !important;
+  --bg-000: 60 7% 98% !important;
+  --bg-100: 60 7% 94.5% !important;
+  --bg-200: 60 6% 92% !important;
+  --bg-300: 60 5% 90% !important;
+  --text-000: 0 0% 4.3% !important;
+  --text-100: 0 0% 4.3% !important;
+  --text-300: 60 1% 38% !important;
+  --text-400: 60 1% 50% !important;
+}
+html.ht-skin-chat[data-ht-host="claude.ai"] [data-testid="chat-input"] { font-size: 16px !important; }
+html.ht-skin-chat[data-ht-host="claude.ai"] fieldset:has([data-testid="chat-input"]) > div,
+html.ht-skin-chat[data-ht-host="claude.ai"] [data-testid="chat-input"] { outline: none !important; }
+html.ht-skin-chat[data-ht-host="claude.ai"] h1 { letter-spacing: -.02em !important; }
+html.ht-skin-chat[data-ht-host="claude.ai"] aside.dframe-sidebar { border-right: 1px solid var(--n-line) !important; }
+/* the sidebar sets its own colour tokens on itself, so colour it directly */
+html.ht-skin-chat.ht-dark[data-ht-host="claude.ai"] aside.dframe-sidebar { background-color: #050505 !important; }
+html.ht-skin-chat:not(.ht-dark)[data-ht-host="claude.ai"] aside.dframe-sidebar { background-color: #ebebe7 !important; }

@@ -68,6 +68,19 @@
     },
     {
       id: 'chat', hosts: (h) => h === 'chatgpt.com' || h === 'claude.ai',
+      // ChatGPT: swap its palette by value (your accent colour becomes Nothing red).
+      // Claude.ai uses HSL-triple tokens, overridden directly in chat.css.
+      remap: () => (host !== 'chatgpt.com' ? null : {
+        dark: {
+          '#f6c543': '#d71921', '#d9a337': '#d71921', '#f9dc78': '#ff5a60', '#734615': '#3a0b0e', '#916f00': '#a3141b',
+          '#303030': '#141414', '#2f2f2f': '#141414', '#212121': '#0b0b0b', '#1b1b1b': '#0b0b0b', '#181818': '#000',
+          '#ededed': '#f4f4f4', '#ececec': '#f4f4f4', '#cdcdcd': '#9b9b9b', '#afafaf': '#7a7a7a',
+        },
+        light: {
+          '#f6c543': '#d71921', '#d9a337': '#d71921', '#f9dc78': '#c4141c', '#ffffff': '#f7f7f4', '#fff': '#f7f7f4', '#f9f9f9': '#f2f2ef',
+          '#f3f3f3': '#ebebe7', '#e8e8e8': '#d9d9d4', '#0d0d0d': '#0b0b0b', '#5d5d5d': '#62625f', '#8f8f8f': '#9c9c97',
+        },
+      }),
       dark: () => {
         if (root.classList.contains('dark') || root.dataset.mode === 'dark' || root.dataset.theme === 'dark') return true;
         if (root.classList.contains('light') || root.dataset.mode === 'light' || root.dataset.theme === 'light') return false;
@@ -95,7 +108,9 @@
   if (!skin) return;
 
   const classes = HT.classGuard();
-  const remap = skin.remap ? HT.colourRemap({ id: `ht-skin-vars-${skin.id}`, selector: `html.ht-skin-${skin.id}` }) : null;
+  const maps = typeof skin.remap === 'function' ? skin.remap() : skin.remap;
+  const remap = maps ? HT.colourRemap({ id: `ht-skin-vars-${skin.id}`, selector: `html.ht-skin-${skin.id}` }) : null;
+  root.dataset.htHost = host; // lets one skin file style several hosts
   let state = {};
 
   /**
@@ -124,7 +139,7 @@
     try { dark = on && (skin.probe ? probeDark() : !!skin.dark()); } catch (e) {}
     classes.set({ 'ht-skin': on, [`ht-skin-${skin.id}`]: on, 'ht-dark': dark });
     if (on) HT.loadFonts();
-    if (remap) remap(on ? (dark ? skin.remap.dark : skin.remap.light) : null, { key: dark ? 'dark' : 'light', force: force === true });
+    if (remap) remap(on ? (dark ? maps.dark : maps.light) : null, { key: dark ? 'dark' : 'light', force: force === true });
   }
 
   state = HT.watchSettings(['everywhere', 'nOff', 'skins'], (s) => {

@@ -15,7 +15,7 @@ html.ht-n ::selection {
   -webkit-text-fill-color: #fff !important;
 }
 
-html.ht-n :focus-visible {
+html.ht-n :focus-visible:not(input, textarea, select, [contenteditable], [contenteditable] *) {
   outline: 2px solid #d71921 !important;
   outline-offset: 2px !important;
 }

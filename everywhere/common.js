@@ -104,8 +104,17 @@
       for (let i = 0; i < cs.length; i++) {
         const name = cs[i];
         if (!prefixes.some((p) => name.startsWith(p))) continue;
-        const to = map[cs.getPropertyValue(name).trim().toLowerCase()];
-        if (to) decl += `${name}:${to} !important;`;
+        const value = cs.getPropertyValue(name).trim();
+        const exact = map[value.toLowerCase()];
+        if (exact) {
+          decl += `${name}:${exact} !important;`;
+          continue;
+        }
+        // compound values (color-mix, gradients, shadows): swap the hex colours inside
+        if (value.includes('#')) {
+          const swapped = value.replace(/#[0-9a-f]{3,8}\b/gi, (m) => map[m.toLowerCase()] || m);
+          if (swapped !== value) decl += `${name}:${swapped} !important;`;
+        }
       }
       style = document.createElement('style');
       style.id = id;
