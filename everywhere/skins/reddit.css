@@ -1,1 +1,92 @@
-/* Nothing skin: reddit. Scoped to html.ht-skin-reddit (see core.css for tokens). */
+/* =====================================================================
+   Nothing skin: Reddit (www.reddit.com, the current "shreddit" design)
+   Reddit is built from web components whose insides page CSS can't reach,
+   but CSS custom properties do inherit into them, so this skin works mostly
+   by remapping Reddit's design tokens (--color-neutral-*, --color-primary-*,
+   …) onto Nothing tokens, plus a few top-level hooks (shreddit-post,
+   shreddit-comment, faceplate-number). Follows Reddit's own theme.
+   NOTE: not previewed (reddit.com is blocked for the browser automation
+   used while building); built from Reddit's public token names.
+   ===================================================================== */
+
+/* ---------- tokens ---------- */
+html.ht-skin-reddit,
+html.ht-skin-reddit body {
+  --color-neutral-background: var(--n-bg) !important;
+  --color-neutral-background-weak: var(--n-surface) !important;
+  --color-neutral-background-strong: var(--n-surface) !important;
+  --color-neutral-background-container: var(--n-surface) !important;
+  --color-neutral-background-container-strong: var(--n-surface-2) !important;
+  --color-neutral-background-hover: var(--n-hover) !important;
+  --color-neutral-background-selected: var(--n-hover) !important;
+  --color-neutral-content: var(--n-fg) !important;
+  --color-neutral-content-strong: var(--n-fg) !important;
+  --color-neutral-content-weak: var(--n-fg-2) !important;
+  --color-neutral-content-disabled: var(--n-fg-3) !important;
+  --color-neutral-border: var(--n-line) !important;
+  --color-neutral-border-weak: var(--n-line) !important;
+  --color-neutral-border-strong: var(--n-line-2) !important;
+  --color-secondary-background: var(--n-surface-2) !important;
+  --color-secondary-background-hover: var(--n-hover) !important;
+  --color-secondary-plain: var(--n-fg) !important;
+  --color-secondary-weak: var(--n-fg-2) !important;
+  --color-primary-background: var(--n-fg) !important;
+  --color-primary-background-hover: var(--n-fg-2) !important;
+  --color-primary-plain: var(--n-link) !important;
+  --color-primary-onBackground: var(--n-on-fg) !important;
+  --color-interactive-content: var(--n-link) !important;
+  --color-upvote-background: var(--n-red) !important;
+  --color-upvote-plain: var(--n-red) !important;
+  --color-global-brand-orangered: var(--n-red) !important;
+  --color-global-orangered: var(--n-red) !important;
+}
+
+/* ---------- type ---------- */
+html.ht-skin-reddit body,
+html.ht-skin-reddit body *:not(code, pre, kbd, samp, svg, svg *) { font-family: var(--n-sans) !important; }
+html.ht-skin-reddit :is(faceplate-timeago, faceplate-timeago time, shreddit-post [slot="credit-bar"] a, [slot="authorName"], faceplate-tracker[noun="subreddit"] a) {
+  font-family: var(--n-mono) !important;
+  font-size: 12px !important;
+  letter-spacing: .04em !important;
+}
+/* vote and comment counts in dot matrix */
+html.ht-skin-reddit faceplate-number {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  letter-spacing: .03em !important;
+}
+
+/* ---------- base ---------- */
+html.ht-skin-reddit,
+html.ht-skin-reddit body,
+html.ht-skin-reddit shreddit-app { background-color: var(--n-bg) !important; }
+html.ht-skin-reddit reddit-header-large,
+html.ht-skin-reddit header { background-color: var(--n-bg) !important; border-bottom: 1px solid var(--n-line) !important; }
+
+/* ---------- posts ---------- */
+html.ht-skin-reddit shreddit-post {
+  border-radius: var(--n-radius) !important;
+  transition: background-color .2s;
+}
+html.ht-skin-reddit shreddit-feed hr { border-color: var(--n-line) !important; }
+html.ht-skin-reddit shreddit-post [slot="title"],
+html.ht-skin-reddit shreddit-post h1 { font-weight: 600 !important; letter-spacing: -.01em !important; }
+
+/* ---------- comments: dotted thread lines ---------- */
+html.ht-skin-reddit shreddit-comment {
+  --color-neutral-border: var(--n-fg-3) !important;
+}
+html.ht-skin-reddit shreddit-comment [slot="threadline"],
+html.ht-skin-reddit shreddit-comment .threadline {
+  border-left-style: dotted !important;
+  border-left-width: 2px !important;
+}
+
+/* ---------- search ---------- */
+html.ht-skin-reddit reddit-search-large,
+html.ht-skin-reddit faceplate-search-input {
+  --color-neutral-background-container: transparent !important;
+}
+
+/* ---------- links ---------- */
+html.ht-skin-reddit .md a, html.ht-skin-reddit [slot="text-body"] a { color: var(--n-link) !important; }
