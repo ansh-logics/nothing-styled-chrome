@@ -186,7 +186,11 @@ html.ht-yt .ytChipShapeActive, html.ht-yt .ytChipShapeChip.ytChipShapeActive {
 html.ht-yt #chips-wrapper, html.ht-yt ytd-feed-filter-chip-bar-renderer #chips-wrapper { background: var(--n-bg) !important; }
 html.ht-yt :is(.ytTabShapeTab, .yt-tab-shape-wiz__tab) { color: var(--n-fg-2) !important; }
 html.ht-yt yt-tab-shape[aria-selected="true"] :is(.ytTabShapeTab, .yt-tab-shape-wiz__tab) { color: var(--n-fg) !important; }
-html.ht-yt :is(.ytTabShapeTabBar, .yt-tab-shape-wiz__tab-bar) { background: var(--n-red) !important; height: 2px !important; }
+html.ht-yt :is(.ytTabShapeTabBar, .yt-tab-shape-wiz__tab-bar) { background: transparent !important; }
+html.ht-yt :is(.ytTabShapeTabBarSelected, .yt-tab-shape-wiz__tab-bar--tab-bar-selected) { background: var(--n-red) !important; height: 2px !important; }
+/* sticky channel tab header: solid, and cover the sub-pixel gap under the top bar */
+html.ht-yt ytd-tabbed-page-header #page-header,
+html.ht-yt ytd-tabbed-page-header tp-yt-app-header { background: var(--n-bg) !important; box-shadow: 0 -2px 0 var(--n-bg); }
 
 /* ---------- 6. Feeds: home, subscriptions, search, channel, up next ---------- */
 html.ht-yt :is(yt-thumbnail-view-model, ytd-thumbnail a#thumbnail) {
