@@ -1,1 +1,140 @@
-/* Nothing skin: gmail. Scoped to html.ht-skin-gmail (see core.css for tokens). */
+/* =====================================================================
+   Nothing skin: Gmail
+   Follows Gmail's own light/dark theme (its icons are images), mapped onto
+   Nothing paper or Nothing black. Email bodies keep their own fonts.
+   Selectors use Gmail's long-standing class names (wl, bkK, zA/zE/yO,
+   aeN, TO/nZ, T-I-KE, hP, gD, a3s).
+   ===================================================================== */
+
+/* ---------- type ---------- */
+html.ht-skin-gmail body,
+html.ht-skin-gmail body *:not(.a3s, .a3s *, .editable, .editable *) {
+  font-family: var(--n-sans) !important;
+}
+html.ht-skin-gmail :is(.xW, .xW span, .g3, .bsU, .Dj, .Dj span, .ar, .at, .av, .go, .aKz, .aKw, .J-J5-Ji.amH) {
+  font-family: var(--n-mono) !important;
+}
+html.ht-skin-gmail :is(.xW span, .bsU, .Dj span, .av, .aKz, .aKw) {
+  text-transform: uppercase !important;
+  letter-spacing: .06em !important;
+  font-size: 11.5px !important;
+}
+
+/* ---------- page + main card ---------- */
+html.ht-skin-gmail body,
+html.ht-skin-gmail .wl,
+html.ht-skin-gmail .aeN,
+html.ht-skin-gmail header { background: var(--n-bg) !important; }
+html.ht-skin-gmail .nH.bkK {
+  background: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+}
+html.ht-skin-gmail :is(.G-atb, .aeH, .aDP) { background: transparent !important; }
+html.ht-skin-gmail .G-atb { border-bottom: 1px solid var(--n-line) !important; }
+
+/* ---------- search ---------- */
+html.ht-skin-gmail form[role="search"] {
+  background: transparent !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  transition: border-color .2s var(--n-ease);
+}
+html.ht-skin-gmail form[role="search"]:focus-within { border-color: var(--n-red) !important; background: var(--n-surface) !important; }
+html.ht-skin-gmail form[role="search"] input { color: var(--n-fg) !important; }
+html.ht-skin-gmail form[role="search"] input::placeholder {
+  font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--n-fg-3) !important;
+}
+
+/* ---------- left nav ---------- */
+html.ht-skin-gmail .TO { border-radius: 999px !important; position: relative; }
+html.ht-skin-gmail .TO:not(.nZ):hover { background: var(--n-hover) !important; }
+html.ht-skin-gmail .TO.nZ { background: transparent !important; box-shadow: inset 0 0 0 1px var(--n-line) !important; }
+html.ht-skin-gmail .TO.nZ :is(.nU, .nU a, .bsU) { color: var(--n-fg) !important; font-weight: 700 !important; }
+html.ht-skin-gmail .TO.nZ::after {
+  content: ''; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 50%; background: var(--n-red); pointer-events: none;
+}
+html.ht-skin-gmail .TO :is(.nU, .nU a) { color: var(--n-fg-2) !important; }
+html.ht-skin-gmail .bsU { color: var(--n-fg-2) !important; }
+/* collapsed nav: keep Gmail's own small red count badges */
+html.ht-skin-gmail .aeN.bhZ .bsU {
+  font-family: revert !important; text-transform: none !important; letter-spacing: normal !important;
+  font-size: revert !important; color: revert !important;
+}
+
+/* compose: a hairline pill with mono caps */
+html.ht-skin-gmail .T-I.T-I-KE {
+  background: var(--n-surface) !important;
+  color: var(--n-fg) !important;
+  border: 1px solid var(--n-line-2) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .1em !important;
+  font-size: 12px !important;
+  transition: border-color .2s, transform .25s var(--n-ease);
+}
+html.ht-skin-gmail .T-I.T-I-KE:hover { border-color: var(--n-red) !important; transform: translateY(-1px); }
+
+/* ---------- inbox rows ---------- */
+html.ht-skin-gmail tr.zA {
+  background: transparent !important;
+  border-bottom: 1px solid var(--n-line) !important;
+  box-shadow: none !important;
+}
+html.ht-skin-gmail tr.zA:hover { background: var(--n-hover) !important; box-shadow: none !important; }
+html.ht-skin-gmail tr.zA.x7 { background: var(--n-red-soft) !important; }
+html.ht-skin-gmail tr.zA.yO :is(.yW, .bog, .xW) { color: var(--n-fg-2) !important; font-weight: 400 !important; }
+html.ht-skin-gmail tr.zA .y2 { color: var(--n-fg-3) !important; }
+html.ht-skin-gmail tr.zA.zE :is(.yW, .yW span, .bog, .bog span) { color: var(--n-fg) !important; font-weight: 700 !important; }
+html.ht-skin-gmail tr.zA.zE .xW span { color: var(--n-fg) !important; font-weight: 700 !important; }
+/* unread: a red dot before the sender */
+html.ht-skin-gmail tr.zA.zE .yW::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; vertical-align: middle;
+  border-radius: 50%; background: var(--n-red);
+}
+/* attachment chips under rows */
+html.ht-skin-gmail .brc, html.ht-skin-gmail .aZo {
+  background: transparent !important; border: 1px solid var(--n-line) !important; border-radius: 999px !important;
+}
+/* section headers (Important, Everything else) */
+html.ht-skin-gmail .aKw, html.ht-skin-gmail .aKz { color: var(--n-fg-2) !important; }
+
+/* ---------- reading pane ---------- */
+html.ht-skin-gmail h2.hP {
+  font-weight: 600 !important; font-size: 22px !important; letter-spacing: -.012em !important; line-height: 1.3 !important;
+  color: var(--n-fg) !important;
+}
+html.ht-skin-gmail .gD { font-weight: 700 !important; color: var(--n-fg) !important; }
+html.ht-skin-gmail .go { color: var(--n-fg-3) !important; font-size: 12px !important; }
+html.ht-skin-gmail .g3 { color: var(--n-fg-3) !important; font-size: 11.5px !important; letter-spacing: .04em !important; }
+html.ht-skin-gmail .adn { border-bottom: 1px solid var(--n-line) !important; }
+html.ht-skin-gmail .ams.bkH, html.ht-skin-gmail .ams.bkI, html.ht-skin-gmail .ams.bkG {
+  background: transparent !important; border: 1px solid var(--n-line-2) !important; border-radius: 999px !important;
+  font-family: var(--n-mono) !important; text-transform: uppercase !important; letter-spacing: .08em !important; font-size: 12px !important;
+}
+html.ht-skin-gmail .a3s a, html.ht-skin-gmail .gs a:not([role]) { color: var(--n-link) !important; }
+
+/* ---------- compose window ---------- */
+html.ht-skin-gmail .nH.Hd .AD, html.ht-skin-gmail .aSt { border-radius: 18px 18px 0 0 !important; }
+html.ht-skin-gmail .nH.Hd .AD { background: var(--n-surface) !important; border: 1px solid var(--n-line) !important; }
+html.ht-skin-gmail .nH.Hd .aYF { font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .1em; font-size: 12px !important; }
+html.ht-skin-gmail .nH.Hd .T-I.aoO {
+  background: var(--n-red) !important; color: #fff !important; border-radius: 999px !important;
+  font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .1em;
+}
+
+/* ---------- menus + tooltips ---------- */
+html.ht-skin-gmail :is(.J-M, .aXjCH, .T-ays) { border-radius: 16px !important; border: 1px solid var(--n-line) !important; }
+html.ht-skin-gmail .J-M { background: var(--n-surface) !important; }
+html.ht-skin-gmail .T-ays {
+  background: var(--n-fg) !important; color: var(--n-on-fg) !important;
+  font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px !important;
+}
+
+/* ---------- dark (Gmail's dark theme underneath) ---------- */
+html.ht-skin-gmail.ht-dark :is(.TO .nU a, .bsU, .nU) { color: var(--n-fg-2) !important; }

@@ -17,7 +17,7 @@
   // Each skin: which hosts, and how that site says it's in dark mode.
   // Where a site has no flag of its own, follow the system setting.
   const SKINS = [
-    { id: 'gmail', hosts: (h) => h === 'mail.google.com', dark: sys },
+    { id: 'gmail', hosts: (h) => h === 'mail.google.com', probe: '.wl, body' }, // follow Gmail's own theme (its icons are images)
     {
       id: 'linkedin', hosts: (h) => h === 'www.linkedin.com' || h === 'linkedin.com',
       dark: () => (root.classList.contains('theme--dark') ? true : root.classList.contains('theme--light') ? false : sys()),
@@ -46,7 +46,7 @@
       },
       watch: ['data-color-mode'],
     },
-    { id: 'google', hosts: (h) => /^www\.google\.[a-z.]+$/.test(h) && location.pathname.startsWith('/search'), dark: sys },
+    { id: 'google', hosts: (h) => /^www\.google\.[a-z.]+$/.test(h) && location.pathname.startsWith('/search'), probe: 'body' },
     {
       id: 'chat', hosts: (h) => h === 'chatgpt.com' || h === 'claude.ai',
       dark: () => {
@@ -78,10 +78,30 @@
   const classes = HT.classGuard();
   let state = {};
 
+  /**
+   * Read the site's own background (with our classes briefly removed, all in
+   * the same task so nothing is painted in between) to tell light from dark.
+   */
+  function probeDark() {
+    const had = [...root.classList].filter((c) => c === 'ht-skin' || c.startsWith('ht-skin-') || c === 'ht-dark');
+    root.classList.remove(...had);
+    try {
+      for (const sel of skin.probe.split(',')) {
+        const el = document.querySelector(sel.trim());
+        if (!el) continue;
+        const bg = getComputedStyle(el).backgroundColor;
+        if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return luminance(bg) < 0.4;
+      }
+      return sys();
+    } finally {
+      root.classList.add(...had);
+    }
+  }
+
   function apply() {
     const on = HT.siteEnabled(state, skin.id);
     let dark = false;
-    try { dark = on && !!skin.dark(); } catch (e) {}
+    try { dark = on && (skin.probe ? probeDark() : !!skin.dark()); } catch (e) {}
     classes.set({ 'ht-skin': on, [`ht-skin-${skin.id}`]: on, 'ht-dark': dark });
     if (on) HT.loadFonts();
   }
@@ -92,6 +112,11 @@
   });
 
   media.addEventListener('change', apply);
+  // probing sites: check again once the page has built its main surfaces
+  if (skin.probe) {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(apply, 50), { once: true });
+    setTimeout(apply, 2500);
+  }
   // follow the site's own theme switch (attributes on <html> only, never page content)
   const attrs = (skin.watch || []).filter((a) => a !== 'class');
   if (attrs.length) new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: attrs });
