@@ -55,6 +55,32 @@ An opt-in feature of Home Tab that gives regular websites a light Nothing touch:
 
 Turn it on in **Settings → Nothing everywhere** or from the toolbar button. Your browser will then ask to let Home Tab "read and change data on all websites". That permission is optional and requested only at this point. The feature only adds styles and toggles classes on the page; it never reads page content. Turning it off unregisters the styles. Browser pages (`chrome://`, the Web Store, the built-in PDF viewer) can't be styled by any extension.
 
+### 3. Nothing site skins
+
+With Nothing everywhere on, these sites get a full Nothing restyle on top of the light touch. Each skin follows the site's own light or dark mode, mapping it onto Nothing paper or Nothing black, and can be switched off on its own in **Settings → Nothing everywhere → Site skins** or from the toolbar button while you're on the site.
+
+| Site | What changes |
+| --- | --- |
+| **YouTube** | See above: the full Nothing look plus the ambience glow. |
+| **Gmail** | Paper or black surfaces, a hairline main card and rows, unread rows bold with a red dot, an outlined active label, a mono Compose pill, a hairline search bar, mono dates and counts. Email bodies keep their own fonts. |
+| **LinkedIn** | The Nothing base through the layout, hairline cards, mono uppercase nav and tabs with a red dot on the current page, outline action pills, dotted comment threads. |
+| **X** | Mono uppercase nav with a red dot on the current page, a white mono Post pill, the red tab indicator, dot-matrix engagement counts, hairline separators and sidebar cards, red links. |
+| **Reddit** | Token remap (black/paper, red upvotes and links), mono names and times, dot-matrix counts, dotted comment thread lines. |
+| **GitHub** | Primer token remap, mono uppercase repo tabs with the red underline, dot-matrix counts and repo name, mono timestamps, pill buttons, 16 px boxes, a dotted timeline. |
+| **Google Search** | Black/paper results, white titles that turn red on hover, mono URLs, stats and tabs, a hairline search pill. |
+| **ChatGPT, Claude.ai** | Black/paper surfaces (your ChatGPT accent becomes Nothing red), Nothing type, mono sidebar labels, a red dot on the open chat. |
+| **Wikipedia** | A Nothing reading view: dot-matrix title, mono section headings with a red dot, mono tabs and contents, the infobox as a hairline card. |
+
+How they stay fast and sturdy: every skin is plain CSS scoped to its site and only active while it's on. Where a site keeps its palette in obfuscated variables (YouTube, Google, ChatGPT), a one-time pass swaps colours by value, so it keeps working when the site renames them. Skins hook onto stable things (test ids, ARIA roles, design tokens) rather than generated class names.
+
+Known gaps:
+- Reddit couldn't be previewed while building, so its skin is built from Reddit's public design tokens.
+- Gmail's reading pane and compose window weren't opened during testing.
+- LinkedIn's and Gmail's dark themes weren't switched on during testing.
+- Google's AI Overview panel keeps some grey.
+
+Sites change their markup often, so a skin may lose a detail after a site update until the styles are adjusted.
+
 ## What's on the page
 
 | Feature | Details |
@@ -84,7 +110,7 @@ Bundled under the SIL Open Font License (see `fonts/OFL-*.txt`): [Doto](https://
 
 ## Privacy
 
-Everything is stored in your browser with `chrome.storage`: settings in `storage.sync` (they follow your browser profile if sync is on), and to-dos, the note, timer state and the weather cache in `storage.local`. The only network requests go to Open-Meteo for weather and geocoding, and only after you set a place. Use **Settings → Your data** to export, import or reset everything.
+Everything is stored in your browser with `chrome.storage`: settings in `storage.sync` (they follow your browser profile if sync is on), and to-dos, the note, timer state and the weather cache in `storage.local`. The only network requests go to Open-Meteo for weather and geocoding, and only after you set a place. The site skins never read page content or send anything anywhere; they add styles and toggle classes on the page's root element. Use **Settings → Your data** to export, import or reset everything.
 
 Permissions: `storage` (save settings), `favicon` (site icons on the quick links via the browser's own favicon cache), `scripting` and `activeTab` (used only by Nothing everywhere and the toolbar button). Website access (`<all_urls>`) is optional and requested only when you turn on Nothing everywhere.
 
@@ -111,7 +137,11 @@ js/lib/dotmatrix.js  hand-made 5×7 dot-matrix glyphs and icons
 scripts/check.mjs    static checks (manifest, CSP safety, imports)
 scripts/make-icons.py  regenerates icons/ (standard library only)
 scripts/make-theme-images.py  regenerates the browser themes' dot-grid images
-everywhere/          Nothing everywhere: page styles, content script, toolbar popup
+everywhere/          Nothing everywhere: page styles, content scripts, toolbar popup
+everywhere/common.js shared page-script helpers (fonts, classes, colour remap)
+everywhere/site.js   runner for the site skins (theme detection per site)
+everywhere/skins/    core.css tokens + one stylesheet per site
+background.js        keeps page styles registered across reloads and updates
 themes/              the two companion browser themes
 ```
 

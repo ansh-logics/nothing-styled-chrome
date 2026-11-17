@@ -201,6 +201,18 @@ function initEverywhere() {
   bindCheck('#set-ev-bw', 'nBW');
   bindCheck('#set-yt-skin', 'ytSkin');
   bindCheck('#set-yt-amb', 'ytAmbient');
+
+  // per-site skins: missing means on
+  const skinBoxes = $$('input[data-skin]', dlg);
+  const syncSkins = () => {
+    const sk = store.get('skins') || {};
+    skinBoxes.forEach((b) => (b.checked = sk[b.dataset.skin] !== false));
+  };
+  skinBoxes.forEach((b) =>
+    b.addEventListener('change', () => store.set('skins', { ...(store.get('skins') || {}), [b.dataset.skin]: b.checked }))
+  );
+  syncSkins();
+  store.on('skins', syncSkins);
   store.on('everywhere', sync);
   store.on('nOff', renderOff);
   sync();
