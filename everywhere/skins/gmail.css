@@ -59,10 +59,10 @@ html.ht-skin-gmail .TO.nZ::after {
 }
 html.ht-skin-gmail .TO :is(.nU, .nU a) { color: var(--n-fg-2) !important; }
 html.ht-skin-gmail .bsU { color: var(--n-fg-2) !important; }
-/* collapsed nav: keep Gmail's own small red count badges */
+/* collapsed nav: compact mono count badges that fit Gmail's small red pill */
 html.ht-skin-gmail .aeN.bhZ .bsU {
-  font-family: revert !important; text-transform: none !important; letter-spacing: normal !important;
-  font-size: revert !important; color: revert !important;
+  font-family: var(--n-mono) !important; text-transform: none !important; letter-spacing: 0 !important;
+  font-size: 9.5px !important; color: #fff !important;
 }
 
 /* compose: a hairline pill with mono caps */

@@ -42,7 +42,7 @@ html.ht-skin-x [data-testid="tweetPhoto"], html.ht-skin-x [data-testid="videoCom
 html.ht-skin-x article time { color: var(--n-fg-3) !important; }
 
 /* ---------- left nav ---------- */
-html.ht-skin-x header[role="banner"] nav a span {
+html.ht-skin-x header[role="banner"] nav :is(a, button) span {
   font-family: var(--n-mono) !important;
   text-transform: uppercase !important;
   letter-spacing: .1em !important;
