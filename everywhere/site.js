@@ -20,8 +20,11 @@
     { id: 'gmail', hosts: (h) => h === 'mail.google.com', probe: '.wl, body' }, // follow Gmail's own theme (its icons are images)
     {
       id: 'linkedin', hosts: (h) => h === 'www.linkedin.com' || h === 'linkedin.com',
-      dark: () => (root.classList.contains('theme--dark') ? true : root.classList.contains('theme--light') ? false : sys()),
-      watch: ['class'],
+      // LinkedIn keeps its theme on <body data-color-scheme="light|dark">
+      dark: () => {
+        const v = document.body?.getAttribute('data-color-scheme');
+        return v === 'dark' ? true : v === 'light' ? false : sys();
+      },
     },
     {
       id: 'x', hosts: (h) => /(^|\.)(x|twitter)\.com$/.test(h),

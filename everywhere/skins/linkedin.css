@@ -1,1 +1,107 @@
-/* Nothing skin: linkedin. Scoped to html.ht-skin-linkedin (see core.css for tokens). */
+/* =====================================================================
+   Nothing skin: LinkedIn
+   LinkedIn uses generated atomic class names that change every release,
+   so this skin hooks onto stable things only: landmarks (header, main,
+   aside, nav), componentkey names, data-testid, ARIA labels and roles.
+   It follows LinkedIn's own theme (body[data-color-scheme]): layout
+   containers go transparent over the Nothing base, and cards, menus and
+   dialogs get Nothing surfaces. Small elements (badges, chips) keep theirs.
+   ===================================================================== */
+
+/* ---------- type (LinkedIn's icons are SVG, so a full font swap is safe) ---------- */
+html.ht-skin-linkedin body,
+html.ht-skin-linkedin body *:not(code, pre, kbd, samp) { font-family: var(--n-sans) !important; }
+html.ht-skin-linkedin :is(h2, [data-testid="expandable-text-button"], header nav a span, [role="tab"]) {
+  font-family: var(--n-mono) !important;
+}
+html.ht-skin-linkedin :is([data-testid="expandable-text-button"], header nav a span, [role="tab"]) {
+  text-transform: uppercase !important;
+  letter-spacing: .08em !important;
+  font-size: 11px !important;
+}
+
+/* ---------- base ---------- */
+html.ht-skin-linkedin,
+html.ht-skin-linkedin body { background: var(--n-bg) !important; }
+/* layout containers show the Nothing base through */
+html.ht-skin-linkedin body :is(div, section, aside, main, nav, footer, ul, li):not(.video-js, .video-js *, [role="dialog"], [role="dialog"] *, [role="menu"], [role="listbox"], [role="tooltip"], [role="alertdialog"]) {
+  background-color: transparent !important;
+}
+html.ht-skin-linkedin header {
+  background: var(--n-bg) !important;
+  border-bottom: 1px solid var(--n-line) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- cards ---------- */
+html.ht-skin-linkedin :is([componentkey^="update-card-focus"], [componentkey="feed-tab-host_tab-bar"], aside section) {
+  background-color: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: var(--n-radius) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+/* post text */
+html.ht-skin-linkedin [data-testid="expandable-text-box"] { font-size: 14.5px !important; line-height: 1.55 !important; letter-spacing: -.003em !important; }
+/* comments hang off a dotted line */
+html.ht-skin-linkedin [componentkey^="replaceableComment_"] {
+  border-left: 2px dotted var(--n-fg-3) !important;
+  padding-left: 10px !important;
+  margin-left: 6px !important;
+}
+
+/* ---------- buttons: outline pills, mono caps ---------- */
+html.ht-skin-linkedin :is([componentkey^="update-card-focus"] button[aria-label^="Reaction button"], button[aria-label="Comment"], button[aria-label="Repost"], button[aria-label^="Send"]) {
+  border-radius: 999px !important;
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .08em !important;
+  font-size: 11.5px !important;
+  transition: background-color .2s, box-shadow .2s;
+}
+html.ht-skin-linkedin :is([componentkey^="update-card-focus"] button[aria-label^="Reaction button"], button[aria-label="Comment"], button[aria-label="Repost"], button[aria-label^="Send"]):hover {
+  background-color: var(--n-hover) !important;
+  box-shadow: inset 0 0 0 1px var(--n-line-2) !important;
+}
+html.ht-skin-linkedin button[aria-label^="Follow"] {
+  border-radius: 999px !important;
+  box-shadow: inset 0 0 0 1px var(--n-line-2) !important;
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .08em !important;
+}
+
+/* ---------- top nav ---------- */
+html.ht-skin-linkedin header nav a[aria-current="page"] { position: relative; }
+html.ht-skin-linkedin header nav a[aria-current="page"]::after {
+  content: ''; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2.5px;
+  border-radius: 50%; background: var(--n-red);
+}
+html.ht-skin-linkedin [data-testid="typeahead-input"],
+html.ht-skin-linkedin header input[type="text"],
+html.ht-skin-linkedin header input[role="combobox"] {
+  background: transparent !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: 999px !important;
+}
+html.ht-skin-linkedin :is([data-testid="typeahead-input"], header input[role="combobox"]):focus { border-color: var(--n-red) !important; }
+html.ht-skin-linkedin :is([data-testid="typeahead-input"], header input)::placeholder {
+  font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .14em; font-size: 12px;
+}
+
+/* ---------- menus, dialogs, tooltips ---------- */
+html.ht-skin-linkedin :is([role="menu"], [role="listbox"], [role="dialog"] > div:first-child) {
+  background-color: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: var(--n-radius) !important;
+}
+html.ht-skin-linkedin [role="tooltip"] {
+  background: var(--n-fg) !important; color: var(--n-on-fg) !important; border-radius: 999px !important;
+  font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px !important;
+}
+
+/* links inside posts and comments */
+html.ht-skin-linkedin [data-testid="expandable-text-box"] a { color: var(--n-link) !important; }
+
+/* the "…more" button masks the text behind it; match the card surface */
+html.ht-skin-linkedin [data-testid="expandable-text-button"] { background: var(--n-surface) !important; color: var(--n-fg-2) !important; }
