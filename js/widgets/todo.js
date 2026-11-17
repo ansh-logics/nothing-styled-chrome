@@ -98,7 +98,10 @@ export function mountTodo() {
         const r = e.target.closest('.check').getBoundingClientRect();
         burst(r.left + r.width / 2, r.top + r.height / 2);
         pulseGlyph();
-        if (todos().filter((t) => !t.done).length === 1) setTimeout(() => toast('All clear. Nice work.'), 250);
+        if (todos().filter((t) => !t.done).length === 1) {
+          setTimeout(() => toast('All clear. Nice work.'), 250);
+          pulseGlyph('strong');
+        }
       }
       patch(id, (t) => ({ ...t, done: !t.done }));
       requestAnimationFrame(() => $(`li[data-id="${CSS.escape(id)}"] .check`, list)?.focus());

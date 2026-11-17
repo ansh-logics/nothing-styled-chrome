@@ -164,3 +164,38 @@
 [data-theme="nothing"] .btn { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 [data-theme="nothing"] .seg span { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
 [data-theme="nothing"] .topbar .icon-btn { border: 1px solid var(--line); }
+
+/* ---------- polish: dot matrix + small motion ---------- */
+/* the date in dot matrix */
+[data-theme="nothing"] .date {
+  font-family: var(--font-dot);
+  font-weight: 700;
+  font-size: clamp(15px, 1.6vw, 19px);
+  letter-spacing: .06em;
+  color: var(--fg-2);
+}
+/* counts in dot matrix */
+[data-theme="nothing"] :is(#todo-count, .sessions > span:last-child, #note-count) {
+  font-family: var(--font-dot);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .04em;
+}
+/* hairlines brighten on hover */
+[data-theme="nothing"] .card { transition: border-color .25s var(--ease), background-color .5s var(--ease); }
+[data-theme="nothing"] .card:hover { border-color: var(--fg-3); }
+/* focus ring: the leading dot blinks while running */
+[data-theme="nothing"] #w-focus.running .ring-dots circle.head { animation: blink 1s steps(1) infinite; }
+/* search pill: a red caret dot when focused */
+[data-theme="nothing"] .search:focus-within::after {
+  content: ''; position: absolute; right: 16px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 50%; background: var(--accent); animation: blink 1.4s steps(1) infinite;
+}
+[data-theme="nothing"] .search:focus-within .hint { display: none; }
+/* tiles: dot hover marker */
+[data-theme="nothing"] .tile::after {
+  content: ''; position: absolute; left: 50%; bottom: 2px; width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 50%; background: var(--accent); opacity: 0; transform: scale(0);
+  transition: opacity .2s, transform .3s var(--ease-spring);
+}
+[data-theme="nothing"] .tile:hover::after, [data-theme="nothing"] .tile:focus-visible::after { opacity: 1; transform: scale(1); }
