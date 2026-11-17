@@ -388,3 +388,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
 @media (max-height: 640px) {
   .page { padding-top: 64px; }
 }
+
+/* Settings: site skin switches in two columns */
+#set-skins { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+@media (max-width: 420px) { #set-skins { grid-template-columns: 1fr; } }

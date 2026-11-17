@@ -43,7 +43,12 @@ async function render() {
   $('#site').checked = styleable && !(s.nOff || []).includes(host);
   $('#site-note').hidden = styleable;
   const sk = skinOf(host);
-  $('#skin-row').hidden = !(styleable && sk);
+  const siteOn = styleable && !(s.nOff || []).includes(host);
+  const skinOn = !!sk && siteOn && (s.skins || {})[sk.id] !== false;
+  $('#skin-group').hidden = !(styleable && sk);
+  $('#site-chip').hidden = !styleable;
+  $('#site-chip').classList.toggle('lit', siteOn);
+  $('#site-chip-text').textContent = !siteOn ? 'Off here' : skinOn ? 'Nothing skin' : 'Light touch';
   if (sk) {
     const name = sk.id === 'chat' ? (host === 'claude.ai' ? 'Claude' : 'ChatGPT') : sk.name;
     $('#skin-label').textContent = `${name} Nothing skin`;
