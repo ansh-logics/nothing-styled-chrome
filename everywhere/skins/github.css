@@ -99,3 +99,46 @@ html.ht-skin-github .IssueLabel { font-family: var(--n-mono) !important; text-tr
 
 /* ---------- loading bar ---------- */
 html.ht-skin-github :is(.turbo-progress-bar, .progress-pjax-loader .progress-pjax-loader-bar) { background: var(--n-red) !important; }
+
+/* ---------- contribution graph: Nothing red, drawn as dots ---------- */
+html.ht-skin-github.ht-dark,
+html.ht-skin-github.ht-dark [data-color-mode] {
+  --contribution-default-bgColor-0: #161616 !important;
+  --contribution-default-bgColor-1: #4d0d11 !important;
+  --contribution-default-bgColor-2: #851419 !important;
+  --contribution-default-bgColor-3: #c0171f !important;
+  --contribution-default-bgColor-4: #ff4047 !important;
+  --contribution-default-borderColor-0: transparent !important;
+  --contribution-default-borderColor-1: transparent !important;
+  --contribution-default-borderColor-2: transparent !important;
+  --contribution-default-borderColor-3: transparent !important;
+  --contribution-default-borderColor-4: transparent !important;
+}
+html.ht-skin-github:not(.ht-dark),
+html.ht-skin-github:not(.ht-dark) [data-color-mode] {
+  --contribution-default-bgColor-0: #e4e4df !important;
+  --contribution-default-bgColor-1: #f5b3b6 !important;
+  --contribution-default-bgColor-2: #ea6b71 !important;
+  --contribution-default-bgColor-3: #d71921 !important;
+  --contribution-default-bgColor-4: #8c0e14 !important;
+  --contribution-default-borderColor-0: transparent !important;
+  --contribution-default-borderColor-1: transparent !important;
+  --contribution-default-borderColor-2: transparent !important;
+  --contribution-default-borderColor-3: transparent !important;
+  --contribution-default-borderColor-4: transparent !important;
+}
+html.ht-skin-github .ContributionCalendar-day,
+html.ht-skin-github .ContributionCalendar-day[rx] { border-radius: 50% !important; outline: none !important; }
+html.ht-skin-github .ContributionCalendar-day:hover { box-shadow: 0 0 0 1.5px var(--n-fg) !important; }
+html.ht-skin-github .js-yearly-contributions h2 {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .02em !important;
+}
+html.ht-skin-github :is(.ContributionCalendar-label, .js-yearly-contributions .float-right .color-fg-muted, .ContributionCalendar-label span) {
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: 11px !important;
+}
