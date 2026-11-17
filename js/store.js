@@ -23,6 +23,9 @@ const SYNC = {
   focusMin: 25,
   breakMin: 5,
   sound: true,
+  wallpaper: 'bloom',
+  wallMotion: true,
+  layout: ['focus', 'todo', 'weather', 'quote', 'note'],
   widgets: { links: true, focus: true, todo: true, weather: true, quote: true, note: true },
   links: DEFAULT_LINKS,
 };
@@ -33,6 +36,7 @@ const LOCAL = {
   focus: { phase: 'focus', running: false, endsAt: 0, remaining: 0, day: '', sessions: 0 },
   weather: null, // { key, at, data }
   quoteShift: 0,
+  wallpaperImage: '', // data URL, kept local only
 };
 
 const hasChrome =

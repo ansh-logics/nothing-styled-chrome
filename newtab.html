@@ -17,7 +17,8 @@
 
   <div class="backdrop" aria-hidden="true">
     <div class="dotgrid"></div>
-    <div class="blobs"><i></i><i></i><i></i></div>
+    <div class="wall only-apple"></div>
+    <div class="grain only-apple"></div>
     <div class="ripple"></div>
   </div>
 
@@ -47,6 +48,7 @@
       </div>
 
       <form class="search" id="search" role="search" autocomplete="off">
+        <span class="search-ico only-apple" data-icon="search" aria-hidden="true"></span>
         <button type="button" class="engine" id="engine" title="Change search engine"></button>
         <label class="sr-only" for="q">Search the web or type a URL</label>
         <input id="q" name="q" type="text" spellcheck="false" placeholder="Search or type a URL" enterkeyhint="go">
@@ -102,6 +104,20 @@
               <label><input type="radio" name="mode" value="dark"><span>Dark</span></label>
             </div>
           </div>
+        </section>
+
+        <section class="set only-apple" id="sec-wallpaper">
+          <h3>Wallpaper</h3>
+          <div class="walls" id="set-walls" role="radiogroup" aria-label="Wallpaper"></div>
+          <div class="btn-row">
+            <label class="btn" for="set-photo-file" data-icon="plus">Use your own photo</label>
+            <input type="file" id="set-photo-file" accept="image/*" hidden>
+            <button type="button" class="btn ghost" id="set-photo-remove" hidden>Remove photo</button>
+          </div>
+          <label class="field row">
+            <span class="field-l">Slow motion</span>
+            <input class="switch" type="checkbox" id="set-wallmotion">
+          </label>
         </section>
 
         <section class="set" id="sec-you">
@@ -163,7 +179,7 @@
         </section>
 
         <section class="set" id="sec-widgets">
-          <h3>Show on the page</h3>
+          <h3>Widgets</h3>
           <div class="checks">
             <label class="field row"><span class="field-l">Quick links</span><input class="switch" type="checkbox" data-w="links"></label>
             <label class="field row"><span class="field-l">Focus timer</span><input class="switch" type="checkbox" data-w="focus"></label>
@@ -172,6 +188,8 @@
             <label class="field row"><span class="field-l">Daily quote</span><input class="switch" type="checkbox" data-w="quote"></label>
             <label class="field row"><span class="field-l">Scratch note</span><input class="switch" type="checkbox" data-w="note"></label>
           </div>
+          <p class="muted small">Drag a widget by its top edge to move it. Or focus its handle and use the arrow keys.</p>
+          <div class="btn-row"><button type="button" class="btn ghost" id="set-layout-reset">Reset widget order</button></div>
         </section>
 
         <section class="set" id="sec-data">

@@ -103,7 +103,7 @@ export function mountFocus() {
   card.innerHTML = `
     <header class="card-h">
       <h2 class="card-title" id="t-focus">Focus</h2>
-      <span class="pill" id="f-phase">Focus</span>
+      <span class="pill" id="f-phase" hidden></span>
     </header>
     <div class="focus-body">
       <div class="ring" id="f-ring">
@@ -163,7 +163,8 @@ export function mountFocus() {
 
     card.dataset.phase = f.phase;
     card.classList.toggle('running', f.running);
-    phase.textContent = f.phase === 'focus' ? 'Focus' : 'Break';
+    phase.textContent = f.phase === 'break' ? 'Break' : f.running ? 'In session' : f.remaining ? 'Paused' : '';
+    phase.hidden = !phase.textContent;
     sub.textContent = f.running ? (f.phase === 'focus' ? 'stay with it' : 'breathe') : f.remaining ? 'paused' : 'ready';
 
     const ic = f.running ? 'pause' : 'play';

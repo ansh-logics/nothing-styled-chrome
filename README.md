@@ -3,7 +3,7 @@
 A calm, playful new-tab home screen for **Chrome** and **Brave** (Manifest V3), with two original themes:
 
 - **Nothing-inspired**: monochrome, dot-matrix numerals, hairline cards, a single red light and a little light strip that pulses when something finishes.
-- **Apple-inspired**: frosted glass over slowly drifting colour, calm system type, soft depth and springy motion.
+- **Apple-inspired**: liquid-glass panels with a lit rim over an original abstract wallpaper, a lock-screen style clock, Spotlight-style search, app-icon tiles and springy motion.
 
 Both themes come in light and dark, and follow your system by default. These are original designs inspired by those looks. There are no logos, and no proprietary fonts are bundled (the Apple-inspired theme uses your OS's system font; the Nothing-inspired theme uses Space Mono / Space Grotesk only if you already have them installed, and otherwise falls back to system monospace).
 
@@ -30,6 +30,8 @@ To update after changing files, press the reload icon on the extension's card in
 | Weather | From [Open-Meteo](https://open-meteo.com) (free, no key). Pick a city or use your location, °C/°F, the next five hours. Cached for 30 minutes. |
 | Daily quote | A new line each day from a bundled list; skip or copy it. |
 | Scratch note | A plain notepad that saves as you type. |
+| Wallpapers | Apple-inspired theme only: five original silk-ribbon wallpapers (Bloom, Lagoon, Dune, Meadow, Graphite), each with a light and a dark version, or **your own photo** (resized and stored locally). Optional slow drift. Settings → Wallpaper. |
+| Rearrange widgets | Drag any widget by the handle at its top edge, or by the empty part of its header. The others slide out of the way and the order is remembered. Keyboard: Tab to the handle and use the arrow keys. `Esc` cancels a drag. Settings → Widgets → Reset widget order. |
 | Command palette | `⌘K` / `Ctrl+K`: jump to links, switch theme or appearance, control the timer, add a to-do, search the web. |
 | Secret | There is one. Old-school gamers will find it. |
 
@@ -59,6 +61,8 @@ js/main.js           starts everything
 js/store.js          chrome.storage wrapper (defaults, cache, change events)
 js/theme.js          theme + light/dark switching (View Transitions)
 js/keys.js           shortcuts + the secret
+js/layout.js         drag to rearrange widgets
+js/wallpaper.js      wallpapers (SVG) and your photo
 js/palette.js        command palette
 js/settings.js       settings drawer
 js/widgets/*.js      clock, search, links, focus, todo, weather, quote, note

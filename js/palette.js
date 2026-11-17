@@ -11,6 +11,7 @@ import { nextQuote } from './widgets/quote.js';
 import { refreshWeather } from './widgets/weather.js';
 import { openSettings } from './settings.js';
 import { openShortcuts } from './keys.js';
+import { resetLayout } from './layout.js';
 
 let dlg, input, list;
 let items = [];
@@ -47,6 +48,8 @@ function allCommands() {
     { label: 'Edit quick links', icon: 'link', run: () => setEditing(true) },
     { label: 'Show another quote', icon: 'next', run: nextQuote },
     { label: 'Refresh weather', icon: 'refresh', run: () => refreshWeather({ force: true }) },
+    { label: 'Change wallpaper', icon: 'theme', run: () => { if (store.get('theme') !== 'apple') store.set('theme', 'apple'); openSettings('wallpaper'); } },
+    { label: 'Reset widget order', icon: 'reset', run: resetLayout },
     { label: 'Open settings', icon: 'settings', hint: ',', run: () => openSettings() },
     { label: 'Keyboard shortcuts', icon: 'keyboard', hint: '?', run: openShortcuts },
   ].map((c) => ({ ...c, group: 'Actions' }));

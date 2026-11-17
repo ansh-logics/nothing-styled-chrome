@@ -5,6 +5,7 @@ import { dotSVG, dotIcon } from '../lib/dotmatrix.js';
 
 const TTL = 30 * 60 * 1000;
 let card;
+let root;
 let loading = false;
 
 function kindOf(code, isDay = 1) {
@@ -81,7 +82,7 @@ function header(extra = '') {
 }
 
 function renderEmpty() {
-  card.innerHTML = `${header()}
+  root.innerHTML = `${header()}
     <div class="wx-empty">
       ${iconPair('partly', 'lg')}
       <p>Add a place to see the weather here.</p>
@@ -93,12 +94,12 @@ function renderEmpty() {
 }
 
 function renderLoading(place) {
-  card.innerHTML = `${header()}
+  root.innerHTML = `${header()}
     <div class="wx-loading" aria-busy="true"><span class="loader" aria-hidden="true"><i></i><i></i><i></i></span><span class="muted small">Checking the sky over ${esc(place.name)}…</span></div>`;
 }
 
 function renderError(msg) {
-  card.innerHTML = `${header(`<button type="button" class="icon-btn sm" data-act="refresh" aria-label="Try again">${icon('refresh')}</button>`)}
+  root.innerHTML = `${header(`<button type="button" class="icon-btn sm" data-act="refresh" aria-label="Try again">${icon('refresh')}</button>`)}
     <div class="wx-empty"><p>${esc(msg)}</p><button type="button" class="btn" data-act="refresh">Try again</button></div>`;
 }
 
@@ -122,7 +123,7 @@ function render(data, place) {
     return `<li><span class="muted">${label}</span>${iconPair(hk.kind, 'sm')}<b>${Math.round(data.hourly.temperature_2m[i])}°</b></li>`;
   });
 
-  card.innerHTML = `${header(`<button type="button" class="icon-btn sm" data-act="refresh" aria-label="Refresh weather" title="Refresh">${icon('refresh')}</button>`)}
+  root.innerHTML = `${header(`<button type="button" class="icon-btn sm" data-act="refresh" aria-label="Refresh weather" title="Refresh">${icon('refresh')}</button>`)}
     <div class="wx">
       <div class="wx-now">
         ${iconPair(k.kind, 'lg')}
@@ -166,6 +167,8 @@ export async function refreshWeather({ force = false } = {}) {
 
 export function mountWeather(openSettings) {
   card = $('#w-weather');
+  card.innerHTML = '<div class="card-root"></div>';
+  root = card.firstElementChild;
   card.addEventListener('click', async (e) => {
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'refresh') refreshWeather({ force: true });

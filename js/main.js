@@ -12,6 +12,8 @@ import { mountNote } from './widgets/note.js';
 import { initSettings, openSettings } from './settings.js';
 import { initPalette } from './palette.js';
 import { initKeys } from './keys.js';
+import { initWallpaper } from './wallpaper.js';
+import { initLayout } from './layout.js';
 
 function applyVisibility() {
   const w = store.get('widgets');
@@ -25,6 +27,7 @@ function safely(name, fn) {
 async function start() {
   await store.init();
   theme.init();
+  safely('wallpaper', initWallpaper);
   hydrateIcons();
 
   safely('clock', mountClock);
@@ -38,12 +41,16 @@ async function start() {
   safely('settings', initSettings);
   safely('palette', initPalette);
   safely('keys', initKeys);
+  safely('layout', initLayout);
 
   $$('.grid > .card').forEach((el, i) => el.style.setProperty('--i', i));
   applyVisibility();
   store.on('widgets', applyVisibility);
 
   requestAnimationFrame(() => document.documentElement.classList.add('ready'));
+  // entrance animations run once; after that, moving or re-rendering
+  // elements must not replay them
+  setTimeout(() => document.documentElement.classList.add('settled'), 1600);
 }
 
 start();

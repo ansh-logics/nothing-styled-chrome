@@ -2,11 +2,11 @@
 
 /* Hero ---------------------------------------------------------------- */
 .hero { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-.ready .hero > * { animation: rise .8s var(--ease-spring) backwards; }
-.ready .hero > :nth-child(2) { animation-delay: 40ms; }
-.ready .hero > :nth-child(3) { animation-delay: 80ms; }
-.ready .hero > :nth-child(4) { animation-delay: 110ms; }
-.ready .hero > :nth-child(5) { animation-delay: 140ms; }
+.ready:not(.settled) .hero > * { animation: rise .8s var(--ease-spring) backwards; }
+.ready:not(.settled) .hero > :nth-child(2) { animation-delay: 40ms; }
+.ready:not(.settled) .hero > :nth-child(3) { animation-delay: 80ms; }
+.ready:not(.settled) .hero > :nth-child(4) { animation-delay: 110ms; }
+.ready:not(.settled) .hero > :nth-child(5) { animation-delay: 140ms; }
 
 .date {
   margin: 0;
@@ -30,10 +30,10 @@
   font: 200 clamp(76px, 15vw, 172px) / .92 var(--font-display);
   letter-spacing: -.045em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, var(--fg), color-mix(in srgb, var(--fg) 72%, transparent));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--fg);
+  white-space: nowrap;
 }
-.clock-text .colon { display: inline-block; transform: translateY(-.06em); opacity: .8; }
+.clock-text .colon { position: relative; top: -.06em; margin: 0 -.02em; }
 .clock-mer {
   font: 600 12px/1 var(--font-label); letter-spacing: .08em; color: var(--fg-2);
   margin-top: .9em;
@@ -110,7 +110,7 @@
   color: var(--fg); text-decoration: none;
   transition: transform .3s var(--ease-spring), background-color .2s;
 }
-.ready .tile { animation: rise .6s var(--ease-spring) backwards; animation-delay: calc(var(--i, 0) * 30ms + 160ms); }
+.ready:not(.settled) .tile { animation: rise .6s var(--ease-spring) backwards; animation-delay: calc(var(--i, 0) * 30ms + 160ms); }
 .tile:hover { background: var(--hover); transform: translateY(-3px); }
 .tile:active { transform: scale(.96); }
 .tile-ico {
@@ -160,7 +160,7 @@
 /* Focus ---------------------------------------------------------------- */
 .focus-body { flex: 1; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 28px); flex-wrap: wrap; }
 .ring { position: relative; width: 156px; height: 156px; flex: none; }
-.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ring-arc { transform: rotate(-90deg); }
 .ring-arc circle { fill: none; stroke-width: 7; }
 .ring-arc .track { stroke: var(--line); }
@@ -310,6 +310,64 @@
   0% { opacity: 1; transform: translate(-50%, -50%) scale(0); }
   100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
 }
+
+/* Drag to rearrange ---------------------------------------------------------------- */
+.grid { position: relative; }
+.card-grip {
+  position: absolute; top: 0; left: 50%; z-index: 2;
+  width: 56px; height: 18px; padding: 0; margin-left: -28px;
+  border: 0; background: none; cursor: grab; touch-action: none;
+  opacity: 0; transition: opacity .25s var(--ease);
+}
+.card-grip::after {
+  content: ''; position: absolute; left: 50%; top: 7px;
+  width: 34px; height: 4px; margin-left: -17px; border-radius: 4px;
+  background: var(--fg-3);
+  transition: background-color .2s, width .25s var(--ease-spring), margin .25s var(--ease-spring);
+}
+[data-theme="nothing"] .card-grip::after {
+  height: 4px; border-radius: 0; background: radial-gradient(circle, var(--fg-3) 1.4px, transparent 1.8px) 0 50% / 6px 4px repeat-x;
+}
+.card:hover .card-grip, .card-grip:focus-visible, .card.lifting .card-grip { opacity: 1; }
+.card-grip:hover::after, .card-grip:focus-visible::after { width: 44px; margin-left: -22px; background: var(--fg-2); }
+.card-grip:focus-visible { outline-offset: -2px; }
+@media (hover: none) { .card-grip { opacity: .6; } }
+.grid > .card .card-h { cursor: grab; }
+.grid > .card .card-h :is(button, input, a, label, select) { cursor: pointer; }
+.grid > .card .card-h label { cursor: text; }
+
+body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+.card.lifting {
+  transition: box-shadow .25s var(--ease) !important;
+  box-shadow: var(--shadow), 0 30px 70px -20px rgba(0,0,0,.45) !important;
+  pointer-events: none;
+  will-change: transform;
+}
+[data-theme="nothing"] .card.lifting { border-color: var(--fg-3); }
+.card.settling { transition: none !important; }
+.card-ph {
+  border-radius: var(--radius);
+  border: 1.5px dashed color-mix(in srgb, var(--fg) 22%, transparent);
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+[data-theme="apple"] .card-ph { border-style: solid; border-color: color-mix(in srgb, var(--hero-fg) 25%, transparent); background: color-mix(in srgb, var(--hero-fg) 8%, transparent); }
+
+/* Wallpaper swatches (settings) ---------------------------------------------------------------- */
+.walls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.wall-sw { position: relative; display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
+.wall-sw input { position: absolute; opacity: 0; pointer-events: none; }
+.wall-prev {
+  position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden;
+  background: var(--chip) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform .3s var(--ease-spring), box-shadow .2s;
+}
+.wall-prev svg { width: 100%; height: 100%; display: block; }
+.wall-sw:hover .wall-prev { transform: scale(1.03); }
+.wall-sw input:checked + .wall-prev { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.wall-sw input:focus-visible + .wall-prev { outline: 2px solid var(--focus); outline-offset: 3px; }
+.wall-name { font-size: 12px; color: var(--fg-2); text-align: center; }
+.wall-sw input:checked ~ .wall-name { color: var(--fg); font-weight: 600; }
 
 /* Small screens ---------------------------------------------------------------- */
 @media (max-width: 560px) {
