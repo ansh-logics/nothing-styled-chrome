@@ -2,9 +2,13 @@
   "manifest_version": 3,
   "name": "Home Tab",
   "short_name": "Home Tab",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "A calm, playful new-tab home screen with a Nothing-inspired and an Apple-inspired theme.",
   "minimum_chrome_version": "114",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },

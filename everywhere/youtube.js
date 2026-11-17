@@ -2,8 +2,14 @@
 // Part of "Nothing everywhere". It only draws the video's own frames onto a
 // tiny on-screen canvas (never reads pixels back) and toggles classes.
 (() => {
-  if (window.__homeTabYouTube) return;
-  window.__homeTabYouTube = true;
+  // Skip if a live copy is already running. A copy left behind by an older
+  // extension load has lost its connection (no runtime id), so take over.
+  try {
+    if (typeof window.__homeTabYouTube === 'function' && window.__homeTabYouTube()) return;
+  } catch (e) {}
+  window.__homeTabYouTube = () => {
+    try { return !!chrome.runtime?.id; } catch (e) { return false; }
+  };
 
   const KEYS = ['everywhere', 'nOff', 'ytSkin', 'ytAmbient'];
   const root = document.documentElement;
@@ -60,6 +66,7 @@
     detachAmbient(false);
     box = p.box;
     video = p.video;
+    document.getElementById('ht-ambient')?.remove(); // left by an older copy
     canvas = document.createElement('canvas');
     canvas.id = 'ht-ambient';
     canvas.width = W;
@@ -68,6 +75,7 @@
     ctx = canvas.getContext('2d', { alpha: false });
     box.classList.add('ht-amb-host');
     box.prepend(canvas);
+    root.classList.add('ht-yt-glow'); // lets the top bar turn to glass over the glow
     for (const ev of ['loadeddata', 'seeked', 'playing']) video.addEventListener(ev, drawFull);
     drawFull();
   }
@@ -76,6 +84,7 @@
     if (video) for (const ev of ['loadeddata', 'seeked', 'playing']) video.removeEventListener(ev, drawFull);
     canvas?.remove();
     box?.classList.remove('ht-amb-host');
+    root.classList.remove('ht-yt-glow');
     canvas = ctx = video = box = null;
     if (stopLoop && raf) {
       cancelAnimationFrame(raf);
@@ -83,7 +92,16 @@
     }
   }
 
+  const alive = () => {
+    try { return !!chrome.runtime?.id; } catch (e) { return false; }
+  };
+
   function loop(t) {
+    if (!alive()) {
+      // the extension was reloaded; the new copy takes over
+      detachAmbient();
+      return;
+    }
     raf = requestAnimationFrame(loop);
     if (t - checkAt > 1000) {
       checkAt = t;
@@ -100,8 +118,11 @@
   }
 
   /* ---------------- Fonts (bundled, OFL) ---------------- */
+  let fontsLoaded = false;
   function loadFonts() {
-    if (document.getElementById('ht-fonts')) return;
+    if (fontsLoaded) return;
+    fontsLoaded = true;
+    document.getElementById('ht-fonts')?.remove(); // may point at an older extension load
     const url = (f) => chrome.runtime.getURL('fonts/' + f);
     const style = document.createElement('style');
     style.id = 'ht-fonts';
@@ -162,9 +183,17 @@
   new MutationObserver(() => remapVars()).observe(root, { attributes: true, attributeFilter: ['dark'] });
 
   /* ---------------- State ---------------- */
+  let want = {};
+  function syncClasses() {
+    for (const [c, on] of Object.entries(want)) {
+      if (root.classList.contains(c) !== on) root.classList.toggle(c, on);
+    }
+  }
+  new MutationObserver(syncClasses).observe(root, { attributes: true, attributeFilter: ['class'] });
+
   function apply() {
-    root.classList.toggle('ht-yt', skinOn());
-    root.classList.toggle('ht-yt-amb', ambientOn());
+    want = { 'ht-yt': skinOn(), 'ht-yt-amb': ambientOn() };
+    syncClasses();
     if (skinOn()) loadFonts();
     remapVars();
     if (ambientOn()) startAmbient();

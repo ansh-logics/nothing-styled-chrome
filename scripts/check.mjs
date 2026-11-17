@@ -26,7 +26,7 @@ for (const k of ['name', 'version', 'description']) manifest[k] ? ok(`has ${k}`)
 /^\d+(\.\d+){0,3}$/.test(manifest.version) ? ok('version format') : fail('bad version format');
 const newtab = manifest.chrome_url_overrides?.newtab;
 newtab ? ok('chrome_url_overrides.newtab = ' + newtab) : fail('missing chrome_url_overrides.newtab');
-const refs = [newtab, manifest.action?.default_popup, ...Object.values(manifest.icons || {}), ...Object.values(manifest.action?.default_icon || {})].filter(Boolean);
+const refs = [newtab, manifest.background?.service_worker, manifest.action?.default_popup, ...Object.values(manifest.icons || {}), ...Object.values(manifest.action?.default_icon || {})].filter(Boolean);
 for (const r of refs) existsSync(join(root, r)) ? ok('exists: ' + r) : fail('missing file: ' + r);
 const allowedPerms = new Set(['storage', 'favicon', 'scripting', 'activeTab']);
 for (const p of manifest.permissions || []) allowedPerms.has(p) ? ok('permission: ' + p) : fail('unexpected permission: ' + p);
@@ -96,7 +96,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => {
   const p = join(d, f);
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
-const jsFiles = [...walk(join(root, 'js')), ...walk(join(root, 'everywhere'))].filter((f) => f.endsWith('.js'));
+const jsFiles = [...walk(join(root, 'js')), ...walk(join(root, 'everywhere')), join(root, 'background.js')].filter((f) => f.endsWith('.js'));
 for (const f of jsFiles) {
   const rel = relative(root, f);
   const src = readFileSync(f, 'utf8');

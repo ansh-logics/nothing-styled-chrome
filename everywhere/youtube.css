@@ -448,6 +448,23 @@ html.ht-yt-amb ytd-watch-flexy #cinematics-container { display: none !important;
 }
 html:not([dark]) #ht-ambient { opacity: .5; filter: blur(72px) saturate(1.5); }
 ytd-watch-flexy[fullscreen] #ht-ambient { display: none; }
+/* reach up under the top bar */
+ytd-watch-flexy:not([theater]) #ht-ambient { top: -16%; height: 124%; }
+
+/* Top bar turns to frosted glass over the glow, so the colour carries up into it */
+html.ht-yt-glow ytd-masthead,
+html.ht-yt-glow #masthead-container { background: transparent !important; }
+html.ht-yt-glow #background.ytd-masthead {
+  background: rgba(0, 0, 0, .42) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+  transition: background-color .4s ease;
+}
+html.ht-yt-glow:not([dark]) #background.ytd-masthead { background: rgba(242, 242, 239, .5) !important; }
+html.ht-yt-glow #background.ytd-masthead::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08), transparent);
+}
 
 @media (prefers-reduced-motion: reduce) {
   html.ht-yt :is(yt-thumbnail-view-model, ytd-thumbnail a#thumbnail) { transition: none !important; }

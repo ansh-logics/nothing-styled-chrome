@@ -51,7 +51,7 @@ An opt-in feature of Home Tab that gives regular websites a light Nothing touch:
     - **Player and menus:** black, rounded menus and tooltips; a player bezel with a dotted progress track, a white played bar and a red playhead.
   - **Ambience glow**: the video's colours spill softly around the player, updated about ten times a second. It replaces YouTube's own ambient mode while on and turns off in fullscreen.
 
-  It is plain CSS on top of YouTube's own colour and font variables, so it adds no work while you scroll. YouTube changes its page often, so if an update moves things around, a piece of the skin may stop applying until the styles are updated. Tabs that were already open need a reload the first time.
+  It is plain CSS on top of YouTube's own colour and font variables, so it adds no work while you scroll. YouTube changes its page often, so if an update moves things around, a piece of the skin may stop applying until the styles are updated. A small background worker re-registers the styles whenever the extension is reloaded or updated, or the browser starts, and restyles tabs that are already open, so you shouldn't need to reload them.
 
 Turn it on in **Settings → Nothing everywhere** or from the toolbar button. Your browser will then ask to let Home Tab "read and change data on all websites". That permission is optional and requested only at this point. The feature only adds styles and toggles classes on the page; it never reads page content. Turning it off unregisters the styles. Browser pages (`chrome://`, the Web Store, the built-in PDF viewer) can't be styled by any extension.
 

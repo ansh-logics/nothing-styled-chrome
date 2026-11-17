@@ -80,6 +80,21 @@ export async function ensure() {
   } catch (e) {}
 }
 
+/**
+ * Called by the background worker when the extension is installed, updated,
+ * reloaded or the browser starts: the browser drops registered scripts on
+ * updates, so register again and restyle tabs that are already open.
+ */
+export async function refresh({ injectOpen = false } = {}) {
+  if (!supported()) return;
+  try {
+    const { everywhere } = await chrome.storage.sync.get('everywhere');
+    if (!everywhere || !(await hasAccess())) return;
+    await register();
+    if (injectOpen) await injectIntoOpenTabs();
+  } catch (e) {}
+}
+
 export async function setSiteOff(host, off) {
   const { nOff = [] } = await chrome.storage.sync.get('nOff');
   const next = off ? [...new Set([...nOff, host])] : nOff.filter((h) => h !== host);
