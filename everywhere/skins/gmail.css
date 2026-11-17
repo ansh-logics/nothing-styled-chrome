@@ -135,3 +135,7 @@ html.ht-skin-gmail .T-ays {
 
 /* ---------- dark (Gmail's dark theme underneath) ---------- */
 html.ht-skin-gmail.ht-dark :is(.TO .nU a, .nU), html.ht-skin-gmail.ht-dark .aeN:not(.bhZ) .bsU { color: var(--n-fg-2) !important; }
+
+/* ---------- motion ---------- */
+html.ht-skin-gmail .TO.nZ::after,
+html.ht-skin-gmail tr.zA.zE .yW::before { animation: ht-dot-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }

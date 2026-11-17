@@ -474,3 +474,37 @@ html.ht-yt-glow #background.ytd-masthead::after {
   html.ht-yt :is(yt-thumbnail-view-model, ytd-thumbnail a#thumbnail) { transition: none !important; }
   #ht-ambient { transition: none; }
 }
+
+/* ---------- shared motion ---------- */
+@keyframes ht-dot-in {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes ht-dots {
+  0%, 100% { opacity: .2; }
+  40% { opacity: 1; }
+}
+
+/* ---------- motion + loading ---------- */
+html.ht-yt :is(ytd-guide-entry-renderer[active] tp-yt-paper-item::after,
+  .ytShelfHeaderLayoutTitle::before, ytd-rich-shelf-renderer #title::before, ytd-reel-shelf-renderer #title::before,
+  #pinned-comment-badge::before) { animation: ht-dot-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+/* page navigation bar in red */
+html.ht-yt yt-page-navigation-progress #progress,
+html.ht-yt yt-page-navigation-progress .progress { background: #d71921 !important; }
+/* buffering: a three-dot dot-matrix loader instead of the spinner */
+html.ht-yt #movie_player .ytp-spinner-container,
+html.ht-yt #movie_player .ytp-spinner-rotator { opacity: 0 !important; }
+html.ht-yt #movie_player .ytp-spinner { width: 64px !important; height: 14px !important; margin-left: -32px !important; margin-top: -7px !important; }
+html.ht-yt #movie_player .ytp-spinner::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle, #fff 4px, transparent 4.5px) 0 50% / 14px 14px no-repeat,
+    radial-gradient(circle, #fff 4px, transparent 4.5px) 25px 50% / 14px 14px no-repeat,
+    radial-gradient(circle, #d71921 4px, transparent 4.5px) 50px 50% / 14px 14px no-repeat;
+  animation: ht-dots 1.1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ht-yt * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+}

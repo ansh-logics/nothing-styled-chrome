@@ -115,3 +115,6 @@ html.ht-skin-wikipedia .cdx-search-input__end-button,
 html.ht-skin-wikipedia .cdx-button--weight-primary { border-radius: 999px !important; }
 /* banners (fundraising, site notices) */
 html.ht-skin-wikipedia #siteNotice, html.ht-skin-wikipedia .cdx-message { background-color: var(--n-surface) !important; border-color: var(--n-line) !important; }
+
+/* ---------- motion ---------- */
+html.ht-skin-wikipedia .mw-parser-output .mw-heading2 h2::before { animation: ht-dot-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }

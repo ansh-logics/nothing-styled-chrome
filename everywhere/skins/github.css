@@ -96,3 +96,6 @@ html.ht-skin-github .TimelineItem::before {
 
 /* labels keep their colours, but in mono caps */
 html.ht-skin-github .IssueLabel { font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .06em; }
+
+/* ---------- loading bar ---------- */
+html.ht-skin-github :is(.turbo-progress-bar, .progress-pjax-loader .progress-pjax-loader-bar) { background: var(--n-red) !important; }

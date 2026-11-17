@@ -115,3 +115,6 @@ html.ht-skin-linkedin :is(a[href*="/me/profile-views"], a[href*="/analytics/"], 
   letter-spacing: .02em !important;
 }
 html.ht-skin-linkedin button[aria-label^="Follow"] span { color: var(--n-red) !important; }
+
+/* ---------- motion ---------- */
+html.ht-skin-linkedin header nav a[aria-current="page"]::after { animation: ht-dot-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }

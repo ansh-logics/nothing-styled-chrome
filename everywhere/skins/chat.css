@@ -110,3 +110,7 @@ html.ht-skin-chat[data-ht-host="claude.ai"] aside.dframe-sidebar { border-right:
 /* the sidebar sets its own colour tokens on itself, so colour it directly */
 html.ht-skin-chat.ht-dark[data-ht-host="claude.ai"] aside.dframe-sidebar { background-color: #050505 !important; }
 html.ht-skin-chat:not(.ht-dark)[data-ht-host="claude.ai"] aside.dframe-sidebar { background-color: #ebebe7 !important; }
+
+/* ---------- motion ---------- */
+html.ht-skin-chat nav a[aria-current="page"]::after,
+html.ht-skin-chat [data-testid="sidebar"] a[aria-current="page"]::after { animation: ht-dot-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }

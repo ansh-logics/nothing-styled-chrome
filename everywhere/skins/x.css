@@ -115,3 +115,6 @@ html.ht-skin-x [data-testid="icon-verified"] { color: var(--n-fg) !important; }
 /* premium upsell button in the sidebar: white (or black) pill like Post */
 html.ht-skin-x [data-testid="sidebarColumn"] a[href*="premium"] { background-color: var(--n-fg) !important; border-color: var(--n-fg) !important; }
 html.ht-skin-x [data-testid="sidebarColumn"] a[href*="premium"] span { color: var(--n-on-fg) !important; font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .1em; font-size: 12px !important; }
+
+/* ---------- motion ---------- */
+html.ht-skin-x header[role="banner"] nav a > div::after { animation: ht-dot-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }
