@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Home Tab",
   "short_name": "Home Tab",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "description": "A calm, playful new-tab home screen with a Nothing-inspired and an Apple-inspired theme.",
   "minimum_chrome_version": "114",
   "chrome_url_overrides": {
@@ -25,6 +25,17 @@
   ],
   "optional_host_permissions": [
     "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*"
+      ],
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*"
+      ]
+    }
   ],
   "icons": {
     "16": "icons/icon16.png",

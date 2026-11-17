@@ -41,6 +41,17 @@ An opt-in feature of Home Tab that gives regular websites a light Nothing touch:
 - slim, monochrome scrollbars
 - optional: monospace headings, black & white images and video (hover to see colour), or the whole page in black & white
 - switch it off for any site from the **Home Tab toolbar button** (pin it from the puzzle-piece menu)
+- **YouTube**, on by default once the feature is on, with two switches:
+  - **Nothing look**: a full Nothing-style YouTube.
+    - **Type:** dot-matrix headings, counts, duration badges and player time; a grotesk sans for titles and comments; mono uppercase labels for metadata, chips, buttons and menus.
+    - **Colour:** pure black (or Nothing paper in YouTube's light theme) with one red accent.
+    - **Feeds:** hairline thumbnails that lift on hover and an outlined chip bar.
+    - **Watch page:** outlined action pills, a white Subscribe pill and a hairline description card.
+    - **Comments:** a dot-matrix comment count, hairline-separated threads, and replies hanging off a dotted thread line.
+    - **Player and menus:** black, rounded menus and tooltips; a player bezel with a dotted progress track, a white played bar and a red playhead.
+  - **Ambience glow**: the video's colours spill softly around the player, updated about ten times a second. It replaces YouTube's own ambient mode while on and turns off in fullscreen.
+
+  It is plain CSS on top of YouTube's own colour and font variables, so it adds no work while you scroll. YouTube changes its page often, so if an update moves things around, a piece of the skin may stop applying until the styles are updated. Tabs that were already open need a reload the first time.
 
 Turn it on in **Settings → Nothing everywhere** or from the toolbar button. Your browser will then ask to let Home Tab "read and change data on all websites". That permission is optional and requested only at this point. The feature only adds styles and toggles classes on the page; it never reads page content. Turning it off unregisters the styles. Browser pages (`chrome://`, the Web Store, the built-in PDF viewer) can't be styled by any extension.
 
@@ -66,6 +77,10 @@ Turn it on in **Settings → Nothing everywhere** or from the toolbar button. Yo
 `/` search · `⌘K`/`Ctrl+K` palette · `1`–`9` links (`Shift` for a new tab) · `T` theme · `D` system/light/dark · `F` focus start/pause · `A` add to-do · `N` note · `,` settings · `?` shortcuts · `Esc` close.
 
 > Chrome puts the cursor in the address bar when a new tab opens, so page shortcuts work once you click the page (or press `/` after clicking).
+
+## Fonts
+
+Bundled under the SIL Open Font License (see `fonts/OFL-*.txt`): [Doto](https://github.com/oliverlalan/Doto) (dot matrix), [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and [Space Mono](https://github.com/googlefonts/spacemono). They're used by the Nothing-inspired theme and by Nothing YouTube. These are free look-alikes in spirit; no proprietary fonts are included.
 
 ## Privacy
 

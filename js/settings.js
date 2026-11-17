@@ -199,6 +199,8 @@ function initEverywhere() {
   bindCheck('#set-ev-mono', 'nMono');
   bindCheck('#set-ev-media', 'nMedia');
   bindCheck('#set-ev-bw', 'nBW');
+  bindCheck('#set-yt-skin', 'ytSkin');
+  bindCheck('#set-yt-amb', 'ytAmbient');
   store.on('everywhere', sync);
   store.on('nOff', renderOff);
   sync();

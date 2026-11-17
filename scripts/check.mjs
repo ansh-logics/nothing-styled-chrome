@@ -31,6 +31,25 @@ for (const r of refs) existsSync(join(root, r)) ? ok('exists: ' + r) : fail('mis
 const allowedPerms = new Set(['storage', 'favicon', 'scripting', 'activeTab']);
 for (const p of manifest.permissions || []) allowedPerms.has(p) ? ok('permission: ' + p) : fail('unexpected permission: ' + p);
 
+// 1a. bundled fonts + web-accessible resources
+for (const f of ['Doto.ttf', 'SpaceGrotesk.ttf', 'SpaceMono-Regular.ttf', 'SpaceMono-Bold.ttf', 'OFL-Doto.txt', 'OFL-SpaceGrotesk.txt', 'OFL-SpaceMono.txt']) {
+  existsSync(join(root, 'fonts', f)) ? ok('font: ' + f) : fail('missing fonts/' + f);
+}
+for (const war of manifest.web_accessible_resources || []) {
+  for (const r of war.resources || []) {
+    const dir = r.endsWith('/*') ? r.slice(0, -2) : r;
+    existsSync(join(root, dir)) ? ok('web accessible: ' + r) : fail('web accessible resource missing: ' + r);
+  }
+}
+for (const [css, re] of [['css/nothing.css', /url\("(\.\.\/fonts\/[^"]+)"\)/g]]) {
+  for (const [, u] of readFileSync(join(root, css), 'utf8').matchAll(re)) {
+    existsSync(resolve(root, 'css', u)) || fail(`${css}: font not found ${u}`);
+  }
+}
+for (const [, f] of readFileSync(join(root, 'everywhere/youtube.js'), 'utf8').matchAll(/url\('([^']+\.ttf)'\)/g)) {
+  existsSync(join(root, 'fonts', f)) || fail(`youtube.js: font not found ${f}`);
+}
+
 // 1b. the two browser themes
 for (const t of ['nothing-dark', 'nothing-light']) {
   const dir = join(root, 'themes', t);

@@ -32,6 +32,8 @@ const SYNC = {
   nMedia: false,
   nBW: false,
   nOff: [],
+  ytSkin: true,
+  ytAmbient: true,
   widgets: { links: true, focus: true, todo: true, weather: true, quote: true, note: true },
   links: DEFAULT_LINKS,
 };

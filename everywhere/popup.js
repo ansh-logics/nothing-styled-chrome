@@ -1,7 +1,7 @@
 import { enable, disable, hasAccess, ensure, setSiteOff } from './control.js';
 
 const $ = (s) => document.querySelector(s);
-const KEYS = ['everywhere', 'nMono', 'nMedia', 'nBW', 'nOff'];
+const KEYS = ['everywhere', 'nMono', 'nMedia', 'nBW', 'nOff', 'ytSkin', 'ytAmbient'];
 let host = '';
 let styleable = false;
 
@@ -30,7 +30,10 @@ async function render() {
   $('#site').disabled = !styleable;
   $('#site').checked = styleable && !(s.nOff || []).includes(host);
   $('#site-note').hidden = styleable;
-  for (const el of document.querySelectorAll('[data-k]')) el.checked = !!s[el.dataset.k];
+  for (const el of document.querySelectorAll('[data-k]')) {
+    const v = s[el.dataset.k];
+    el.checked = v === undefined ? el.dataset.default === 'on' : !!v;
+  }
 }
 
 $('#turn-on').addEventListener('click', async () => {

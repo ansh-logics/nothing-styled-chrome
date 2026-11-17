@@ -1,0 +1,455 @@
+/* =====================================================================
+   Nothing YouTube
+   The Nothing look across YouTube: tokens, type, feeds, watch page,
+   comments, menus and player. Pure CSS, scoped to html.ht-yt
+   (and html.ht-yt-amb for the ambience glow), so it costs nothing
+   while switched off.
+
+   Type (bundled OFL fonts, loaded by youtube.js):
+     HT Dot     = Doto           dot matrix: headings, counts, badges, time
+     HT Grotesk = Space Grotesk  body, titles, comments
+     HT Mono    = Space Mono     labels, metadata, buttons, menus
+   ===================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+html.ht-yt {
+  --n-dot: "HT Dot", "Doto", "Space Mono", ui-monospace, monospace;
+  --n-sans: "HT Grotesk", "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --n-mono: "HT Mono", "Space Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --n-red: #d71921;
+  --n-ease: cubic-bezier(.2, .7, .1, 1);
+  scrollbar-color: rgba(128, 128, 128, .45) transparent;
+  scrollbar-width: thin;
+}
+html.ht-yt[dark], html.ht-yt [dark] {
+  --n-bg: #000;
+  --n-surface: #0b0b0b;
+  --n-surface-2: #141414;
+  --n-line: #232323;
+  --n-line-2: #333;
+  --n-fg: #f4f4f4;
+  --n-fg-2: #9b9b9b;
+  --n-fg-3: #5c5c5c;
+  --n-link: #ff5a60;
+  --n-hover: rgba(255, 255, 255, .07);
+
+  --yt-sys-color-baseline--base-background: #000 !important;
+  --yt-sys-color-baseline--raised-background: #0b0b0b !important;
+  --yt-sys-color-baseline--menu-background: #0b0b0b !important;
+  --yt-sys-color-baseline--surface-container: #0b0b0b !important;
+  --yt-sys-color-baseline--frosted-glass-desktop: rgba(0, 0, 0, .86) !important;
+  --yt-sys-color-baseline--text-primary: #f4f4f4 !important;
+  --yt-sys-color-baseline--text-secondary: #9b9b9b !important;
+  --yt-sys-color-baseline--text-disabled: #5c5c5c !important;
+  --yt-sys-color-baseline--outline: #2a2a2a !important;
+  --yt-sys-color-baseline--additive-background: rgba(255, 255, 255, .07) !important;
+  --yt-sys-color-baseline--button-chip-background-hover: rgba(255, 255, 255, .14) !important;
+  --yt-sys-color-baseline--call-to-action: #ff5a60 !important;
+  --yt-sys-color-baseline--call-to-action-hover: #ff7a7f !important;
+  --yt-sys-color-baseline--static-brand-red: #d71921 !important;
+  --yt-sys-color-baseline--inverted-background: #f4f4f4 !important;
+  --yt-deprecated-general-background-a: #000 !important;
+  --yt-deprecated-general-background-b: #000 !important;
+  --yt-deprecated-general-background-c: #000 !important;
+}
+html.ht-yt:not([dark]), html.ht-yt [light] {
+  --n-bg: #f2f2ef;
+  --n-surface: #fafaf8;
+  --n-surface-2: #ebebe7;
+  --n-line: #d9d9d4;
+  --n-line-2: #c6c6c0;
+  --n-fg: #0b0b0b;
+  --n-fg-2: #6b6b68;
+  --n-fg-3: #a3a39f;
+  --n-link: #c4141c;
+  --n-hover: rgba(0, 0, 0, .05);
+
+  --yt-sys-color-baseline--base-background: #f2f2ef !important;
+  --yt-sys-color-baseline--raised-background: #fafaf8 !important;
+  --yt-sys-color-baseline--menu-background: #fafaf8 !important;
+  --yt-sys-color-baseline--surface-container: #fafaf8 !important;
+  --yt-sys-color-baseline--frosted-glass-desktop: rgba(242, 242, 239, .88) !important;
+  --yt-sys-color-baseline--text-primary: #0b0b0b !important;
+  --yt-sys-color-baseline--text-secondary: #6b6b68 !important;
+  --yt-sys-color-baseline--text-disabled: #a3a39f !important;
+  --yt-sys-color-baseline--outline: #d9d9d4 !important;
+  --yt-sys-color-baseline--additive-background: rgba(0, 0, 0, .05) !important;
+  --yt-sys-color-baseline--button-chip-background-hover: rgba(0, 0, 0, .1) !important;
+  --yt-sys-color-baseline--call-to-action: #c4141c !important;
+  --yt-sys-color-baseline--call-to-action-hover: #d71921 !important;
+  --yt-sys-color-baseline--static-brand-red: #d71921 !important;
+  --yt-deprecated-general-background-a: #f2f2ef !important;
+  --yt-deprecated-general-background-b: #f2f2ef !important;
+  --yt-deprecated-general-background-c: #f2f2ef !important;
+}
+
+/* ---------- 2. Global type ---------- */
+html.ht-yt, html.ht-yt body, html.ht-yt * { font-family: var(--n-sans) !important; }
+html.ht-yt body { -webkit-font-smoothing: antialiased; }
+/* keep captions in YouTube's caption face so they stay easy to read */
+html.ht-yt .caption-window, html.ht-yt .caption-window * { font-family: "YouTube Noto", Roboto, Arial, sans-serif !important; }
+
+/* Mono labels */
+html.ht-yt :is(
+  .ytContentMetadataViewModelMetadataText, .ytContentMetadataViewModelDelimiter,
+  ytd-video-meta-block #metadata-line span, ytd-video-meta-block #byline-container,
+  #owner-sub-count, ytd-watch-info-text, #info-container, #info-container span,
+  .ytSpecButtonShapeNextButtonTextContent, yt-button-shape button,
+  #published-time-text, #published-time-text a, #vote-count-middle, #author-text, #author-text span,
+  yt-sort-filter-sub-menu-renderer #label, yt-sort-filter-sub-menu-renderer #icon-label,
+  tp-yt-paper-button#more, tp-yt-paper-button#less, #pinned-comment-badge,
+  #guide-section-title, ytd-guide-collapsible-section-entry-renderer #expander-item .title,
+  .ytChipShapeChip, yt-chip-cloud-chip-renderer, .ytTabShapeTab, .yt-tab-shape-wiz__tab, yt-tab-shape,
+  .ytBadgeShapeDefault .ytBadgeShapeText, ytd-badge-supported-renderer .badge,
+  ytd-menu-service-item-renderer yt-formatted-string, tp-yt-paper-item, .ytListItemViewModelTitle, .yt-list-item-view-model__title,
+  tp-yt-paper-tooltip #tooltip, .ytTooltipContainerDefaultTooltipContent,
+  .ytSearchboxComponentSuggestionsContainer, ytd-mini-guide-entry-renderer .title
+) {
+  font-family: var(--n-mono) !important;
+}
+html.ht-yt :is(
+  .ytContentMetadataViewModelMetadataText, ytd-video-meta-block #metadata-line span,
+  #owner-sub-count, #info-container span, #published-time-text a, #vote-count-middle,
+  .ytSpecButtonShapeNextButtonTextContent, #guide-section-title,
+  .ytChipShapeChip, .ytTabShapeTab, .yt-tab-shape-wiz__tab,
+  ytd-menu-service-item-renderer yt-formatted-string, .ytListItemViewModelTitle,
+  tp-yt-paper-tooltip #tooltip, .ytTooltipContainerDefaultTooltipContent,
+  tp-yt-paper-button#more, tp-yt-paper-button#less, #pinned-comment-badge, yt-sort-filter-sub-menu-renderer #label,
+  ytd-mini-guide-entry-renderer .title
+) {
+  text-transform: uppercase !important;
+  letter-spacing: .08em !important;
+  font-size: 11.5px !important;
+  line-height: 1.6 !important;
+}
+
+/* Dot matrix */
+html.ht-yt :is(
+  .ytShelfHeaderLayoutTitle, ytd-rich-shelf-renderer #title, ytd-reel-shelf-renderer #title, ytd-shelf-renderer #title-text,
+  ytd-comments-header-renderer #count .count-text, ytd-comments-header-renderer #count yt-formatted-string,
+  yt-page-header-renderer h1, yt-dynamic-text-view-model h1, .yt-page-header-view-model__page-header-title,
+  #movie_player .ytp-time-current, #movie_player .ytp-time-duration, #movie_player .ytp-time-separator
+) {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .02em !important;
+}
+
+/* ---------- 3. Masthead + search ---------- */
+html.ht-yt #masthead-container, html.ht-yt ytd-masthead, html.ht-yt #background.ytd-masthead { background: var(--n-bg) !important; }
+html.ht-yt .ytSearchboxComponentInputBox {
+  background: transparent !important;
+  border: 1px solid var(--n-line) !important;
+  border-right: 0 !important;
+  border-radius: 999px 0 0 999px !important;
+  transition: border-color .2s var(--n-ease);
+}
+html.ht-yt .ytSearchboxComponentSearchButton {
+  background: var(--n-surface-2) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: 0 999px 999px 0 !important;
+}
+html.ht-yt .ytSearchboxComponentInputBox:focus-within { border-color: var(--n-red) !important; box-shadow: none !important; }
+html.ht-yt .ytSearchboxComponentInput { font-size: 15px !important; }
+html.ht-yt .ytSearchboxComponentInput::placeholder {
+  font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--n-fg-3);
+}
+html.ht-yt .ytSearchboxComponentSuggestionsContainer {
+  background: var(--n-surface) !important; border: 1px solid var(--n-line) !important; border-radius: 20px !important;
+}
+
+/* ---------- 4. Left guide ---------- */
+html.ht-yt tp-yt-app-drawer #contentContainer, html.ht-yt #guide-content, html.ht-yt ytd-mini-guide-renderer { background: var(--n-bg) !important; }
+html.ht-yt #guide-section-title { color: var(--n-fg-3) !important; font-size: 10.5px !important; letter-spacing: .16em !important; }
+html.ht-yt ytd-guide-section-renderer { border-bottom: 1px solid var(--n-line) !important; }
+html.ht-yt ytd-guide-entry-renderer tp-yt-paper-item { border-radius: 12px !important; }
+html.ht-yt ytd-guide-entry-renderer[active] tp-yt-paper-item { background: transparent !important; }
+html.ht-yt ytd-guide-entry-renderer[active] tp-yt-paper-item::after {
+  content: ''; flex: none; width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: var(--n-red);
+}
+html.ht-yt ytd-guide-entry-renderer[active] .title { font-weight: 600 !important; }
+html.ht-yt ytd-guide-entry-renderer:not([active]) tp-yt-paper-item:hover { background: var(--n-hover) !important; }
+
+/* ---------- 5. Chips + tabs ---------- */
+html.ht-yt .ytChipShapeChip {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--n-line) !important;
+  border-radius: 999px !important;
+  color: var(--n-fg) !important;
+  transition: background-color .2s, box-shadow .2s;
+}
+html.ht-yt .ytChipShapeChip:hover { background: var(--n-hover) !important; box-shadow: inset 0 0 0 1px var(--n-line-2) !important; }
+html.ht-yt .ytChipShapeActive, html.ht-yt .ytChipShapeChip.ytChipShapeActive {
+  background: var(--n-fg) !important; color: var(--n-bg) !important; box-shadow: none !important;
+}
+html.ht-yt #chips-wrapper, html.ht-yt ytd-feed-filter-chip-bar-renderer #chips-wrapper { background: var(--n-bg) !important; }
+html.ht-yt :is(.ytTabShapeTab, .yt-tab-shape-wiz__tab) { color: var(--n-fg-2) !important; }
+html.ht-yt yt-tab-shape[aria-selected="true"] :is(.ytTabShapeTab, .yt-tab-shape-wiz__tab) { color: var(--n-fg) !important; }
+html.ht-yt :is(.ytTabShapeTabBar, .yt-tab-shape-wiz__tab-bar) { background: var(--n-red) !important; height: 2px !important; }
+
+/* ---------- 6. Feeds: home, subscriptions, search, channel, up next ---------- */
+html.ht-yt :is(yt-thumbnail-view-model, ytd-thumbnail a#thumbnail) {
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--n-line);
+  transition: transform .35s var(--n-ease), box-shadow .35s var(--n-ease);
+}
+html.ht-yt ytd-thumbnail a#thumbnail img, html.ht-yt .ytThumbnailViewModelImage { border-radius: inherit !important; }
+html.ht-yt :is(yt-lockup-view-model, ytd-video-renderer, ytd-rich-item-renderer):hover :is(yt-thumbnail-view-model, ytd-thumbnail a#thumbnail) {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px var(--n-line-2), 0 14px 30px -18px rgba(0, 0, 0, .8);
+}
+/* compact sidebar cards a little tighter */
+html.ht-yt #secondary yt-thumbnail-view-model { border-radius: 12px !important; }
+
+/* titles */
+html.ht-yt :is(.ytLockupMetadataViewModelTitle, #video-title, .shortsLockupViewModelHostMetadataTitle) {
+  font-weight: 500 !important;
+  letter-spacing: -.005em !important;
+  line-height: 1.35 !important;
+}
+html.ht-yt .ytContentMetadataViewModelMetadataText { color: var(--n-fg-2) !important; }
+html.ht-yt .ytContentMetadataViewModelDelimiter { color: var(--n-fg-3) !important; }
+
+/* duration badges: black pill, dot-matrix digits */
+html.ht-yt :is(.ytBadgeShapeThumbnailDefault, ytd-thumbnail-overlay-time-status-renderer .badge-shape, ytd-thumbnail-overlay-time-status-renderer #time-status) {
+  background: rgba(0, 0, 0, .82) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+html.ht-yt :is(.ytBadgeShapeThumbnailDefault .ytBadgeShapeText, ytd-thumbnail-overlay-time-status-renderer .badge-shape-wiz__text, ytd-thumbnail-overlay-time-status-renderer #text) {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  letter-spacing: .04em !important;
+  color: #fff !important;
+}
+/* small text badges (New, 4K, CC) */
+html.ht-yt .ytBadgeShapeDefault {
+  background: transparent !important; box-shadow: inset 0 0 0 1px var(--n-line-2); border-radius: 6px !important;
+}
+html.ht-yt .ytBadgeShapeDefault .ytBadgeShapeText { text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px !important; }
+
+/* avatars get a hairline ring */
+html.ht-yt :is(.ytSpecAvatarShapeImage, yt-img-shadow#avatar img, #author-thumbnail img) { box-shadow: 0 0 0 1px var(--n-line); }
+
+/* shelves (Shorts, Latest …): dot-matrix titles with a red dot */
+html.ht-yt :is(.ytShelfHeaderLayoutTitle, ytd-rich-shelf-renderer #title, ytd-reel-shelf-renderer #title) {
+  font-size: 24px !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+}
+html.ht-yt :is(.ytShelfHeaderLayoutTitle, ytd-rich-shelf-renderer #title, ytd-reel-shelf-renderer #title)::before {
+  content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--n-red);
+}
+html.ht-yt .ytShelfHeaderLayoutLeadingImage { display: none !important; }
+html.ht-yt .shortsLockupViewModelHostThumbnailParentContainerRounded,
+html.ht-yt ytm-shorts-lockup-view-model yt-thumbnail-view-model { border-radius: 18px !important; }
+html.ht-yt ytd-rich-section-renderer, html.ht-yt ytd-item-section-renderer #contents > ytd-reel-shelf-renderer { border-color: var(--n-line) !important; }
+
+/* channel page header */
+html.ht-yt :is(yt-page-header-renderer h1, yt-dynamic-text-view-model h1, .yt-page-header-view-model__page-header-title) { font-size: 40px !important; line-height: 1.1 !important; }
+
+/* ---------- 7. Watch page ---------- */
+html.ht-yt ytd-watch-metadata #title h1, html.ht-yt ytd-watch-metadata #title h1 yt-formatted-string {
+  font-weight: 600 !important;
+  font-size: 22px !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.012em !important;
+}
+html.ht-yt ytd-watch-metadata #owner #channel-name { font-weight: 600 !important; }
+html.ht-yt #owner-sub-count { color: var(--n-fg-2) !important; }
+
+/* action pills: hairline outlines instead of grey fills */
+html.ht-yt ytd-watch-metadata #actions .ytSpecButtonShapeNextTonal,
+html.ht-yt ytd-watch-metadata #actions .ytSpecButtonShapeNextMono.ytSpecButtonShapeNextTonal {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--n-line) !important;
+}
+html.ht-yt ytd-watch-metadata #actions .ytSpecButtonShapeNextTonal:hover { background: var(--n-hover) !important; box-shadow: inset 0 0 0 1px var(--n-line-2) !important; }
+html.ht-yt .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper {
+  border-radius: 999px !important;
+  box-shadow: inset 0 0 0 1px var(--n-line) !important;
+  background: transparent !important;
+}
+html.ht-yt .ytSegmentedLikeDislikeButtonViewModelSegmentedButtonsWrapper .ytSpecButtonShapeNextTonal { box-shadow: none !important; }
+html.ht-yt like-button-view-model .ytSpecButtonShapeNextButtonTextContent {
+  font-family: var(--n-dot) !important; font-weight: 800 !important; font-size: 16px !important; letter-spacing: .03em !important;
+}
+/* subscribe: white pill, mono caps */
+html.ht-yt #subscribe-button .ytSpecButtonShapeNextFilled { background: var(--n-fg) !important; color: var(--n-bg) !important; }
+html.ht-yt #subscribe-button .ytSpecButtonShapeNextTonal { background: transparent !important; box-shadow: inset 0 0 0 1px var(--n-line) !important; }
+
+/* description card */
+html.ht-yt ytd-watch-metadata #description {
+  background: var(--n-surface) !important;
+  box-shadow: inset 0 0 0 1px var(--n-line);
+  border-radius: 20px !important;
+  transition: box-shadow .2s;
+}
+html.ht-yt ytd-watch-metadata #description:hover { background: var(--n-surface) !important; box-shadow: inset 0 0 0 1px var(--n-line-2); }
+html.ht-yt #info-container span { color: var(--n-fg-2) !important; }
+html.ht-yt #info-container span:first-child, html.ht-yt #info-container span:nth-child(3) { color: var(--n-fg) !important; }
+html.ht-yt ytd-watch-metadata #description a,
+html.ht-yt .ytAttributedStringLinkCallToActionColor { color: var(--n-link) !important; }
+
+/* ---------- 8. Comments + threads ---------- */
+html.ht-yt ytd-comments-header-renderer #count .count-text,
+html.ht-yt ytd-comments-header-renderer #count yt-formatted-string { font-size: 26px !important; line-height: 1.2 !important; }
+html.ht-yt ytd-comments-header-renderer #title { align-items: center !important; }
+html.ht-yt yt-sort-filter-sub-menu-renderer #label { color: var(--n-fg-2) !important; }
+
+/* comment box */
+html.ht-yt ytd-comment-simplebox-renderer #placeholder-area {
+  border-bottom: 1px solid var(--n-line) !important;
+  padding-bottom: 6px;
+}
+html.ht-yt ytd-commentbox :is(.focused-underline, #underline .focused-line) { background: var(--n-red) !important; border-color: var(--n-red) !important; }
+html.ht-yt ytd-commentbox #submit-button .ytSpecButtonShapeNextFilled { background: var(--n-fg) !important; color: var(--n-bg) !important; }
+
+/* top-level threads separated by a hairline */
+html.ht-yt ytd-item-section-renderer #contents > ytd-comment-thread-renderer {
+  padding-bottom: 14px !important;
+  margin-bottom: 14px !important;
+  border-bottom: 1px solid var(--n-line);
+}
+html.ht-yt ytd-comment-view-model #author-text,
+html.ht-yt ytd-comment-view-model #author-text span {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  color: var(--n-fg) !important;
+}
+html.ht-yt ytd-comment-view-model #published-time-text a { color: var(--n-fg-3) !important; font-size: 11px !important; }
+html.ht-yt ytd-comment-view-model #content-text,
+html.ht-yt ytd-comment-view-model #content-text span {
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+  letter-spacing: -.003em !important;
+}
+html.ht-yt ytd-comment-view-model #vote-count-middle { color: var(--n-fg-2) !important; font-size: 12px !important; }
+html.ht-yt ytd-comment-view-model tp-yt-paper-button#more,
+html.ht-yt ytd-comment-view-model tp-yt-paper-button#less { color: var(--n-fg-2) !important; }
+/* channel-owner author chip */
+html.ht-yt ytd-author-comment-badge-renderer {
+  background: var(--n-fg) !important; border-radius: 999px !important;
+}
+html.ht-yt ytd-author-comment-badge-renderer #text, html.ht-yt ytd-author-comment-badge-renderer #name { color: var(--n-bg) !important; }
+/* pinned */
+html.ht-yt #pinned-comment-badge { color: var(--n-fg-2) !important; }
+html.ht-yt #pinned-comment-badge::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--n-red); vertical-align: middle;
+}
+
+/* YouTube's own thread lines (straight + curved elbow) become round dots */
+html.ht-yt ytd-comment-view-model .continuation { border-left: 2px dotted var(--n-fg-3) !important; }
+html.ht-yt :is(.ytSubThreadConnection, .ytSubThreadContinuation, .ytSubThreadThreadline) {
+  border-color: var(--n-fg-3) !important;
+  border-left-style: dotted !important;
+  border-bottom-style: dotted !important;
+}
+html.ht-yt .ytSubThreadConnection { border-left-width: 2px !important; border-bottom-width: 2px !important; }
+html.ht-yt ytd-comment-replies-renderer #more-replies .ytSpecButtonShapeNextButtonTextContent,
+html.ht-yt ytd-comment-replies-renderer #less-replies .ytSpecButtonShapeNextButtonTextContent { letter-spacing: .1em !important; }
+html.ht-yt ytd-comment-replies-renderer :is(#more-replies, #less-replies) .ytSpecButtonShapeNextHost:hover { background: rgba(215, 25, 33, .1) !important; }
+
+/* ---------- 9. Menus, popups, tooltips ---------- */
+html.ht-yt :is(ytd-menu-popup-renderer, ytd-multi-page-menu-renderer, yt-sheet-view-model, tp-yt-paper-listbox, ytd-simple-menu-header-renderer, yt-contextual-sheet-layout) {
+  background: var(--n-surface) !important;
+  border-radius: 18px !important;
+}
+html.ht-yt tp-yt-iron-dropdown #contentWrapper > * {
+  background: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .7) !important;
+}
+html.ht-yt :is(ytd-menu-service-item-renderer, ytd-menu-navigation-item-renderer, tp-yt-paper-item, yt-list-item-view-model):hover { background: var(--n-hover) !important; }
+html.ht-yt :is(tp-yt-paper-tooltip #tooltip, .ytTooltipContainerDefaultTooltipContent) {
+  background: var(--n-fg) !important;
+  color: var(--n-bg) !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+  font-size: 10.5px !important;
+}
+html.ht-yt ytd-popup-container tp-yt-paper-dialog { background: var(--n-surface) !important; border: 1px solid var(--n-line); border-radius: 22px !important; }
+
+/* ---------- 10. Player ---------- */
+/* bezel */
+html.ht-yt ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-outer #ytd-player {
+  border-radius: 22px !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .14),
+    0 0 0 7px #050505,
+    0 0 0 8px rgba(255, 255, 255, .09),
+    0 34px 90px -30px rgba(0, 0, 0, .9) !important;
+}
+html.ht-yt:not([dark]) ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-outer #ytd-player {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, .14),
+    0 0 0 7px #fafaf8,
+    0 0 0 8px rgba(0, 0, 0, .1),
+    0 34px 80px -34px rgba(0, 0, 0, .35) !important;
+}
+html.ht-yt ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-outer { padding-top: 8px; }
+
+html.ht-yt #movie_player .ytp-gradient-bottom { background: linear-gradient(to top, rgba(0, 0, 0, .78), rgba(0, 0, 0, 0)) !important; }
+
+/* progress: dotted track, white played bar, red playhead */
+html.ht-yt #movie_player .ytp-progress-list {
+  background: radial-gradient(circle, rgba(255, 255, 255, .42) 1.1px, transparent 1.5px) 0 50% / 5px 100% repeat-x !important;
+}
+html.ht-yt #movie_player .ytp-load-progress { background: rgba(255, 255, 255, .22) !important; }
+html.ht-yt #movie_player .ytp-hover-progress { background: rgba(255, 255, 255, .35) !important; }
+html.ht-yt #movie_player :is(.ytp-play-progress, .ytp-play-progress.ytp-swatch-background-color) { background: #fff !important; }
+html.ht-yt #movie_player :is(.ytp-scrubber-button, .ytp-scrubber-button.ytp-swatch-background-color) {
+  background: #d71921 !important;
+  box-shadow: 0 0 0 3px rgba(215, 25, 33, .25), 0 0 12px rgba(215, 25, 33, .6) !important;
+}
+
+/* time in dot matrix, labels in mono */
+html.ht-yt #movie_player :is(.ytp-time-current, .ytp-time-duration, .ytp-time-separator) { font-size: 15px !important; color: #fff !important; }
+html.ht-yt #movie_player .ytp-time-duration { color: rgba(255, 255, 255, .6) !important; }
+html.ht-yt #movie_player :is(.ytp-chapter-title-content, .ytp-tooltip-text, .ytp-tooltip-title, .ytp-menuitem-label, .ytp-panel-title, .ytp-menuitem-content) {
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .1em !important;
+  font-size: 11px !important;
+}
+html.ht-yt #movie_player .ytp-volume-slider-handle, html.ht-yt #movie_player .ytp-volume-slider-handle::before { background: #fff !important; }
+html.ht-yt #movie_player .ytp-volume-slider-handle::after { background: rgba(255, 255, 255, .25) !important; }
+html.ht-yt #movie_player .ytp-popup {
+  background: rgba(0, 0, 0, .92) !important;
+  border: 1px solid #262626 !important;
+  border-radius: 18px !important;
+}
+html.ht-yt #movie_player .ytp-menuitem[aria-checked="true"] .ytp-menuitem-toggle-checkbox { background: #d71921 !important; }
+html.ht-yt #movie_player .ytp-bezel { background: rgba(0, 0, 0, .7) !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, .15); }
+
+/* ---------- 11. Ambience ---------- */
+html.ht-yt-amb ytd-watch-flexy #cinematics,
+html.ht-yt-amb ytd-watch-flexy #cinematics-container { display: none !important; }
+.ht-amb-host { position: relative !important; isolation: isolate; overflow: visible !important; }
+#ht-ambient {
+  position: absolute;
+  left: -5%; top: -8%;
+  width: 110%; height: 116%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 48px;
+  filter: blur(72px) saturate(1.7) brightness(1.15);
+  opacity: .8;
+  transform: translateZ(0);
+  transition: opacity .8s ease;
+}
+html:not([dark]) #ht-ambient { opacity: .5; filter: blur(72px) saturate(1.5); }
+ytd-watch-flexy[fullscreen] #ht-ambient { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.ht-yt :is(yt-thumbnail-view-model, ytd-thumbnail a#thumbnail) { transition: none !important; }
+  #ht-ambient { transition: none; }
+}

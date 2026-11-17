@@ -2,9 +2,15 @@
 // the toolbar popup. Access to websites is an optional permission, requested
 // only when you switch the feature on.
 
-const ID = 'home-tab-nothing-everywhere';
 const ORIGINS = { origins: ['<all_urls>'] };
 const FILES = { js: ['everywhere/nothing.js'], css: ['everywhere/nothing.css'] };
+const YT = { js: ['everywhere/youtube.js'], css: ['everywhere/youtube.css'] };
+const YT_MATCH = /^https:\/\/(www\.)?youtube\.com\//;
+const SCRIPTS = [
+  { id: 'home-tab-nothing-everywhere', matches: ['<all_urls>'], ...FILES },
+  { id: 'home-tab-nothing-youtube', matches: ['https://www.youtube.com/*', 'https://youtube.com/*'], ...YT },
+];
+const IDS = SCRIPTS.map((s) => s.id);
 
 export const supported = () =>
   typeof chrome !== 'undefined' && !!chrome.permissions && !!chrome.scripting && !!chrome.storage;
@@ -14,17 +20,15 @@ export async function hasAccess() {
 }
 
 async function register() {
-  const existing = await chrome.scripting.getRegisteredContentScripts({ ids: [ID] });
-  if (existing.length) return;
-  await chrome.scripting.registerContentScripts([{
-    id: ID,
-    matches: ['<all_urls>'],
-    js: FILES.js,
-    css: FILES.css,
+  const existing = new Set((await chrome.scripting.getRegisteredContentScripts({ ids: IDS })).map((s) => s.id));
+  const missing = SCRIPTS.filter((s) => !existing.has(s.id));
+  if (!missing.length) return;
+  await chrome.scripting.registerContentScripts(missing.map((s) => ({
+    ...s,
     runAt: 'document_start',
     allFrames: false,
     persistAcrossSessions: true,
-  }]);
+  })));
 }
 
 async function injectIntoOpenTabs() {
@@ -34,6 +38,10 @@ async function injectIntoOpenTabs() {
     try {
       await chrome.scripting.insertCSS({ target: { tabId: t.id }, files: FILES.css });
       await chrome.scripting.executeScript({ target: { tabId: t.id }, files: FILES.js });
+      if (YT_MATCH.test(t.url)) {
+        await chrome.scripting.insertCSS({ target: { tabId: t.id }, files: YT.css });
+        await chrome.scripting.executeScript({ target: { tabId: t.id }, files: YT.js });
+      }
     } catch (e) {
       // some pages (web store, PDFs, error pages) can't be scripted; skip them
     }
@@ -57,7 +65,10 @@ export async function enable() {
 
 export async function disable() {
   await chrome.storage.sync.set({ everywhere: false });
-  try { await chrome.scripting.unregisterContentScripts({ ids: [ID] }); } catch (e) {}
+  try {
+    const existing = (await chrome.scripting.getRegisteredContentScripts({ ids: IDS })).map((s) => s.id);
+    if (existing.length) await chrome.scripting.unregisterContentScripts({ ids: existing });
+  } catch (e) {}
 }
 
 /** Re-register if needed (for example after the extension was reloaded). */

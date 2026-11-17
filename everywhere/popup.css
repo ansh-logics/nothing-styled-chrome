@@ -43,6 +43,7 @@ section { background: var(--card); border: 1px solid var(--line); border-radius:
 .host { font: 500 15px/1.2 var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .opts { display: flex; flex-direction: column; padding-top: 6px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; cursor: pointer; }
+.sub { margin: 8px 0 2px; padding-top: 10px; border-top: 1px solid var(--line); font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); }
 .foot { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: center; }
 .link {
   border: 0; background: none; cursor: pointer; padding: 4px 8px; border-radius: 8px;
