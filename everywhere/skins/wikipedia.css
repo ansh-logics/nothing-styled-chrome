@@ -1,1 +1,117 @@
-/* Nothing skin: wikipedia. Scoped to html.ht-skin-wikipedia (see core.css for tokens). */
+/* =====================================================================
+   Nothing skin: Wikipedia (Vector 2022)
+   A Nothing reading view: Codex design tokens remapped onto Nothing
+   tokens, Space Grotesk body at a comfortable size, dot-matrix article
+   title, mono uppercase section headings and labels, the infobox as a
+   hairline card. Follows Wikipedia's own day/night/automatic setting.
+   ===================================================================== */
+
+/* ---------- tokens ---------- */
+html.ht-skin-wikipedia {
+  --background-color-base: var(--n-bg) !important;
+  --background-color-base-fixed: var(--n-bg) !important;
+  --background-color-neutral: var(--n-surface-2) !important;
+  --background-color-neutral-subtle: var(--n-surface) !important;
+  --background-color-interactive: var(--n-surface-2) !important;
+  --background-color-interactive-subtle: var(--n-surface) !important;
+  --background-color-interactive--hover: var(--n-hover) !important;
+  --background-color-progressive: var(--n-red) !important;
+  --background-color-progressive--hover: var(--n-red) !important;
+  --background-color-progressive-subtle: var(--n-red-soft) !important;
+  --border-color-base: var(--n-line-2) !important;
+  --border-color-subtle: var(--n-line) !important;
+  --border-color-muted: var(--n-line) !important;
+  --color-base: var(--n-fg) !important;
+  --color-emphasized: var(--n-fg) !important;
+  --color-base--subtle: var(--n-fg-2) !important;
+  --color-subtle: var(--n-fg-2) !important;
+  --color-progressive: var(--n-link) !important;
+  --color-progressive--hover: var(--n-red) !important;
+  --color-visited: var(--n-fg-2) !important;
+  background-color: var(--n-bg) !important;
+}
+html.ht-skin-wikipedia body { background-color: var(--n-bg) !important; color: var(--n-fg) !important; }
+
+/* ---------- type ---------- */
+html.ht-skin-wikipedia body,
+html.ht-skin-wikipedia body *:not(code, pre, kbd, samp, .mwe-math-element, .mwe-math-element *) { font-family: var(--n-sans) !important; }
+html.ht-skin-wikipedia :is(code, pre, kbd, samp) { font-family: var(--n-mono) !important; }
+
+html.ht-skin-wikipedia #firstHeading,
+html.ht-skin-wikipedia #firstHeading .mw-page-title-main {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  font-size: clamp(28px, 4vw, 44px) !important;
+  letter-spacing: .01em !important;
+  line-height: 1.15 !important;
+  border-bottom-color: var(--n-line) !important;
+}
+html.ht-skin-wikipedia .mw-parser-output {
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  letter-spacing: -.003em;
+}
+/* section headings: mono caps with a red dot */
+html.ht-skin-wikipedia .mw-parser-output .mw-heading2 h2,
+html.ht-skin-wikipedia .mw-parser-output > h2 {
+  font-family: var(--n-mono) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .1em !important;
+  font-size: 15px !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+}
+html.ht-skin-wikipedia .mw-parser-output .mw-heading2 h2::before,
+html.ht-skin-wikipedia .mw-parser-output > h2::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--n-red); flex: none;
+}
+html.ht-skin-wikipedia .mw-parser-output .mw-heading2 { border-bottom-color: var(--n-line) !important; }
+html.ht-skin-wikipedia .mw-parser-output :is(.mw-heading3 h3, h3) { font-weight: 600 !important; letter-spacing: -.01em !important; }
+
+/* labels: tabs, TOC, tools, edit links, references */
+html.ht-skin-wikipedia :is(.vector-tab-noicon a, .vector-toc-text, .vector-pinnable-header-label, .vector-menu-heading, .mw-editsection, #siteSub, .vector-toc-contents .vector-toc-numb) {
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .08em !important;
+  font-size: 12px !important;
+}
+html.ht-skin-wikipedia .vector-toc-list-item-active > .vector-toc-link .vector-toc-text { color: var(--n-red) !important; }
+html.ht-skin-wikipedia .reflist, html.ht-skin-wikipedia .references { font-size: 13px !important; }
+
+/* ---------- infobox: hairline card ---------- */
+html.ht-skin-wikipedia .infobox {
+  background-color: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: var(--n-radius) !important;
+  border-collapse: separate !important;
+  padding: 10px !important;
+  color: var(--n-fg) !important;
+}
+html.ht-skin-wikipedia .infobox :is(th, td) { background-color: transparent !important; border-color: var(--n-line) !important; }
+html.ht-skin-wikipedia .infobox :is(.infobox-above, caption) {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+  background-color: transparent !important;
+}
+html.ht-skin-wikipedia .infobox .infobox-label { font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px !important; color: var(--n-fg-2) !important; }
+html.ht-skin-wikipedia :is(.thumbinner, figure[typeof~="mw:File/Thumb"], .wikitable) {
+  border-color: var(--n-line) !important;
+  background-color: var(--n-surface) !important;
+}
+html.ht-skin-wikipedia figure[typeof~="mw:File/Thumb"] img, html.ht-skin-wikipedia .thumbimage { border-radius: 10px; }
+
+/* ---------- header + search ---------- */
+html.ht-skin-wikipedia .vector-header-container, html.ht-skin-wikipedia .vector-sticky-header { background-color: var(--n-bg) !important; }
+html.ht-skin-wikipedia .cdx-text-input__input {
+  background: transparent !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: 999px !important;
+}
+html.ht-skin-wikipedia .cdx-text-input__input:focus { border-color: var(--n-red) !important; box-shadow: none !important; }
+html.ht-skin-wikipedia .cdx-search-input__end-button,
+html.ht-skin-wikipedia .cdx-button--weight-primary { border-radius: 999px !important; }
+/* banners (fundraising, site notices) */
+html.ht-skin-wikipedia #siteNotice, html.ht-skin-wikipedia .cdx-message { background-color: var(--n-surface) !important; border-color: var(--n-line) !important; }
