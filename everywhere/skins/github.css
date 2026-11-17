@@ -1,1 +1,98 @@
-/* Nothing skin: github. Scoped to html.ht-skin-github (see core.css for tokens). */
+/* =====================================================================
+   Nothing skin: GitHub
+   GitHub's Primer design system keeps everything in CSS variables, so this
+   skin is mostly a token remap (robust across GitHub releases), plus a few
+   stable classes (Counter, UnderlineNav, Box, AppHeader).
+   Follows GitHub's own theme (data-color-mode, with auto = system).
+   ===================================================================== */
+
+/* ---------- tokens ---------- */
+html.ht-skin-github,
+html.ht-skin-github [data-color-mode] {
+  --bgColor-default: var(--n-bg) !important;
+  --bgColor-muted: var(--n-surface) !important;
+  --bgColor-inset: var(--n-bg) !important;
+  --bgColor-neutral-muted: var(--n-hover) !important;
+  --bgColor-accent-emphasis: var(--n-red) !important;
+  --bgColor-accent-muted: var(--n-red-soft) !important;
+  --borderColor-default: var(--n-line) !important;
+  --borderColor-muted: var(--n-line) !important;
+  --borderColor-emphasis: var(--n-line-2) !important;
+  --borderColor-accent-emphasis: var(--n-red) !important;
+  --fgColor-default: var(--n-fg) !important;
+  --fgColor-muted: var(--n-fg-2) !important;
+  --fgColor-accent: var(--n-link) !important;
+  --fgColor-link: var(--n-link) !important;
+  --header-bgColor: var(--n-bg) !important;
+  --header-borderColor-divider: var(--n-line) !important;
+  --overlay-bgColor: var(--n-surface) !important;
+  --overlay-borderColor: var(--n-line) !important;
+  --underlineNav-borderColor-active: var(--n-red) !important;
+  --focus-outlineColor: var(--n-red) !important;
+
+  --button-primary-bgColor-rest: var(--n-fg) !important;
+  --button-primary-bgColor-hover: var(--n-fg-2) !important;
+  --button-primary-bgColor-active: var(--n-fg-2) !important;
+  --button-primary-fgColor-rest: var(--n-on-fg) !important;
+  --button-primary-borderColor-rest: transparent !important;
+  --button-primary-borderColor-hover: transparent !important;
+  --button-primary-iconColor-rest: var(--n-on-fg) !important;
+  --button-default-bgColor-rest: transparent !important;
+  --button-default-bgColor-hover: var(--n-hover) !important;
+  --button-default-borderColor-rest: var(--n-line) !important;
+  --button-default-borderColor-hover: var(--n-line-2) !important;
+
+  --fontStack-sansSerif: var(--n-sans) !important;
+  --fontStack-sansSerifDisplay: var(--n-sans) !important;
+  --fontStack-system: var(--n-sans) !important;
+  --fontStack-monospace: var(--n-mono) !important;
+}
+html.ht-skin-github body { font-family: var(--n-sans) !important; background-color: var(--n-bg) !important; }
+
+/* ---------- header + nav ---------- */
+html.ht-skin-github :is(.AppHeader, .AppHeader-globalBar, header.Header) { background-color: var(--n-bg) !important; }
+html.ht-skin-github :is(.UnderlineNav-item, .AppHeader-context-item-label, a[data-tab-item] [data-component="text"]) {
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .08em !important;
+  font-size: 12px !important;
+}
+html.ht-skin-github .UnderlineNav-item.selected,
+html.ht-skin-github .UnderlineNav-item[aria-current="page"] { font-weight: 700 !important; }
+
+/* counts (stars, forks, issues) in dot matrix */
+html.ht-skin-github :is(.Counter, .social-count, [data-component="counter"]) {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  letter-spacing: .03em !important;
+  background-color: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--n-line) !important;
+}
+/* repo name in dot matrix */
+html.ht-skin-github :is(strong[itemprop="name"] a, [data-testid="repo-name-link"]) {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  font-size: 22px !important;
+  letter-spacing: .02em !important;
+}
+
+/* ---------- surfaces ---------- */
+html.ht-skin-github :is(.Box, .Box-row) { border-color: var(--n-line) !important; }
+html.ht-skin-github .Box { border-radius: 16px !important; }
+html.ht-skin-github :is(relative-time, .Link--secondary time) { font-family: var(--n-mono) !important; font-size: 12px !important; letter-spacing: .02em !important; }
+
+/* buttons: pill shape for the main actions */
+html.ht-skin-github :is(.btn, .btn-sm, [data-component="Button"]) { border-radius: 999px !important; }
+html.ht-skin-github .BtnGroup :is(.btn, .BtnGroup-item):first-child { border-radius: 999px 0 0 999px !important; }
+html.ht-skin-github .BtnGroup :is(.btn, .BtnGroup-item):last-child { border-radius: 0 999px 999px 0 !important; }
+
+/* issue / PR timeline: dotted connector */
+html.ht-skin-github .TimelineItem::before {
+  background-color: transparent !important;
+  border-left: 2px dotted var(--n-fg-3) !important;
+  width: 0 !important;
+}
+
+/* labels keep their colours, but in mono caps */
+html.ht-skin-github .IssueLabel { font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .06em; }
