@@ -45,3 +45,10 @@ html.ht-skin-google #search img:not([width="16"]):not([width="18"]):not([height=
 /* ---------- tabs (All, Images, News …) ---------- */
 html.ht-skin-google [role="navigation"] a,
 html.ht-skin-google [role="listitem"] a { font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .08em; font-size: 12px !important; }
+
+/* ---------- surfaces Google colours directly (not via variables) ---------- */
+/* AI Overview side card, its "show more" fades, and the footer band */
+html.ht-skin-google.ht-dark .lE72Gc { background-color: var(--n-surface) !important; border: 1px solid var(--n-line) !important; }
+html.ht-skin-google.ht-dark .bPlg5e { background-image: linear-gradient(rgba(0, 0, 0, 0), var(--n-surface) 14px) !important; }
+html.ht-skin-google.ht-dark .iIXkZe { background-image: linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, .9) 52px, #000 80px) !important; }
+html.ht-skin-google.ht-dark .f6F9Be { background-color: var(--n-bg) !important; border-top: 1px solid var(--n-line) !important; }

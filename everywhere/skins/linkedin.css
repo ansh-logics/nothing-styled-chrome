@@ -105,3 +105,13 @@ html.ht-skin-linkedin [data-testid="expandable-text-box"] a { color: var(--n-lin
 
 /* the "…more" button masks the text behind it; match the card surface */
 html.ht-skin-linkedin [data-testid="expandable-text-button"] { background: var(--n-surface) !important; color: var(--n-fg-2) !important; }
+
+/* LinkedIn blue → Nothing: dashboard stats in dot matrix, Follow in red */
+html.ht-skin-linkedin :is(a[href*="/me/profile-views"], a[href*="/analytics/"], a[href*="post-impressions"]) p:last-child {
+  font-family: var(--n-dot) !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+  color: var(--n-fg) !important;
+  letter-spacing: .02em !important;
+}
+html.ht-skin-linkedin button[aria-label^="Follow"] span { color: var(--n-red) !important; }

@@ -95,3 +95,23 @@ html.ht-skin-x [role="menu"], html.ht-skin-x [data-testid="Dropdown"] {
   border-radius: var(--n-radius) !important;
 }
 html.ht-skin-x [role="dialog"] [aria-modal="true"] { border-radius: 22px !important; }
+
+/* ---------- X blue → Nothing red ----------
+   X's atomic class names are hashes of the style itself, so a class like
+   "color: X blue" keeps its name across releases. */
+html.ht-skin-x .r-1cvl2hr { color: var(--n-red) !important; }
+html.ht-skin-x .r-l5o3uw { background-color: var(--n-red) !important; }
+html.ht-skin-x .r-vhj8yc { border-color: var(--n-red) !important; }
+html.ht-skin-x .r-v35349 { border-bottom-color: var(--n-red) !important; }
+html.ht-skin-x :is(.r-1w2mbsr, .r-1peqgm7, .r-1eltapf) { background-color: var(--n-red-soft) !important; }
+html.ht-skin-x .r-r18ze4 { background-color: rgba(215, 25, 33, .2) !important; }
+html.ht-skin-x .r-eok2q2 { background-color: rgba(215, 25, 33, .58) !important; }
+html.ht-skin-x :is(.r-1bnrybb, .r-1i5ii9f, .r-12ocnbp) { background-image: none !important; background-color: var(--n-red) !important; }
+html.ht-skin-x .r-9cip40 { box-shadow: var(--n-red) 0 0 0 1px !important; }
+html.ht-skin-x .r-b6nyee { box-shadow: var(--n-red) 0 0 0 2px !important; }
+html.ht-skin-x .r-nf76sl { caret-color: var(--n-red) !important; }
+/* the verified badge goes monochrome */
+html.ht-skin-x [data-testid="icon-verified"] { color: var(--n-fg) !important; }
+/* premium upsell button in the sidebar: white (or black) pill like Post */
+html.ht-skin-x [data-testid="sidebarColumn"] a[href*="premium"] { background-color: var(--n-fg) !important; border-color: var(--n-fg) !important; }
+html.ht-skin-x [data-testid="sidebarColumn"] a[href*="premium"] span { color: var(--n-on-fg) !important; font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .1em; font-size: 12px !important; }
