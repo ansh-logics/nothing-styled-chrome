@@ -49,7 +49,23 @@
       },
       watch: ['data-color-mode'],
     },
-    { id: 'google', hosts: (h) => /^www\.google\.[a-z.]+$/.test(h) && location.pathname.startsWith('/search'), probe: 'body' },
+    {
+      id: 'google', hosts: (h) => /^www\.google\.[a-z.]+$/.test(h) && location.pathname.startsWith('/search'), probe: 'body',
+      // Google keeps its palette in obfuscated variables (--xhUGwc …); swap by value
+      remap: {
+        dark: {
+          '#22242a': '#000', '#202124': '#000', '#1f1f1f': '#000', '#28292a': '#0b0b0b', '#2c2e35': '#0b0b0b',
+          '#303134': '#141414', '#363840': '#141414', '#2c303d': '#141414', '#3a3f50': '#232323', '#444746': '#2a2a2a',
+          '#e8eaf2': '#f4f4f4', '#e8eaed': '#f4f4f4', '#a7a9b2': '#9b9b9b', '#bdc1c6': '#9b9b9b', '#9aa0a6': '#9b9b9b',
+          '#99c3ff': '#f4f4f4', '#8ab4f8': '#ff5a60', '#a8c7fa': '#f4f4f4', '#b1c5ff': '#ff7a7f', '#336ef3': '#d71921',
+        },
+        light: {
+          '#fff': '#f7f7f4', '#ffffff': '#f7f7f4', '#f8f9fa': '#f2f2ef', '#f1f3f4': '#ebebe7', '#dadce0': '#d9d9d4',
+          '#202124': '#0b0b0b', '#1f1f1f': '#0b0b0b', '#4d5156': '#62625f', '#5f6368': '#62625f', '#70757a': '#9c9c97',
+          '#1a0dab': '#0b0b0b', '#681da8': '#62625f', '#0b57d0': '#c4141c', '#1a73e8': '#c4141c',
+        },
+      },
+    },
     {
       id: 'chat', hosts: (h) => h === 'chatgpt.com' || h === 'claude.ai',
       dark: () => {
@@ -79,6 +95,7 @@
   if (!skin) return;
 
   const classes = HT.classGuard();
+  const remap = skin.remap ? HT.colourRemap({ id: `ht-skin-vars-${skin.id}`, selector: `html.ht-skin-${skin.id}` }) : null;
   let state = {};
 
   /**
@@ -101,12 +118,13 @@
     }
   }
 
-  function apply() {
+  function apply(force = false) {
     const on = HT.siteEnabled(state, skin.id);
     let dark = false;
     try { dark = on && (skin.probe ? probeDark() : !!skin.dark()); } catch (e) {}
     classes.set({ 'ht-skin': on, [`ht-skin-${skin.id}`]: on, 'ht-dark': dark });
     if (on) HT.loadFonts();
+    if (remap) remap(on ? (dark ? skin.remap.dark : skin.remap.light) : null, { key: dark ? 'dark' : 'light', force: force === true });
   }
 
   state = HT.watchSettings(['everywhere', 'nOff', 'skins'], (s) => {
@@ -117,8 +135,8 @@
   media.addEventListener('change', apply);
   // probing sites: check again once the page has built its main surfaces
   if (skin.probe) {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(apply, 50), { once: true });
-    setTimeout(apply, 2500);
+    document.addEventListener('DOMContentLoaded', () => setTimeout(() => apply(true), 50), { once: true });
+    setTimeout(() => apply(true), 2500);
   }
   // follow the site's own theme switch (attributes on <html> only, never page content)
   const attrs = (skin.watch || []).filter((a) => a !== 'class');
@@ -131,7 +149,7 @@
     }).observe(root, { attributes: true, attributeFilter: ['class'] });
   }
   // some sites settle their theme after load
-  addEventListener('load', apply, { once: true });
+  addEventListener('load', () => apply(true), { once: true });
 
   // publish the current path on <html data-ht-path> so skins can mark the
   // active nav item on sites that don't flag it themselves (single-page apps)

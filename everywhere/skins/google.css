@@ -1,1 +1,47 @@
-/* Nothing skin: google. Scoped to html.ht-skin-google (see core.css for tokens). */
+/* =====================================================================
+   Nothing skin: Google Search results
+   Colours come from a value-based remap of Google's obfuscated variables
+   (site.js); this file handles type and shape with the few stable hooks
+   Google offers (#search, #rso, h3, cite, #result-stats, form, textarea).
+   Follows Google's own theme (probed from the page background).
+   ===================================================================== */
+
+/* ---------- type ---------- */
+html.ht-skin-google body,
+html.ht-skin-google body *:not(code, pre, svg, svg *) { font-family: var(--n-sans) !important; }
+html.ht-skin-google :is(#search cite, #search cite span, #result-stats) {
+  font-family: var(--n-mono) !important;
+  font-size: 12px !important;
+  letter-spacing: .02em !important;
+}
+html.ht-skin-google #result-stats { text-transform: uppercase; letter-spacing: .1em !important; font-size: 11px !important; }
+
+/* ---------- search box ---------- */
+html.ht-skin-google form[role="search"] textarea[name="q"],
+html.ht-skin-google form[role="search"] input[name="q"] { font-size: 17px !important; letter-spacing: -.005em; }
+html.ht-skin-google form[role="search"] > div > div:first-child {
+  background: transparent !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  transition: border-color .2s var(--n-ease);
+}
+html.ht-skin-google form[role="search"] > div > div:first-child:focus-within { border-color: var(--n-red) !important; }
+
+/* ---------- results ---------- */
+html.ht-skin-google #search h3 {
+  font-weight: 500 !important;
+  letter-spacing: -.01em !important;
+  color: var(--n-fg) !important;
+  transition: color .2s;
+}
+html.ht-skin-google #search a:hover h3 { color: var(--n-red) !important; text-decoration: none !important; }
+html.ht-skin-google #search a:visited h3 { color: var(--n-fg-2) !important; }
+html.ht-skin-google #search cite { color: var(--n-fg-3) !important; }
+
+/* rounded thumbnails */
+html.ht-skin-google #search img:not([width="16"]):not([width="18"]):not([height="18"]) { border-radius: 12px; }
+
+/* ---------- tabs (All, Images, News …) ---------- */
+html.ht-skin-google [role="navigation"] a,
+html.ht-skin-google [role="listitem"] a { font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .08em; font-size: 12px !important; }
