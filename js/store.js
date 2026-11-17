@@ -26,6 +26,12 @@ const SYNC = {
   wallpaper: 'bloom',
   wallMotion: true,
   layout: ['focus', 'todo', 'weather', 'quote', 'note'],
+  // Nothing everywhere (website styling)
+  everywhere: false,
+  nMono: false,
+  nMedia: false,
+  nBW: false,
+  nOff: [],
   widgets: { links: true, focus: true, todo: true, weather: true, quote: true, note: true },
   links: DEFAULT_LINKS,
 };

@@ -26,13 +26,38 @@ for (const k of ['name', 'version', 'description']) manifest[k] ? ok(`has ${k}`)
 /^\d+(\.\d+){0,3}$/.test(manifest.version) ? ok('version format') : fail('bad version format');
 const newtab = manifest.chrome_url_overrides?.newtab;
 newtab ? ok('chrome_url_overrides.newtab = ' + newtab) : fail('missing chrome_url_overrides.newtab');
-const refs = [newtab, ...Object.values(manifest.icons || {})].filter(Boolean);
+const refs = [newtab, manifest.action?.default_popup, ...Object.values(manifest.icons || {}), ...Object.values(manifest.action?.default_icon || {})].filter(Boolean);
 for (const r of refs) existsSync(join(root, r)) ? ok('exists: ' + r) : fail('missing file: ' + r);
-const allowedPerms = new Set(['storage', 'favicon']);
+const allowedPerms = new Set(['storage', 'favicon', 'scripting', 'activeTab']);
 for (const p of manifest.permissions || []) allowedPerms.has(p) ? ok('permission: ' + p) : fail('unexpected permission: ' + p);
+
+// 1b. the two browser themes
+for (const t of ['nothing-dark', 'nothing-light']) {
+  const dir = join(root, 'themes', t);
+  try {
+    const tm = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
+    tm.manifest_version === 3 && tm.theme ? ok(`theme ${t}: valid`) : fail(`theme ${t}: needs manifest_version 3 and a theme key`);
+    const imgs = [...Object.values(tm.theme?.images || {}), ...Object.values(tm.icons || {})];
+    for (const i of imgs) existsSync(join(dir, i)) || fail(`theme ${t}: missing ${i}`);
+    for (const [k, v] of Object.entries(tm.theme?.colors || {})) {
+      if (!Array.isArray(v) || v.length < 3 || v.some((n) => typeof n !== 'number')) fail(`theme ${t}: bad colour ${k}`);
+    }
+  } catch (e) {
+    fail(`theme ${t}: ${e.message}`);
+  }
+}
 
 // 2. HTML: no inline scripts or inline event handlers (MV3 CSP), local assets only
 const html = readFileSync(join(root, newtab), 'utf8');
+for (const page of [manifest.action?.default_popup].filter(Boolean)) {
+  const ph = readFileSync(join(root, page), 'utf8');
+  for (const [, attrs, body] of ph.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (body.trim()) fail(`${page}: inline <script> body`);
+    const src = attrs.match(/src="([^"]+)"/)?.[1];
+    if (src && !existsSync(join(root, dirname(page), src))) fail(`${page}: missing ${src}`);
+  }
+  /\son[a-z]+\s*=/i.test(ph) ? fail(`${page}: inline event handler`) : ok(`${page}: CSP-safe`);
+}
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 for (const [, attrs, body] of scripts) {
   if (body.trim()) fail('inline <script> body found (blocked by MV3 CSP)');
@@ -52,7 +77,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => {
   const p = join(d, f);
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
-const jsFiles = walk(join(root, 'js')).filter((f) => f.endsWith('.js'));
+const jsFiles = [...walk(join(root, 'js')), ...walk(join(root, 'everywhere'))].filter((f) => f.endsWith('.js'));
 for (const f of jsFiles) {
   const rel = relative(root, f);
   const src = readFileSync(f, 'utf8');
@@ -88,7 +113,8 @@ for (const f of jsFiles) {
 
 // 4. every element id the JS looks up exists in the HTML or is created by a widget template
 const allJs = jsFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
-const idsInHtml = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+const allHtml = html + [manifest.action?.default_popup].filter(Boolean).map((p) => readFileSync(join(root, p), 'utf8')).join('');
+const idsInHtml = new Set([...allHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 const idsInJsTemplates = new Set([...allJs.matchAll(/\bid="([^"$]+)"/g)].map((m) => m[1]));
 const looked = new Set([...allJs.matchAll(/\$\(\s*['"`]#([\w-]+)['"`]/g)].map((m) => m[1]));
 for (const id of looked) {

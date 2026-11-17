@@ -14,6 +14,7 @@ import { initPalette } from './palette.js';
 import { initKeys } from './keys.js';
 import { initWallpaper } from './wallpaper.js';
 import { initLayout } from './layout.js';
+import { ensure as ensureEverywhere } from '../everywhere/control.js';
 
 function applyVisibility() {
   const w = store.get('widgets');
@@ -42,6 +43,7 @@ async function start() {
   safely('palette', initPalette);
   safely('keys', initKeys);
   safely('layout', initLayout);
+  ensureEverywhere();
 
   $$('.grid > .card').forEach((el, i) => el.style.setProperty('--i', i));
   applyVisibility();

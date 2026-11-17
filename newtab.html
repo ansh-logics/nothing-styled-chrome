@@ -192,6 +192,25 @@
           <div class="btn-row"><button type="button" class="btn ghost" id="set-layout-reset">Reset widget order</button></div>
         </section>
 
+        <section class="set" id="sec-everywhere">
+          <h3>Nothing everywhere</h3>
+          <p class="muted small">Gives the websites you visit a light Nothing touch: red text selection and focus rings, slim mono scrollbars. Your browser will ask to let Home Tab change websites. It only adds styles and never reads what's on a page.</p>
+          <label class="field row">
+            <span class="field-l">Style websites</span>
+            <input class="switch" type="checkbox" id="set-ev">
+          </label>
+          <div class="ev-opts" id="ev-opts" hidden>
+            <label class="field row"><span class="field-l">Monospace headings</span><input class="switch" type="checkbox" id="set-ev-mono"></label>
+            <label class="field row"><span class="field-l">Black &amp; white images and video <span class="muted small">(hover for colour)</span></span><input class="switch" type="checkbox" id="set-ev-media"></label>
+            <label class="field row"><span class="field-l">Whole page black &amp; white</span><input class="switch" type="checkbox" id="set-ev-bw"></label>
+            <div class="field">
+              <span class="field-l">Switched off on</span>
+              <ul class="chips" id="ev-off"></ul>
+            </div>
+            <p class="muted small">To switch one site off, open it and click the Home Tab button in the toolbar (pin it from the puzzle-piece menu).</p>
+          </div>
+        </section>
+
         <section class="set" id="sec-data">
           <h3>Your data</h3>
           <p class="muted small">Everything stays in your browser. Settings sync through your browser profile if sync is on.</p>

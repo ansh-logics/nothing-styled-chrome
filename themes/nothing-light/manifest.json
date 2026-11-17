@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Home Tab Nothing (Light)",
+  "version": "1.0.0",
+  "description": "A pale grey, dot-grid browser theme to match Home Tab's Nothing-inspired look.",
+  "icons": { "128": "images/icon128.png" },
+  "theme": {
+    "images": {
+      "theme_frame": "images/frame.png",
+      "theme_frame_inactive": "images/frame.png"
+    },
+    "colors": {
+      "frame": [232, 232, 228],
+      "frame_inactive": [238, 238, 235],
+      "frame_incognito": [40, 40, 40],
+      "frame_incognito_inactive": [52, 52, 52],
+      "background_tab": [232, 232, 228],
+      "toolbar": [249, 249, 247],
+      "toolbar_text": [12, 12, 12],
+      "toolbar_button_icon": [30, 30, 30],
+      "tab_text": [12, 12, 12],
+      "tab_background_text": [112, 112, 108],
+      "tab_background_text_inactive": [150, 150, 146],
+      "bookmark_text": [50, 50, 50],
+      "omnibox_background": [237, 237, 233],
+      "omnibox_text": [12, 12, 12],
+      "ntp_background": [239, 239, 236],
+      "ntp_text": [12, 12, 12],
+      "ntp_link": [215, 25, 33],
+      "button_background": [0, 0, 0, 0]
+    },
+    "tints": {
+      "buttons": [0, 0, 0.12]
+    },
+    "properties": {
+      "ntp_background_alignment": "bottom"
+    }
+  }
+}

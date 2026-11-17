@@ -1,6 +1,7 @@
 import * as store from './store.js';
 import { $, $$, esc, debounce, toast, lightDismiss } from './ui.js';
 import { geocode, setPlace, useMyLocation } from './widgets/weather.js';
+import * as everywhere from '../everywhere/control.js';
 
 let dlg;
 
@@ -124,6 +125,8 @@ export function initSettings() {
     }
   });
 
+  initEverywhere();
+
   // data
   $('#set-export').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(store.exportAll(), null, 2)], { type: 'application/json' });
@@ -149,4 +152,54 @@ export function initSettings() {
     await store.resetAll();
     location.reload();
   });
+}
+
+function initEverywhere() {
+  const sec = $('#sec-everywhere', dlg);
+  if (!everywhere.supported()) {
+    sec.hidden = true;
+    return;
+  }
+  const sw = $('#set-ev', dlg);
+  const opts = $('#ev-opts', dlg);
+  const list = $('#ev-off', dlg);
+
+  const renderOff = () => {
+    const off = store.get('nOff') || [];
+    list.innerHTML = off.length
+      ? off.map((h) => `<li class="chip"><span>${esc(h)}</span><button type="button" data-host="${esc(h)}" aria-label="Turn back on for ${esc(h)}">×</button></li>`).join('')
+      : '<li class="muted small">No sites yet.</li>';
+  };
+  const sync = async () => {
+    const on = !!store.get('everywhere') && (await everywhere.hasAccess());
+    sw.checked = on;
+    opts.hidden = !on;
+    renderOff();
+  };
+
+  sw.addEventListener('change', async () => {
+    if (sw.checked) {
+      try {
+        await everywhere.enable();
+        toast('Websites now get the Nothing touch');
+      } catch (e) {
+        toast(e.message);
+      }
+    } else {
+      await everywhere.disable();
+      toast('Website styling is off');
+    }
+    sync();
+  });
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-host]');
+    if (b) everywhere.setSiteOff(b.dataset.host, false);
+  });
+
+  bindCheck('#set-ev-mono', 'nMono');
+  bindCheck('#set-ev-media', 'nMedia');
+  bindCheck('#set-ev-bw', 'nBW');
+  store.on('everywhere', sync);
+  store.on('nOff', renderOff);
+  sync();
 }

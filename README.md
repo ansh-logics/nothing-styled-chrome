@@ -18,6 +18,32 @@ To update after changing files, press the reload icon on the extension's card in
 
 > **Brave:** custom new-tab pages work the same way. If Brave keeps showing its own dashboard, check *Settings → Appearance → New tab page* and make sure nothing there overrides it, then open a fresh tab.
 
+## Match the whole browser
+
+### 1. Browser theme (tab strip, toolbar, address bar)
+
+Two companion themes live in `themes/`. Each is its own tiny extension, because Chrome requires themes to be separate.
+
+| Folder | Look |
+| --- | --- |
+| `themes/nothing-dark` | Black frame with a faint dot grid, near-black toolbar, white text |
+| `themes/nothing-light` | Pale grey frame with a faint dot grid, off-white toolbar, black text |
+
+Install one the same way: **Load unpacked** in chrome://extensions or brave://extensions, and pick the theme folder. Only one theme can be active at a time; loading the other replaces it. To go back to the default look: *Settings → Appearance → Theme → Reset to default* (in Brave: *Settings → Appearance*).
+
+Browser themes can only set colours and a background image. No extension can change the browser's own fonts, tab shapes or icons.
+
+### 2. Nothing everywhere (websites)
+
+An opt-in feature of Home Tab that gives regular websites a light Nothing touch:
+
+- red text selection, red focus rings, red form controls and caret
+- slim, monochrome scrollbars
+- optional: monospace headings, black & white images and video (hover to see colour), or the whole page in black & white
+- switch it off for any site from the **Home Tab toolbar button** (pin it from the puzzle-piece menu)
+
+Turn it on in **Settings → Nothing everywhere** or from the toolbar button. Your browser will then ask to let Home Tab "read and change data on all websites". That permission is optional and requested only at this point. The feature only adds styles and toggles classes on the page; it never reads page content. Turning it off unregisters the styles. Browser pages (`chrome://`, the Web Store, the built-in PDF viewer) can't be styled by any extension.
+
 ## What's on the page
 
 | Feature | Details |
@@ -45,7 +71,7 @@ To update after changing files, press the reload icon on the extension's card in
 
 Everything is stored in your browser with `chrome.storage`: settings in `storage.sync` (they follow your browser profile if sync is on), and to-dos, the note, timer state and the weather cache in `storage.local`. The only network requests go to Open-Meteo for weather and geocoding, and only after you set a place. Use **Settings → Your data** to export, import or reset everything.
 
-Permissions: `storage` (save settings) and `favicon` (show site icons on the quick links via the browser's own favicon cache).
+Permissions: `storage` (save settings), `favicon` (site icons on the quick links via the browser's own favicon cache), `scripting` and `activeTab` (used only by Nothing everywhere and the toolbar button). Website access (`<all_urls>`) is optional and requested only when you turn on Nothing everywhere.
 
 ## Project layout
 
@@ -69,6 +95,9 @@ js/widgets/*.js      clock, search, links, focus, todo, weather, quote, note
 js/lib/dotmatrix.js  hand-made 5×7 dot-matrix glyphs and icons
 scripts/check.mjs    static checks (manifest, CSP safety, imports)
 scripts/make-icons.py  regenerates icons/ (standard library only)
+scripts/make-theme-images.py  regenerates the browser themes' dot-grid images
+everywhere/          Nothing everywhere: page styles, content script, toolbar popup
+themes/              the two companion browser themes
 ```
 
 No build step and no dependencies: edit a file, reload the extension, open a new tab.
