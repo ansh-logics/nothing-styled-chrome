@@ -23,6 +23,7 @@ const SYNC = {
   focusMin: 25,
   breakMin: 5,
   sound: true,
+  pet: true, // Pip, the dot pet on the search bar
   wallpaper: 'bloom',
   wallMotion: true,
   layout: ['focus', 'todo', 'weather', 'quote', 'note'],

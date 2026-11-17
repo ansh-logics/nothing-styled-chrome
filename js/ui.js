@@ -108,6 +108,11 @@ export function burst(x, y, n = 12) {
   }
 }
 
+/** Tell Pip something happened ('cheer', 'party', 'focus-done', 'break-done', 'dance'). */
+export function petEvent(type) {
+  document.dispatchEvent(new CustomEvent('ht:pet', { detail: { type } }));
+}
+
 // Dialog helpers: close when the backdrop is clicked.
 export function lightDismiss(dlg) {
   dlg.addEventListener('click', (e) => {

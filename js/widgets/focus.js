@@ -1,5 +1,5 @@
 import * as store from '../store.js';
-import { $, $$, pad, icon, toast, pulseGlyph } from '../ui.js';
+import { $, $$, pad, icon, toast, pulseGlyph, petEvent } from '../ui.js';
 import { dotSVG, ringDots } from '../lib/dotmatrix.js';
 
 const RING = 60;
@@ -96,6 +96,7 @@ function complete() {
   $('#w-focus').classList.add('celebrate');
   setTimeout(() => $('#w-focus').classList.remove('celebrate'), 1600);
   toast(wasFocus ? 'Focus session done. Take a breather.' : 'Break is over. Back to it.');
+  petEvent(wasFocus ? 'focus-done' : 'break-done');
 }
 
 export function mountFocus() {

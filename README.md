@@ -95,6 +95,7 @@ Sites change their markup often, so a skin may lose a detail after a site update
 | Scratch note | A plain notepad that saves as you type. |
 | Wallpapers | Apple-inspired theme only: five original silk-ribbon wallpapers (Bloom, Lagoon, Dune, Meadow, Graphite), each with a light and a dark version, or **your own photo** (resized and stored locally). Optional slow drift. Settings → Wallpaper. |
 | Rearrange widgets | Drag any widget by the handle at its top edge, or by the empty part of its header. The others slide out of the way and the order is remembered. Keyboard: Tab to the handle and use the arrow keys. `Esc` cancels a drag. Settings → Widgets → Reset widget order. |
+| Pip | A tiny dot-matrix pet sitting on the search bar. Follows your cursor with its eyes and blinks, looks down while you type, goes happy-eyed when hovered, and says hi when booped (click it, or press Enter on it). Hops when you finish a to-do, dances when the list is clear or you find the secret, wears red headphones during focus and sways on breaks, sleeps at night or after 3 idle minutes. Events and timers only, no animation loop; still under reduced motion. Off switch in Settings, or "Hide Pip" in the palette. |
 | Command palette | `⌘K` / `Ctrl+K`: jump to links, switch theme or appearance, control the timer, add a to-do, search the web. |
 | Secret | There is one. Old-school gamers will find it. |
 

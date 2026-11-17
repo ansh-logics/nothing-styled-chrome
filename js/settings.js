@@ -57,6 +57,7 @@ export function initSettings() {
   bindRadios('units', 'units');
   bindCheck('#set-clock24', 'clock24');
   bindCheck('#set-sound', 'sound');
+  bindCheck('#set-pet', 'pet');
   bindNumber('#set-focus', 'focusMin', 1, 120);
   bindNumber('#set-break', 'breakMin', 1, 60);
 

@@ -392,3 +392,85 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
 /* Settings: site skin switches in two columns */
 #set-skins { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
 @media (max-width: 420px) { #set-skins { grid-template-columns: 1fr; } }
+
+/* =====================================================================
+   Pip, the dot pet. Sits on the search bar, feet on its top edge.
+   ===================================================================== */
+[data-theme] .search > .pip {
+  position: absolute;
+  right: 30px;
+  bottom: calc(100% - 4px);
+  z-index: 3;
+  width: 46px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  animation: pip-breathe 3.6s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.pip[hidden] { display: none !important; }
+.pip-body, .pip-body svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pip-body circle { fill: currentColor; transition: fill .3s; }
+.pip-body circle.r { fill: var(--accent); }
+[data-theme="apple"] .search > .pip { color: var(--hero-fg); filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .18)); }
+.pip:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+/* speech bubble */
+.pip-say {
+  position: absolute; left: 50%; bottom: calc(100% + 4px);
+  padding: 4px 8px; border-radius: 999px;
+  background: var(--fg); color: var(--bg);
+  font: 700 9.5px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, 6px) scale(.9);
+  transition: opacity .2s ease, transform .35s cubic-bezier(.3, 1.4, .5, 1);
+  pointer-events: none;
+}
+.pip-say.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.pip-say:empty { display: none; }
+
+/* sleeping z's */
+.pip-z { position: absolute; right: -8px; top: -10px; display: none; pointer-events: none; }
+.pip.sleep .pip-z { display: block; }
+.pip-z i {
+  position: absolute; font: 800 11px/1 var(--font-dot, var(--font-mono)); font-style: normal; color: var(--fg-2);
+  animation: pip-z 2.8s ease-in-out infinite;
+}
+.pip-z i:nth-child(2) { left: 7px; top: -8px; font-size: 8px; animation-delay: 1.4s; }
+
+/* moods + reactions */
+.pip.sleep { animation: pip-breathe 5.5s ease-in-out infinite; }
+.pip.break { animation: pip-sway 3.2s ease-in-out infinite; }
+.pip.hop { animation: pip-hop .62s cubic-bezier(.3, 1.4, .5, 1); }
+.pip.squish { animation: pip-squish .36s ease; }
+.pip.dance { animation: pip-dance .52s ease-in-out 4; }
+.pip:hover { transform: translateY(-1px); }
+
+@keyframes pip-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97); } }
+@keyframes pip-sway { 0%, 100% { transform: translateX(-4px) rotate(-3deg); } 50% { transform: translateX(4px) rotate(3deg); } }
+@keyframes pip-hop {
+  0% { transform: none; }
+  20% { transform: scale(1.14, .84); }
+  50% { transform: translateY(-16px) scale(.92, 1.08); }
+  78% { transform: scale(1.1, .9); }
+  100% { transform: none; }
+}
+@keyframes pip-squish { 40% { transform: scale(1.14, .84); } 70% { transform: scale(.96, 1.04); } }
+@keyframes pip-dance {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-6px) rotate(-9deg); }
+  75% { transform: translateY(-6px) rotate(9deg); }
+}
+@keyframes pip-z {
+  0% { opacity: 0; transform: translate(0, 4px) scale(.7); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(6px, -12px) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme] .search > .pip, .pip.sleep, .pip.break, .pip.hop, .pip.squish, .pip.dance, .pip-z i { animation: none !important; }
+}
+@media (max-width: 560px) { [data-theme] .search > .pip { right: 18px; width: 40px; height: 33px; } }

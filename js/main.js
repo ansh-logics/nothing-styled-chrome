@@ -9,6 +9,7 @@ import { mountTodo } from './widgets/todo.js';
 import { mountWeather } from './widgets/weather.js';
 import { mountQuote } from './widgets/quote.js';
 import { mountNote } from './widgets/note.js';
+import { mountPet } from './widgets/pet.js';
 import { initSettings, openSettings } from './settings.js';
 import { initPalette } from './palette.js';
 import { initKeys } from './keys.js';
@@ -39,6 +40,7 @@ async function start() {
   safely('weather', () => mountWeather(openSettings));
   safely('quote', mountQuote);
   safely('note', mountNote);
+  safely('pet', mountPet);
   safely('settings', initSettings);
   safely('palette', initPalette);
   safely('keys', initKeys);

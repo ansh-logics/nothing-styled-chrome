@@ -12,6 +12,7 @@ import { refreshWeather } from './widgets/weather.js';
 import { openSettings } from './settings.js';
 import { openShortcuts } from './keys.js';
 import { resetLayout } from './layout.js';
+import { boop, togglePet } from './widgets/pet.js';
 
 let dlg, input, list;
 let items = [];
@@ -50,6 +51,8 @@ function allCommands() {
     { label: 'Refresh weather', icon: 'refresh', run: () => refreshWeather({ force: true }) },
     { label: 'Change wallpaper', icon: 'theme', run: () => { if (store.get('theme') !== 'apple') store.set('theme', 'apple'); openSettings('wallpaper'); } },
     { label: 'Reset widget order', icon: 'reset', run: resetLayout },
+    ...(store.get('pet') !== false ? [{ label: 'Boop Pip', icon: 'plus', run: boop }] : []),
+    { label: store.get('pet') === false ? 'Show Pip' : 'Hide Pip', icon: 'theme', run: togglePet },
     { label: 'Open settings', icon: 'settings', hint: ',', run: () => openSettings() },
     { label: 'Keyboard shortcuts', icon: 'keyboard', hint: '?', run: openShortcuts },
   ].map((c) => ({ ...c, group: 'Actions' }));

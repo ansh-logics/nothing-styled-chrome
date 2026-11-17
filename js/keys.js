@@ -1,6 +1,6 @@
 // Global keyboard shortcuts and the secret code.
 import * as theme from './theme.js';
-import { $, toast, pulseGlyph, lightDismiss } from './ui.js';
+import { $, toast, pulseGlyph, lightDismiss, petEvent } from './ui.js';
 import { openPalette } from './palette.js';
 import { openSettings } from './settings.js';
 import { openLink } from './widgets/links.js';
@@ -26,6 +26,7 @@ function secret() {
   document.body.classList.add('tilt');
   setTimeout(() => document.body.classList.remove('tilt'), 900);
   toast('↑↑↓↓←→←→BA. You found the secret. Nice.');
+  petEvent('dance');
 }
 
 const isTyping = (el) => !!el?.closest?.('input, textarea, select, [contenteditable="true"]');

@@ -1,5 +1,5 @@
 import * as store from '../store.js';
-import { $, $$, esc, icon, toast, burst, pulseGlyph } from '../ui.js';
+import { $, $$, esc, icon, toast, burst, pulseGlyph, petEvent } from '../ui.js';
 
 let list, input;
 
@@ -101,6 +101,9 @@ export function mountTodo() {
         if (todos().filter((t) => !t.done).length === 1) {
           setTimeout(() => toast('All clear. Nice work.'), 250);
           pulseGlyph('strong');
+          petEvent('party');
+        } else {
+          petEvent('cheer');
         }
       }
       patch(id, (t) => ({ ...t, done: !t.done }));
