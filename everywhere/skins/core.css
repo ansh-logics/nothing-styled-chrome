@@ -1,0 +1,63 @@
+/* =====================================================================
+   Nothing site skins: shared tokens and building blocks.
+   Everything is scoped to html.ht-skin (set by site.js); html.ht-dark
+   switches to the dark palette. Per-site files map their selectors
+   onto these tokens.
+   ===================================================================== */
+
+html.ht-skin {
+  --n-dot: "HT Dot", "Doto", "Space Mono", ui-monospace, monospace;
+  --n-sans: "HT Grotesk", "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --n-mono: "HT Mono", "Space Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --n-red: #d71921;
+  --n-red-soft: rgba(215, 25, 33, .14);
+  --n-ease: cubic-bezier(.2, .7, .1, 1);
+  --n-radius: 18px;
+  --n-radius-sm: 12px;
+
+  /* light (Nothing paper) */
+  --n-bg: #f2f2ef;
+  --n-surface: #fafaf8;
+  --n-surface-2: #ebebe7;
+  --n-line: #d9d9d4;
+  --n-line-2: #c4c4be;
+  --n-fg: #0b0b0b;
+  --n-fg-2: #62625f;
+  --n-fg-3: #9c9c97;
+  --n-link: #c4141c;
+  --n-hover: rgba(0, 0, 0, .05);
+  --n-on-fg: #f4f4f4;
+  color-scheme: light;
+  scrollbar-color: rgba(128, 128, 128, .45) transparent;
+  scrollbar-width: thin;
+}
+html.ht-skin.ht-dark {
+  --n-bg: #000;
+  --n-surface: #0b0b0b;
+  --n-surface-2: #141414;
+  --n-line: #232323;
+  --n-line-2: #333;
+  --n-fg: #f4f4f4;
+  --n-fg-2: #9b9b9b;
+  --n-fg-3: #5c5c5c;
+  --n-link: #ff5a60;
+  --n-hover: rgba(255, 255, 255, .07);
+  --n-on-fg: #000;
+  color-scheme: dark;
+}
+
+html.ht-skin ::selection { background: var(--n-red) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html.ht-skin :focus-visible { outline: 2px solid var(--n-red) !important; outline-offset: 2px !important; }
+html.ht-skin { accent-color: var(--n-red); caret-color: var(--n-red); }
+
+/* Utility building blocks a skin can opt into by class (applied in skin CSS via selectors) */
+html.ht-skin .ht-mono-label {
+  font-family: var(--n-mono) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .08em !important;
+  font-size: 11.5px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ht-skin * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+}

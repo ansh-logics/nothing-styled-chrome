@@ -33,6 +33,7 @@ const SYNC = {
   nBW: false,
   nOff: [],
   ytSkin: true,
+  skins: {}, // per-site skin switches, e.g. { gmail: false }; missing = on
   ytAmbient: true,
   widgets: { links: true, focus: true, todo: true, weather: true, quote: true, note: true },
   links: DEFAULT_LINKS,

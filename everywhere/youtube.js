@@ -1,24 +1,21 @@
 // YouTube: the Nothing look across the site and an ambient glow behind the video.
-// Part of "Nothing everywhere". It only draws the video's own frames onto a
-// tiny on-screen canvas (never reads pixels back) and toggles classes.
+// Runs after common.js. It only draws the video's own frames onto a tiny
+// on-screen canvas (never reads pixels back) and toggles classes.
 (() => {
-  // Skip if a live copy is already running. A copy left behind by an older
-  // extension load has lost its connection (no runtime id), so take over.
+  const HT = window.__ht;
+  if (!HT) return;
+  // skip if a live copy is already running; take over from one left by an older load
   try {
     if (typeof window.__homeTabYouTube === 'function' && window.__homeTabYouTube()) return;
   } catch (e) {}
-  window.__homeTabYouTube = () => {
-    try { return !!chrome.runtime?.id; } catch (e) { return false; }
-  };
+  window.__homeTabYouTube = HT.alive;
 
-  const KEYS = ['everywhere', 'nOff', 'ytSkin', 'ytAmbient'];
-  const root = document.documentElement;
-  const host = location.hostname;
+  const { root } = HT;
   const W = 64;
   const H = 36;
   let state = {};
 
-  const enabled = () => !!state.everywhere && !(state.nOff || []).includes(host);
+  const enabled = () => HT.siteEnabled(state);
   const skinOn = () => enabled() && state.ytSkin !== false;
   const ambientOn = () => enabled() && state.ytAmbient !== false;
 
@@ -92,12 +89,8 @@
     }
   }
 
-  const alive = () => {
-    try { return !!chrome.runtime?.id; } catch (e) { return false; }
-  };
-
   function loop(t) {
-    if (!alive()) {
+    if (!HT.alive()) {
       // the extension was reloaded; the new copy takes over
       detachAmbient();
       return;
@@ -117,28 +110,10 @@
     if (!raf) raf = requestAnimationFrame(loop);
   }
 
-  /* ---------------- Fonts (bundled, OFL) ---------------- */
-  let fontsLoaded = false;
-  function loadFonts() {
-    if (fontsLoaded) return;
-    fontsLoaded = true;
-    document.getElementById('ht-fonts')?.remove(); // may point at an older extension load
-    const url = (f) => chrome.runtime.getURL('fonts/' + f);
-    const style = document.createElement('style');
-    style.id = 'ht-fonts';
-    style.textContent = `
-      @font-face { font-family: "HT Dot"; src: url("${url('Doto.ttf')}") format("truetype"); font-weight: 100 900; font-display: swap; }
-      @font-face { font-family: "HT Grotesk"; src: url("${url('SpaceGrotesk.ttf')}") format("truetype"); font-weight: 300 700; font-display: swap; }
-      @font-face { font-family: "HT Mono"; src: url("${url('SpaceMono-Regular.ttf')}") format("truetype"); font-weight: 400; font-display: swap; }
-      @font-face { font-family: "HT Mono"; src: url("${url('SpaceMono-Bold.ttf')}") format("truetype"); font-weight: 700; font-display: swap; }`;
-    (document.head || document.documentElement).appendChild(style);
-  }
-
   /* ---------------- Colour remap ----------------
      Much of YouTube's CSS reads obfuscated variables (like --t3e41d7b17b187f69)
-     that hold final colours, and their names change with each YouTube release.
-     So, once per page and per theme change, swap YouTube's greys for Nothing
-     colours by value. It's one pass over the root's custom properties. */
+     that hold final colours, and their names change with each YouTube release,
+     so swap YouTube's greys for Nothing colours by value. */
   const DARK_MAP = {
     '#0f0f0f': '#000', '#181818': '#0b0b0b', '#212121': '#0b0b0b', '#272727': '#141414', '#282828': '#141414',
     '#f1f1f1': '#f4f4f4', '#aaa': '#9b9b9b', '#aaaaaa': '#9b9b9b',
@@ -149,52 +124,34 @@
     '#0f0f0f': '#0b0b0b', '#606060': '#6b6b68',
     '#065fd4': '#c4141c', '#f03': '#d71921', '#ff0033': '#d71921',
   };
-  let varsStyle = null;
-  let remapFor = '';
+  const remapDark = HT.colourRemap({ id: 'ht-yt-vars', prefixes: ['--t', '--yt-'], selector: 'html.ht-yt,html.ht-yt [dark]' });
+  const remapLight = HT.colourRemap({ id: 'ht-yt-vars-light', prefixes: ['--t', '--yt-'], selector: 'html.ht-yt' });
 
   function remapVars(force = false) {
     if (!skinOn()) {
-      varsStyle?.remove();
-      varsStyle = null;
-      remapFor = '';
+      remapDark(null);
+      remapLight(null);
       return;
     }
     const dark = root.hasAttribute('dark');
-    const key = dark ? 'dark' : 'light';
-    if (!force && remapFor === key && varsStyle?.isConnected) return;
-    varsStyle?.remove(); // read YouTube's own values, not ours
-    const map = dark ? DARK_MAP : LIGHT_MAP;
-    const cs = getComputedStyle(root);
-    let decl = '';
-    for (let i = 0; i < cs.length; i++) {
-      const name = cs[i];
-      if (!name.startsWith('--t') && !name.startsWith('--yt-')) continue;
-      const to = map[cs.getPropertyValue(name).trim().toLowerCase()];
-      if (to) decl += `${name}:${to} !important;`;
+    if (dark) {
+      remapLight(null);
+      remapDark(DARK_MAP, { force, key: 'dark' });
+    } else {
+      remapDark(null);
+      remapLight(LIGHT_MAP, { force, key: 'light' });
     }
-    varsStyle = document.createElement('style');
-    varsStyle.id = 'ht-yt-vars';
-    varsStyle.textContent = dark ? `html.ht-yt,html.ht-yt [dark]{${decl}}` : `html.ht-yt{${decl}}`;
-    (document.head || root).appendChild(varsStyle);
-    remapFor = key;
   }
 
   // YouTube flips the "dark" attribute on <html> when you change its theme
   new MutationObserver(() => remapVars()).observe(root, { attributes: true, attributeFilter: ['dark'] });
 
   /* ---------------- State ---------------- */
-  let want = {};
-  function syncClasses() {
-    for (const [c, on] of Object.entries(want)) {
-      if (root.classList.contains(c) !== on) root.classList.toggle(c, on);
-    }
-  }
-  new MutationObserver(syncClasses).observe(root, { attributes: true, attributeFilter: ['class'] });
+  const classes = HT.classGuard();
 
   function apply() {
-    want = { 'ht-yt': skinOn(), 'ht-yt-amb': ambientOn() };
-    syncClasses();
-    if (skinOn()) loadFonts();
+    classes.set({ 'ht-yt': skinOn(), 'ht-yt-amb': ambientOn() });
+    if (skinOn()) HT.loadFonts();
     remapVars();
     if (ambientOn()) startAmbient();
     else detachAmbient();
@@ -204,27 +161,16 @@
     if (ambientOn()) attachAmbient();
     remapVars(true); // late-loading styles can add variables
   });
-  // the player can mount after navigation finishes; re-check a few times
+  // the player can mount after navigation finishes; re-check
   document.addEventListener('yt-page-data-updated', () => setTimeout(apply, 300));
 
-  try {
-    chrome.storage.sync.get(KEYS).then((s) => {
-      state = s || {};
-      apply();
+  let first = true;
+  state = HT.watchSettings(['everywhere', 'nOff', 'ytSkin', 'ytAmbient'], (s) => {
+    state = s;
+    apply();
+    if (first) {
+      first = false;
       setTimeout(() => { apply(); remapVars(true); }, 1500);
-    }).catch(() => {});
-    chrome.storage.onChanged.addListener((changes, area) => {
-      if (area !== 'sync') return;
-      let hit = false;
-      for (const k of KEYS) {
-        if (k in changes) {
-          state[k] = changes[k].newValue;
-          hit = true;
-        }
-      }
-      if (hit) apply();
-    });
-  } catch (e) {
-    // the extension was reloaded or removed while this page was open
-  }
+    }
+  });
 })();

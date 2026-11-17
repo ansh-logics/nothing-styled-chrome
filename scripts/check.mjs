@@ -50,6 +50,28 @@ for (const [, f] of readFileSync(join(root, 'everywhere/youtube.js'), 'utf8').ma
   existsSync(join(root, 'fonts', f)) || fail(`youtube.js: font not found ${f}`);
 }
 
+// 1c. registered page scripts: files exist, skins are scoped, fonts reachable
+{
+  const ctl = readFileSync(join(root, 'everywhere/control.js'), 'utf8');
+  for (const [, f] of ctl.matchAll(/'(everywhere\/[^'$]+\.(?:js|css))'/g)) existsSync(join(root, f)) ? ok('script file: ' + f) : fail('control.js references missing ' + f);
+  const ids = [...ctl.matchAll(/^\s{2}(\w+): \['https/gm)].map((m) => m[1]);
+  for (const id of ids) {
+    const f = join(root, 'everywhere/skins', id + '.css');
+    if (!existsSync(f)) { fail('missing skin css: ' + id); continue; }
+    const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const selectors = [...css.matchAll(/(^|})\s*([^{}@]+)\{/g)].map((m) => m[2].trim()).filter(Boolean);
+    const bad = selectors.flatMap((sel) => sel.split(',').map((x) => x.trim())).filter((x) => x && !/^html\.ht-skin-/.test(x) && !/^(from|to|\d+%)$/.test(x));
+    bad.length ? fail(`skins/${id}.css: unscoped selector(s): ${bad.slice(0, 3).join(' | ')}`) : ok(`skins/${id}.css scoped (${selectors.length} rules)`);
+    if (/url\(\s*['"]?https?:/.test(css)) fail(`skins/${id}.css: remote url()`);
+  }
+  const war = (manifest.web_accessible_resources || []).flatMap((w) => w.matches || []);
+  const skinMatches = [...ctl.matchAll(/'(https:\/\/[^']+)'/g)].map((m) => m[1]);
+  for (const m of skinMatches) {
+    const origin = m.replace(/^(https:\/\/[^/]+).*$/, '$1/*');
+    war.includes(origin) || fail('fonts not web-accessible for ' + origin);
+  }
+}
+
 // 1b. the two browser themes
 for (const t of ['nothing-dark', 'nothing-light']) {
   const dir = join(root, 'themes', t);

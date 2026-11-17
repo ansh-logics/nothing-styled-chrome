@@ -3,14 +3,42 @@
 // only when you switch the feature on.
 
 const ORIGINS = { origins: ['<all_urls>'] };
-const FILES = { js: ['everywhere/nothing.js'], css: ['everywhere/nothing.css'] };
-const YT = { js: ['everywhere/youtube.js'], css: ['everywhere/youtube.css'] };
-const YT_MATCH = /^https:\/\/(www\.)?youtube\.com\//;
+const BASE = { js: ['everywhere/nothing.js'], css: ['everywhere/nothing.css'] };
+const skin = (id, matches) => ({
+  id: `home-tab-skin-${id}`,
+  matches,
+  js: ['everywhere/common.js', 'everywhere/site.js'],
+  css: ['everywhere/skins/core.css', `everywhere/skins/${id}.css`],
+});
+export const SKIN_SITES = {
+  gmail: ['https://mail.google.com/*'],
+  linkedin: ['https://www.linkedin.com/*'],
+  x: ['https://x.com/*', 'https://twitter.com/*'],
+  reddit: ['https://www.reddit.com/*'],
+  github: ['https://github.com/*', 'https://gist.github.com/*'],
+  google: ['https://www.google.com/search*', 'https://www.google.co.in/search*', 'https://www.google.co.uk/search*'],
+  chat: ['https://chatgpt.com/*', 'https://claude.ai/*'],
+  wikipedia: ['https://*.wikipedia.org/*'],
+};
 const SCRIPTS = [
-  { id: 'home-tab-nothing-everywhere', matches: ['<all_urls>'], ...FILES },
-  { id: 'home-tab-nothing-youtube', matches: ['https://www.youtube.com/*', 'https://youtube.com/*'], ...YT },
+  { id: 'home-tab-nothing-everywhere', matches: ['<all_urls>'], ...BASE },
+  {
+    id: 'home-tab-nothing-youtube',
+    matches: ['https://www.youtube.com/*', 'https://youtube.com/*'],
+    js: ['everywhere/common.js', 'everywhere/youtube.js'],
+    css: ['everywhere/youtube.css'],
+  },
+  ...Object.entries(SKIN_SITES).map(([id, m]) => skin(id, m)),
 ];
 const IDS = SCRIPTS.map((s) => s.id);
+const OPTS = { runAt: 'document_start', allFrames: false, persistAcrossSessions: true };
+
+/** Match-pattern test (enough for the patterns above). */
+function matches(pattern, url) {
+  if (pattern === '<all_urls>') return /^(https?|file):/.test(url);
+  const re = '^' + pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$';
+  return new RegExp(re).test(url);
+}
 
 export const supported = () =>
   typeof chrome !== 'undefined' && !!chrome.permissions && !!chrome.scripting && !!chrome.storage;
@@ -20,30 +48,28 @@ export async function hasAccess() {
 }
 
 async function register() {
-  const existing = new Set((await chrome.scripting.getRegisteredContentScripts({ ids: IDS })).map((s) => s.id));
-  const missing = SCRIPTS.filter((s) => !existing.has(s.id));
-  if (!missing.length) return;
-  await chrome.scripting.registerContentScripts(missing.map((s) => ({
-    ...s,
-    runAt: 'document_start',
-    allFrames: false,
-    persistAcrossSessions: true,
-  })));
+  const all = await chrome.scripting.getRegisteredContentScripts();
+  const have = new Set(all.map((s) => s.id));
+  const stale = all.filter((s) => s.id.startsWith('home-tab-') && !IDS.includes(s.id)).map((s) => s.id);
+  if (stale.length) await chrome.scripting.unregisterContentScripts({ ids: stale });
+  const missing = SCRIPTS.filter((s) => !have.has(s.id)).map((s) => ({ ...s, ...OPTS }));
+  const existing = SCRIPTS.filter((s) => have.has(s.id)).map((s) => ({ ...s, ...OPTS }));
+  if (existing.length) await chrome.scripting.updateContentScripts(existing); // keep file lists current
+  if (missing.length) await chrome.scripting.registerContentScripts(missing);
 }
 
 async function injectIntoOpenTabs() {
   const tabs = await chrome.tabs.query({});
   await Promise.all(tabs.map(async (t) => {
     if (!t.id || !/^(https?|file):/.test(t.url || '')) return;
-    try {
-      await chrome.scripting.insertCSS({ target: { tabId: t.id }, files: FILES.css });
-      await chrome.scripting.executeScript({ target: { tabId: t.id }, files: FILES.js });
-      if (YT_MATCH.test(t.url)) {
-        await chrome.scripting.insertCSS({ target: { tabId: t.id }, files: YT.css });
-        await chrome.scripting.executeScript({ target: { tabId: t.id }, files: YT.js });
+    for (const s of SCRIPTS) {
+      if (!s.matches.some((p) => matches(p, t.url))) continue;
+      try {
+        if (s.css?.length) await chrome.scripting.insertCSS({ target: { tabId: t.id }, files: s.css });
+        if (s.js?.length) await chrome.scripting.executeScript({ target: { tabId: t.id }, files: s.js });
+      } catch (e) {
+        // some pages (web store, PDFs, error pages) can't be scripted; skip them
       }
-    } catch (e) {
-      // some pages (web store, PDFs, error pages) can't be scripted; skip them
     }
   }));
 }
