@@ -11,10 +11,10 @@
 /* ---------- type (LinkedIn's icons are SVG, so a full font swap is safe) ---------- */
 html.ht-skin-linkedin body,
 html.ht-skin-linkedin body *:not(code, pre, kbd, samp) { font-family: var(--n-sans) !important; }
-html.ht-skin-linkedin :is(h2, [data-testid="expandable-text-button"], header nav a span, [role="tab"]) {
+html.ht-skin-linkedin :is(h2, [data-testid="expandable-text-button"], [role="tab"], [componentkey="feed-tab-host_tab-bar"] p) {
   font-family: var(--n-mono) !important;
 }
-html.ht-skin-linkedin :is([data-testid="expandable-text-button"], header nav a span, [role="tab"]) {
+html.ht-skin-linkedin :is([data-testid="expandable-text-button"], [role="tab"], [componentkey="feed-tab-host_tab-bar"] p) {
   text-transform: uppercase !important;
   letter-spacing: .08em !important;
   font-size: 11px !important;
@@ -24,7 +24,8 @@ html.ht-skin-linkedin :is([data-testid="expandable-text-button"], header nav a s
 html.ht-skin-linkedin,
 html.ht-skin-linkedin body { background: var(--n-bg) !important; }
 /* layout containers show the Nothing base through */
-html.ht-skin-linkedin body :is(div, section, aside, main, nav, footer, ul, li):not(.video-js, .video-js *, [role="dialog"], [role="dialog"] *, [role="menu"], [role="listbox"], [role="tooltip"], [role="alertdialog"]) {
+/* :where() keeps this at the lowest specificity, so every card rule below wins */
+html.ht-skin-linkedin :where(body :is(div, section, aside, main, nav, footer, ul, li):not(.video-js, .video-js *, [role="dialog"], [role="dialog"] *, [role="menu"]:not(main *, aside *), [role="listbox"], [role="tooltip"], [role="alertdialog"])) {
   background-color: transparent !important;
 }
 html.ht-skin-linkedin header {
@@ -33,14 +34,23 @@ html.ht-skin-linkedin header {
   box-shadow: none !important;
 }
 
-/* ---------- cards ---------- */
-html.ht-skin-linkedin :is([componentkey^="update-card-focus"], [componentkey="feed-tab-host_tab-bar"], aside section) {
+/* ---------- cards: one surface, one hairline, one radius, no shadows ----------
+   Feed posts and the tab bar have componentkeys; the rail cards and the
+   "Start a post" box have only hashed classes, so site.js tags them with
+   data-ht-card by their own card outline. */
+html.ht-skin-linkedin :is([componentkey^="update-card-focus"], [componentkey="feed-tab-host_tab-bar"], [data-ht-card], aside section) {
   background-color: var(--n-surface) !important;
   border: 1px solid var(--n-line) !important;
   border-radius: var(--n-radius) !important;
   box-shadow: none !important;
   overflow: hidden;
 }
+/* lists inside cards are part of the card, not cards of their own */
+html.ht-skin-linkedin :is(main, aside) [role="menu"] {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+/* UI icons in the composer go monochrome (photos and avatars keep their colour) */
+html.ht-skin-linkedin [data-ht-card="share"] :is(a, button, [role="button"]) svg { filter: grayscale(1) contrast(1.15); }
 /* post text */
 html.ht-skin-linkedin [data-testid="expandable-text-box"] { font-size: 14.5px !important; line-height: 1.55 !important; letter-spacing: -.003em !important; }
 /* comments hang off a dotted line */
@@ -65,6 +75,10 @@ html.ht-skin-linkedin :is([componentkey^="update-card-focus"] button[aria-label^
 }
 html.ht-skin-linkedin button[aria-label^="Follow"] {
   border-radius: 999px !important;
+  min-height: 0 !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  font-size: 11px !important;
   box-shadow: inset 0 0 0 1px var(--n-line-2) !important;
   font-family: var(--n-mono) !important;
   text-transform: uppercase !important;
@@ -72,8 +86,23 @@ html.ht-skin-linkedin button[aria-label^="Follow"] {
 }
 
 /* ---------- top nav ---------- */
-html.ht-skin-linkedin header nav a[aria-current="page"] { position: relative; }
-html.ht-skin-linkedin header nav a[aria-current="page"]::after {
+html.ht-skin-linkedin header nav li :is(a, button),
+html.ht-skin-linkedin header nav li :is(a, button) span {
+  font-family: var(--n-mono) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+  letter-spacing: .08em !important;
+  color: var(--n-fg-2) !important;
+}
+html.ht-skin-linkedin header nav li :is(a, button):hover,
+html.ht-skin-linkedin header nav li :is(a, button):hover span,
+html.ht-skin-linkedin header nav li :is(a[aria-current="page"], button[aria-current="true"]),
+html.ht-skin-linkedin header nav li :is(a[aria-current="page"], button[aria-current="true"]) span { color: var(--n-fg) !important; }
+/* the active item: a red dot instead of LinkedIn's underline */
+html.ht-skin-linkedin header nav li :is(a, button) { box-shadow: none !important; border-bottom-color: transparent !important; }
+html.ht-skin-linkedin header nav :is(a[aria-current="page"], button[aria-current="true"]) { position: relative; }
+html.ht-skin-linkedin header nav :is(a[aria-current="page"], button[aria-current="true"])::after {
   content: ''; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2.5px;
   border-radius: 50%; background: var(--n-red);
 }
@@ -107,7 +136,12 @@ html.ht-skin-linkedin [data-testid="expandable-text-box"] a { color: var(--n-lin
 html.ht-skin-linkedin [data-testid="expandable-text-button"] { background: var(--n-surface) !important; color: var(--n-fg-2) !important; }
 
 /* LinkedIn blue → Nothing: dashboard stats in dot matrix, Follow in red */
-html.ht-skin-linkedin :is(a[href*="/me/profile-views"], a[href*="/analytics/"], a[href*="post-impressions"]) p:last-child {
+html.ht-skin-linkedin :is(a[href*="/me/profile-views"], a[href*="/analytics/"], a[href*="post-impressions"]) p:only-child {
+  font-family: var(--n-sans) !important;
+  font-size: 13px !important;
+  color: var(--n-fg-2) !important;
+}
+html.ht-skin-linkedin :is(a[href*="/me/profile-views"], a[href*="/analytics/"], a[href*="post-impressions"]) p:last-child:not(:only-child) {
   font-family: var(--n-dot) !important;
   font-weight: 800 !important;
   font-size: 18px !important;
@@ -117,4 +151,4 @@ html.ht-skin-linkedin :is(a[href*="/me/profile-views"], a[href*="/analytics/"], 
 html.ht-skin-linkedin button[aria-label^="Follow"] span { color: var(--n-red) !important; }
 
 /* ---------- motion ---------- */
-html.ht-skin-linkedin header nav a[aria-current="page"]::after { animation: ht-dot-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+html.ht-skin-linkedin header nav :is(a[aria-current="page"], button[aria-current="true"])::after { animation: ht-dot-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }

@@ -20,6 +20,16 @@
     { id: 'gmail', hosts: (h) => h === 'mail.google.com', probe: '.wl, body' }, // follow Gmail's own theme (its icons are images)
     {
       id: 'linkedin', hosts: (h) => h === 'www.linkedin.com' || h === 'linkedin.com',
+      // Rail cards and the composer have only hashed classes: tag them once by
+      // LinkedIn's own card outline (a 1px ring shadow) so the skin can style them.
+      tag: () => {
+        for (const el of document.querySelectorAll('aside div:not([data-ht-card]), main [role="listitem"]:not([componentkey], [data-ht-card])')) {
+          const cs = getComputedStyle(el);
+          if (cs.boxShadow.includes('0px 0px 0px 1px') && parseFloat(cs.borderTopLeftRadius) >= 6) {
+            el.dataset.htCard = el.closest('main') ? 'share' : '';
+          }
+        }
+      },
       // LinkedIn keeps its theme on <body data-color-scheme="light|dark">
       dark: () => {
         const v = document.body?.getAttribute('data-color-scheme');
@@ -165,6 +175,17 @@
   }
   // some sites settle their theme after load
   addEventListener('load', () => apply(true), { once: true });
+
+  // skins that tag a few elements: a handful of one-off scans after load and
+  // after in-app navigation (no observers over page content)
+  if (skin.tag) {
+    const tag = () => { try { if (root.classList.contains(`ht-skin-${skin.id}`)) skin.tag(); } catch (e) {} };
+    const later = () => [400, 1500, 4000].forEach((ms) => setTimeout(tag, ms));
+    document.addEventListener('DOMContentLoaded', later, { once: true });
+    addEventListener('load', later, { once: true });
+    if (window.navigation) navigation.addEventListener('currententrychange', later);
+    later();
+  }
 
   // publish the current path on <html data-ht-path> so skins can mark the
   // active nav item on sites that don't flag it themselves (single-page apps)
