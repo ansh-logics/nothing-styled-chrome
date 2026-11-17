@@ -50,6 +50,19 @@ for (const [, f] of readFileSync(join(root, 'everywhere/youtube.js'), 'utf8').ma
   existsSync(join(root, 'fonts', f)) || fail(`youtube.js: font not found ${f}`);
 }
 
+// split a selector list on top-level commas only (not inside :is()/:not())
+function splitTop(sel) {
+  const out = [];
+  let depth = 0, cur = '';
+  for (const ch of sel) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth--;
+    if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
 // 1c. registered page scripts: files exist, skins are scoped, fonts reachable
 {
   const ctl = readFileSync(join(root, 'everywhere/control.js'), 'utf8');
@@ -60,7 +73,7 @@ for (const [, f] of readFileSync(join(root, 'everywhere/youtube.js'), 'utf8').ma
     if (!existsSync(f)) { fail('missing skin css: ' + id); continue; }
     const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     const selectors = [...css.matchAll(/(^|})\s*([^{}@]+)\{/g)].map((m) => m[2].trim()).filter(Boolean);
-    const bad = selectors.flatMap((sel) => sel.split(',').map((x) => x.trim())).filter((x) => x && !/^html\.ht-skin-/.test(x) && !/^(from|to|\d+%)$/.test(x));
+    const bad = selectors.flatMap((sel) => splitTop(sel)).filter((x) => x && !/^html\.ht-skin-/.test(x) && !/^(from|to|\d+%)$/.test(x));
     bad.length ? fail(`skins/${id}.css: unscoped selector(s): ${bad.slice(0, 3).join(' | ')}`) : ok(`skins/${id}.css scoped (${selectors.length} rules)`);
     if (/url\(\s*['"]?https?:/.test(css)) fail(`skins/${id}.css: remote url()`);
   }
