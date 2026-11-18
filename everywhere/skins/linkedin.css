@@ -149,6 +149,9 @@ html.ht-skin-linkedin :is(a[href*="/me/profile-views"], a[href*="/analytics/"], 
   letter-spacing: .02em !important;
 }
 html.ht-skin-linkedin button[aria-label^="Follow"] span { color: var(--n-red) !important; }
+/* LinkedIn's Follow sits in a 48px slot pinned to the top; the 32px pill gets
+   8px above and below so it stays centred next to the ··· and × buttons */
+html.ht-skin-linkedin button[aria-label^="Follow"] { margin-block: 8px !important; }
 
 /* ---------- motion ---------- */
 html.ht-skin-linkedin header nav :is(a[aria-current="page"], button[aria-current="true"])::after { animation: ht-dot-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }

@@ -452,10 +452,18 @@ html.ht-yt-amb ytd-watch-flexy #cinematics-container { display: none !important;
 }
 html:not([dark]) #ht-ambient { opacity: .5; filter: blur(72px) saturate(1.5); }
 ytd-watch-flexy[fullscreen] #ht-ambient { display: none; }
-/* reach up under the top bar */
-ytd-watch-flexy:not([theater]) #ht-ambient { top: -16%; height: 124%; }
+/* reach up under the (clear) top bar, so there's no hard edge above the video */
+ytd-watch-flexy #ht-ambient { top: calc(-8% - 96px); height: calc(116% + 96px); }
+ytd-watch-flexy:not([theater]) #ht-ambient { top: calc(-16% - 64px); height: calc(124% + 64px); }
 
-/* Top bar turns to frosted glass over the glow, so the colour carries up into it */
+/* At the top of the page the bar is clear and the glow shows through it, with a
+   soft shade for the icons. YouTube fades #background in once you scroll; that
+   layer turns to frosted glass, so the colour still carries up into it. */
+html.ht-yt-glow[dark] #masthead-container::before {
+  content: ''; position: absolute; inset: 0 0 -24px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .34), rgba(0, 0, 0, 0));
+}
+html.ht-yt-glow ytd-masthead { position: relative; }
 html.ht-yt-glow ytd-masthead,
 html.ht-yt-glow #masthead-container { background: transparent !important; }
 html.ht-yt-glow #background.ytd-masthead {

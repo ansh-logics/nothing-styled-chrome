@@ -73,8 +73,25 @@
     box.classList.add('ht-amb-host');
     box.prepend(canvas);
     root.classList.add('ht-yt-glow'); // lets the top bar turn to glass over the glow
+    unclip(true);
     for (const ev of ['loadeddata', 'seeked', 'playing']) video.addEventListener(ev, drawFull);
     drawFull();
+  }
+
+  // YouTube's page container clips anything above it (with a rule a stylesheet
+  // can't outrank), which cut the glow off at the bottom of the top bar. While
+  // the glow is on, let it spill upward; sideways stays clipped, so no
+  // horizontal scrollbar.
+  function unclip(on) {
+    const pm = document.querySelector('ytd-page-manager');
+    if (!pm) return;
+    if (on) {
+      pm.style.setProperty('overflow-x', 'clip', 'important');
+      pm.style.setProperty('overflow-y', 'visible', 'important');
+    } else {
+      pm.style.removeProperty('overflow-x');
+      pm.style.removeProperty('overflow-y');
+    }
   }
 
   function detachAmbient(stopLoop = true) {
@@ -82,6 +99,7 @@
     canvas?.remove();
     box?.classList.remove('ht-amb-host');
     root.classList.remove('ht-yt-glow');
+    unclip(false);
     canvas = ctx = video = box = null;
     if (stopLoop && raf) {
       cancelAnimationFrame(raf);

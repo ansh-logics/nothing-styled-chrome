@@ -30,6 +30,8 @@
           }
         }
       },
+      // LinkedIn themes its own palette from this attribute, so it can be switched
+      force: (d) => attr(document.body, 'data-color-scheme', d === null ? null : d ? 'dark' : 'light'),
       // LinkedIn keeps its theme on <body data-color-scheme="light|dark">
       dark: () => {
         const v = document.body?.getAttribute('data-color-scheme');
@@ -49,6 +51,7 @@
     {
       id: 'reddit', hosts: (h) => /(^|\.)reddit\.com$/.test(h),
       dark: () => (root.classList.contains('theme-dark') ? true : root.classList.contains('theme-light') ? false : sys()),
+      force: (d) => swapClass(['theme-dark', 'theme-light'], d === null ? null : d ? 'theme-dark' : 'theme-light'),
       watch: ['class'],
     },
     {
@@ -57,6 +60,7 @@
         const m = root.dataset.colorMode;
         return m === 'dark' ? true : m === 'light' ? false : sys();
       },
+      force: (d) => attr(root, 'data-color-mode', d === null ? null : d ? 'dark' : 'light'),
       watch: ['data-color-mode'],
     },
     {
@@ -96,6 +100,12 @@
         if (root.classList.contains('light') || root.dataset.mode === 'light' || root.dataset.theme === 'light') return false;
         return sys();
       },
+      // ChatGPT: html.dark / html.light. Claude.ai: html[data-mode].
+      force: (d) => {
+        swapClass(['dark', 'light'], d === null ? null : d ? 'dark' : 'light');
+        if (host === 'claude.ai') attr(root, 'data-mode', d === null ? null : d ? 'dark' : 'light');
+        root.style.colorScheme = d === null ? '' : d ? 'dark' : 'light';
+      },
       watch: ['class', 'data-mode', 'data-theme'],
     },
     {
@@ -103,9 +113,32 @@
       dark: () =>
         root.classList.contains('skin-theme-clientpref-night') ? true
           : root.classList.contains('skin-theme-clientpref-os') ? sys() : false,
+      force: (d) => swapClass(['skin-theme-clientpref-night', 'skin-theme-clientpref-day', 'skin-theme-clientpref-os'],
+        d === null ? null : d ? 'skin-theme-clientpref-night' : 'skin-theme-clientpref-day'),
       watch: ['class'],
     },
   ];
+
+  const saved = new Map();
+  /** Set an attribute (null = restore the site's original value). */
+  function attr(el, name, value) {
+    if (!el) return;
+    const key = `${el === root ? 'html' : 'body'}:${name}`;
+    if (!saved.has(key)) saved.set(key, el.getAttribute(name));
+    const v = value === null ? saved.get(key) : value;
+    if (el.getAttribute(name) === v) return;
+    if (v === null) el.removeAttribute(name);
+    else el.setAttribute(name, v);
+  }
+  /** Keep exactly one of `names` on <html> (null = restore the site's original). */
+  function swapClass(names, keep) {
+    if (!saved.has('class')) saved.set('class', names.filter((n) => root.classList.contains(n)));
+    const want = keep === null ? saved.get('class') : [keep];
+    for (const n of names) {
+      const on = want.includes(n);
+      if (root.classList.contains(n) !== on) root.classList.toggle(n, on);
+    }
+  }
 
   function luminance(rgb) {
     const m = rgb.match(/\d+(\.\d+)?/g);
@@ -122,6 +155,8 @@
   const remap = maps ? HT.colourRemap({ id: `ht-skin-vars-${skin.id}`, selector: `html.ht-skin-${skin.id}` }) : null;
   root.dataset.htHost = host; // lets one skin file style several hosts
   let state = {};
+  let forces = [];
+  let forceOff = false;
 
   /**
    * Read the site's own background (with our classes briefly removed, all in
@@ -145,6 +180,16 @@
 
   function apply(force = false) {
     const on = HT.siteEnabled(state, skin.id);
+    if (skin.force && !forceOff) {
+      const want = on ? HT.wantDark(state) : null;
+      // if the site keeps switching itself back, stop after a few rounds
+      // rather than fight it in a loop
+      const now = Date.now();
+      forces = forces.filter((t) => now - t < 4000);
+      forces.push(now);
+      if (forces.length > 12) forceOff = true;
+      else try { skin.force(want); } catch (e) {}
+    }
     let dark = false;
     try { dark = on && (skin.probe ? probeDark() : !!skin.dark()); } catch (e) {}
     classes.set({ 'ht-skin': on, [`ht-skin-${skin.id}`]: on, 'ht-dark': dark });
@@ -152,7 +197,7 @@
     if (remap) remap(on ? (dark ? maps.dark : maps.light) : null, { key: dark ? 'dark' : 'light', force: force === true });
   }
 
-  state = HT.watchSettings(['everywhere', 'nOff', 'skins'], (s) => {
+  state = HT.watchSettings(['everywhere', 'nOff', 'skins', 'mode', 'sitesMatch'], (s) => {
     state = s;
     apply();
   });

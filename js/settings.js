@@ -197,6 +197,7 @@ function initEverywhere() {
     if (b) everywhere.setSiteOff(b.dataset.host, false);
   });
 
+  bindCheck('#set-ev-match', 'sitesMatch');
   bindCheck('#set-ev-mono', 'nMono');
   bindCheck('#set-ev-media', 'nMedia');
   bindCheck('#set-ev-bw', 'nBW');

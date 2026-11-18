@@ -71,6 +71,10 @@ With Nothing everywhere on, these sites get a full Nothing restyle on top of the
 | **ChatGPT, Claude.ai** | Black/paper surfaces (your ChatGPT accent becomes Nothing red), Nothing type, mono sidebar labels, a red dot on the open chat. |
 | **Wikipedia** | A Nothing reading view: dot-matrix title, mono section headings with a red dot, mono tabs and contents, the infobox as a hairline card. |
 
+**Light and dark everywhere.** With **Websites match light/dark** on (the default), LinkedIn, GitHub, Reddit, ChatGPT, Claude.ai and Wikipedia switch to Home Tab's Appearance: dark, light, or your system setting. Turn it off and each site keeps its own choice again. YouTube, Gmail, X and Google keep their theme on their servers, where an extension can't reach it, so set each of them to **Use device theme** once (YouTube: avatar → Appearance; Gmail: Settings → Theme; X: Settings → Display; Google: Settings → Dark theme → Device default). With Appearance on System, every site then matches.
+
+The YouTube ambience glow now reaches up under a clear top bar, so there's no hard edge above the video; the bar turns to frosted glass once you scroll.
+
 How they stay fast and sturdy: every skin is plain CSS scoped to its site and only active while it's on. Where a site keeps its palette in obfuscated variables (YouTube, Google, ChatGPT), a one-time pass swaps colours by value, so it keeps working when the site renames them. Skins hook onto stable things (test ids, ARIA roles, design tokens) rather than generated class names.
 
 Known gaps:

@@ -32,6 +32,7 @@ const SYNC = {
   nMono: false,
   nMedia: false,
   nBW: false,
+  sitesMatch: true, // skinned sites follow Home Tab's light/dark where the site allows it
   nOff: [],
   ytSkin: true,
   skins: {}, // per-site skin switches, e.g. { gmail: false }; missing = on

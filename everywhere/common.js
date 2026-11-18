@@ -75,6 +75,18 @@
   }
 
   /** Is Nothing everywhere on for this site (and, if given, this skin)? */
+  /**
+   * The appearance sites should use, from Home Tab's own setting:
+   * true = dark, false = light, null = leave the site's theme alone.
+   */
+  function wantDark(state) {
+    if (state.sitesMatch === false) return null;
+    const m = state.mode || 'system';
+    if (m === 'dark') return true;
+    if (m === 'light') return false;
+    return matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
   function siteEnabled(state, skinId) {
     if (!state.everywhere) return false;
     if ((state.nOff || []).includes(location.hostname)) return false;
@@ -124,5 +136,5 @@
     };
   }
 
-  window.__ht = { alive, root, loadFonts, classGuard, watchSettings, siteEnabled, colourRemap };
+  window.__ht = { alive, root, loadFonts, classGuard, watchSettings, siteEnabled, wantDark, colourRemap };
 })();
