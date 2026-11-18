@@ -298,12 +298,17 @@ html.ht-skin-linkedin.ht-li-immersive :is([data-testid="primary-nav"] > div > :f
   filter: grayscale(1) brightness(var(--ht-li-logo, .25)) contrast(1.5);
 }
 html.ht-skin-linkedin.ht-li-immersive.ht-dark { --ht-li-logo: 2.6; }
-/* nav items get a soft pill on hover */
+/* nav items: no box on hover (it fought the pill shape); the label brightens
+   and the icon lifts a touch instead */
 html.ht-skin-linkedin.ht-li-immersive :is(header nav li, .global-nav__primary-item) :is(a, button) {
-  border-radius: 16px !important;
-  transition: background-color .2s, color .2s !important;
+  background: transparent !important;
+  transition: color .2s ease !important;
 }
-html.ht-skin-linkedin.ht-li-immersive :is(header nav li, .global-nav__primary-item) :is(a, button):hover { background: var(--n-hover) !important; }
+html.ht-skin-linkedin.ht-li-immersive :is(header nav li, .global-nav__primary-item) :is(a, button) :is(svg, img, li-icon) {
+  transition: transform .25s var(--n-ease), opacity .2s ease;
+}
+html.ht-skin-linkedin.ht-li-immersive :is(header nav li, .global-nav__primary-item) :is(a, button):hover :is(svg, img, li-icon) { transform: translateY(-2px); }
+html.ht-skin-linkedin.ht-li-immersive :is(header nav li, .global-nav__primary-item) :is(a, button):active :is(svg, img, li-icon) { transform: translateY(0) scale(.94); }
 /* search: a quiet filled pill inside the dock */
 html.ht-skin-linkedin.ht-li-immersive :is(.search-global-typeahead__input, [data-testid="typeahead-input"], header input[role="combobox"], header input[type="text"]) {
   background: var(--n-hover) !important;
