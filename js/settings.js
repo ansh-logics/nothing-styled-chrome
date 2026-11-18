@@ -203,6 +203,7 @@ function initEverywhere() {
   bindCheck('#set-ev-bw', 'nBW');
   bindCheck('#set-yt-skin', 'ytSkin');
   bindCheck('#set-yt-amb', 'ytAmbient');
+  bindCheck('#set-li-imm', 'liImmersive');
 
   // per-site skins: missing means on
   const skinBoxes = $$('input[data-skin]', dlg);

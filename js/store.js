@@ -32,6 +32,7 @@ const SYNC = {
   nMono: false,
   nMedia: false,
   nBW: false,
+  liImmersive: true, // LinkedIn: floating dock, motion, roomier layout
   sitesMatch: true, // skinned sites follow Home Tab's light/dark where the site allows it
   nOff: [],
   ytSkin: true,

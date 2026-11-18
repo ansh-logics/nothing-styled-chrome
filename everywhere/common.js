@@ -99,7 +99,7 @@
    * many-layered CSS variables; swap colours by value in one pass over the
    * root's custom properties. Returns update(map|null, {force}).
    */
-  function colourRemap({ id, prefixes = ['--'], selector = 'html' }) {
+  function colourRemap({ id, prefixes = ['--'], except = null, selector = 'html', source = null }) {
     let style = null;
     let lastKey = '';
     return function update(map, { force = false, key = '' } = {}) {
@@ -111,11 +111,14 @@
       }
       if (!force && key && key === lastKey && style?.isConnected) return;
       style?.remove(); // read the site's own values, not ours
-      const cs = getComputedStyle(root);
+      const from = source ? document.querySelector(source) : root;
+      if (!from) { lastKey = ''; return; } // not on the page yet; try again later
+      const cs = getComputedStyle(from);
       let decl = '';
       for (let i = 0; i < cs.length; i++) {
         const name = cs[i];
         if (!prefixes.some((p) => name.startsWith(p))) continue;
+        if (except && except.test(name)) continue;
         const value = cs.getPropertyValue(name).trim();
         const exact = map[value.toLowerCase()];
         if (exact) {

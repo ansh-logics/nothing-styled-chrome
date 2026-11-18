@@ -1,7 +1,7 @@
 import { enable, disable, hasAccess, ensure, setSiteOff } from './control.js';
 
 const $ = (s) => document.querySelector(s);
-const KEYS = ['everywhere', 'nMono', 'nMedia', 'nBW', 'nOff', 'ytSkin', 'ytAmbient', 'skins'];
+const KEYS = ['everywhere', 'nMono', 'nMedia', 'nBW', 'nOff', 'ytSkin', 'ytAmbient', 'liImmersive', 'skins'];
 // which hosts have a full skin (mirrors everywhere/site.js)
 const SKIN_FOR = [
   { id: 'gmail', name: 'Gmail', test: (h) => h === 'mail.google.com' },

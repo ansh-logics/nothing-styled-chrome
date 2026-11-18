@@ -20,6 +20,49 @@
     { id: 'gmail', hosts: (h) => h === 'mail.google.com', probe: '.wl, body' }, // follow Gmail's own theme (its icons are images)
     {
       id: 'linkedin', hosts: (h) => h === 'www.linkedin.com' || h === 'linkedin.com',
+      // LinkedIn runs two front ends. The older pages (profile, network, jobs,
+      // messaging, notifications) read readable --color-* tokens in LinkedIn's
+      // light values; the newer ones (feed) read scrambled --aaa* tokens that
+      // hold light-dark() pairs. Each gets its own swap, so one site-wide
+      // theme works whatever LinkedIn's own appearance setting is.
+      remaps: [
+        {
+          prefixes: ['--color-'],
+          except: /on-dark|knockout|inverse|on-brand|presence|premium|gold/,
+          dark: {
+            'rgb(0 0 0/.9)': '#f4f4f4', 'rgb(0 0 0/.75)': 'rgb(244 244 244/.78)', 'rgb(0 0 0/.6)': '#9b9b9b', 'rgb(0 0 0/.3)': '#4d4d4d',
+            '#1f1f1f': '#ececec', '#666': '#9b9b9b', '#fff': '#0b0b0b', '#ffffff': '#0b0b0b', '#f4f2ee': '#000', '#eae6df': '#141414',
+            '#f2f2f2': '#141414', '#e6e6e6': '#232323', '#d1d1d1': '#2a2a2a', '#b2b2b2': '#5c5c5c', '#8c8c8c': '#7a7a7a',
+            'rgb(140 140 140/.2)': '#232323', 'rgb(140 140 140/.4)': '#333', '#1b1f23': '#0b0b0b', '#38434f': '#232323', '#56687a': '#9b9b9b',
+            '#0a66c2': '#ff5a60', '#004182': '#ff7a7f', '#70b5f9': '#ff5a60', '#378fe9': '#ff5a60', 'rgba(112,181,249,0.2)': 'rgba(255,90,96,.16)',
+            '#dde7f1': '#141414', '#c2d3e4': '#232323', '#01754f': '#f4f4f4', '#004c33': '#ffffff', '#0f9f6f': '#f4f4f4', '#37c898': '#f4f4f4',
+          },
+          light: {
+            '#fff': '#fafaf8', '#ffffff': '#fafaf8', '#f4f2ee': '#f2f2ef', '#eae6df': '#ebebe7', 'rgb(140 140 140/.2)': '#d9d9d4',
+            '#0a66c2': '#c4141c', '#004182': '#8c0e14', '#70b5f9': '#c4141c', '#378fe9': '#c4141c', 'rgba(112,181,249,0.2)': 'rgba(215,25,33,.12)',
+            '#dde7f1': '#ebebe7', '#c2d3e4': '#d9d9d4', '#56687a': '#62625f', '#01754f': '#0b0b0b', '#004c33': '#000', '#0f9f6f': '#0b0b0b',
+            // if LinkedIn itself is set to dark, its dark values come back to paper
+            '#1b1f23': '#fafaf8', '#38434f': '#d9d9d4', 'rgb(255 255 255/.9)': '#0b0b0b', 'rgb(255 255 255/.6)': '#62625f',
+          },
+        },
+        // the messaging bubble lives in a shadow root under #interop-outlet,
+        // which declares its own light tokens; same swap, applied there
+        { sameAs: 0, source: '#interop-outlet', scope: '#interop-outlet' },
+        {
+          prefixes: ['--aaa'],
+          dark: {
+            '#71b7fb': '#ff5a60', '#aad6ff': '#ff8a8f', '#0a66c2': '#ff5a60', '#004182': '#ff7a7f', '#cee7ff': '#3a0b0e', '#e8f3ff': '#1a0507',
+            '#1b1f23': '#0b0b0b', '#38434f': '#232323', '#293037': '#141414', '#283132': '#141414', '#000000': '#000000',
+            '#37c898': '#f4f4f4', '#74e5c0': '#f4f4f4', '#01754f': '#f4f4f4', '#004c33': '#ffffff',
+          },
+          light: {
+            '#0a66c2': '#c4141c', '#004182': '#8c0e14', '#71b7fb': '#c4141c', '#cee7ff': '#fbe3e4', '#e8f3ff': '#fdf0f0',
+            '#f4f2ee': '#f2f2ef', '#01754f': '#0b0b0b', '#004c33': '#000000', '#37c898': '#0b0b0b', '#74e5c0': '#0b0b0b',
+          },
+        },
+      ],
+      // extra switches in Settings and the popup, each a class on <html>
+      options: { liImmersive: 'ht-li-immersive' },
       // Rail cards and the composer have only hashed classes: tag them once by
       // LinkedIn's own card outline (a 1px ring shadow) so the skin can style them.
       tag: () => {
@@ -153,6 +196,17 @@
   const classes = HT.classGuard();
   const maps = typeof skin.remap === 'function' ? skin.remap() : skin.remap;
   const remap = maps ? HT.colourRemap({ id: `ht-skin-vars-${skin.id}`, selector: `html.ht-skin-${skin.id}` }) : null;
+  const remaps = (skin.remaps || []).map((r0, i, all) => {
+    const r = r0.sameAs !== undefined ? { ...all[r0.sameAs], ...r0 } : r0;
+    return {
+      ...r,
+      run: HT.colourRemap({
+        id: `ht-skin-vars-${skin.id}-${i}`, prefixes: r.prefixes, except: r.except, source: r.source,
+        selector: `html.ht-skin-${skin.id}${r.scope ? ` ${r.scope}` : ''}`,
+      }),
+    };
+  });
+  const options = skin.options || {};
   root.dataset.htHost = host; // lets one skin file style several hosts
   let state = {};
   let forces = [];
@@ -195,9 +249,13 @@
     classes.set({ 'ht-skin': on, [`ht-skin-${skin.id}`]: on, 'ht-dark': dark });
     if (on) HT.loadFonts();
     if (remap) remap(on ? (dark ? maps.dark : maps.light) : null, { key: dark ? 'dark' : 'light', force: force === true });
+    for (const r of remaps) r.run(on ? (dark ? r.dark : r.light) : null, { key: dark ? 'dark' : 'light', force: force === true });
+    const opt = {};
+    for (const [k, cls] of Object.entries(options)) opt[cls] = on && state[k] !== false;
+    classes.set(opt);
   }
 
-  state = HT.watchSettings(['everywhere', 'nOff', 'skins', 'mode', 'sitesMatch'], (s) => {
+  state = HT.watchSettings(['everywhere', 'nOff', 'skins', 'mode', 'sitesMatch', ...Object.keys(options)], (s) => {
     state = s;
     apply();
   });
@@ -220,6 +278,10 @@
   }
   // some sites settle their theme after load
   addEventListener('load', () => apply(true), { once: true });
+  // parts that arrive late (LinkedIn's messaging bubble) get picked up
+  if (remaps.length) addEventListener('load', () => [1500, 5000].forEach((ms) => setTimeout(() => apply(true), ms)), { once: true });
+  // single-page sites can load a page that brings new tokens with it
+  if (remaps.length && window.navigation) navigation.addEventListener('currententrychange', () => setTimeout(() => apply(true), 900));
 
   // skins that tag a few elements: a handful of one-off scans after load and
   // after in-app navigation (no observers over page content)
