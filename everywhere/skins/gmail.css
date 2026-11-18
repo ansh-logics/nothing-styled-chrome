@@ -76,6 +76,19 @@ html.ht-skin-gmail .aeN:not(.bhZ) .bsU { color: var(--n-fg-2) !important; }
    .bsU rule above is limited to the expanded nav. The dots themselves go
    neutral: red is kept for the one current place, not every folder */
 html.ht-skin-gmail .aeN.bhZ .bsU { background: var(--n-fg-2) !important; box-shadow: 0 0 0 2px var(--n-bg) !important; }
+/* hovering the collapsed nav: Gmail floats the full menu over the inbox
+   (adds .bym). Keep it looking collapsed instead; the menu button still
+   expands it for real */
+html.ht-skin-gmail .aeN.bhZ.bym {
+  width: 72px !important; min-width: 72px !important;
+  overflow: hidden !important; box-shadow: none !important;
+  background: var(--n-bg) !important;
+}
+html.ht-skin-gmail .aeN.bhZ.bym :is(.aic, .z0, .V3, .at9) { width: 72px !important; }
+html.ht-skin-gmail .aeN.bhZ.bym * { color: transparent !important; }
+html.ht-skin-gmail .aeN.bhZ.bym .bsU { display: none !important; }
+html.ht-skin-gmail .aeN.bhZ.bym .T-I.T-I-KE { width: 56px !important; min-width: 56px !important; padding: 0 !important; overflow: hidden !important; }
+html.ht-skin-gmail .aeN.bhZ.bym .TO { background: transparent !important; box-shadow: none !important; }
 /* importance markers in the text colour, not blue */
 html.ht-skin-gmail :is(.pH, .pH-A7) { filter: grayscale(1); opacity: .75; }
 /* collapsed nav: the current folder already has Gmail's filled icon; no extra dot */
@@ -157,7 +170,7 @@ html.ht-skin-gmail .T-ays {
 html.ht-skin-gmail.ht-flip :is(body, .nH, .aeN, header, .G-atb, .Dj, .Dj span, .J-M, .J-N, .J-N-Jz, .aT5-aOt-I, .Kj-JD, .Kj-JD-K7, .Kj-JD-Jz, .aKh, .ha, .hP, .gE, .iv, .gs, .amn, .ams, .bAq, .aXjCH, .afn, .ar, .at, .av, .bsU, .nU, .n0, .CJ, .aio, .TN, .qr, .zA, .bq4, .aJu, .aJw, .aDP, .bBe) { color: var(--n-fg) !important; }
 html.ht-skin-gmail.ht-flip :is(.Dj, .Dj span, .g3, .go, .aKw, .aKz, .J-Ph, .Wr, .Wr .Wn, .Wr .qh) { color: var(--n-fg-2) !important; }
 /* surfaces Gmail paints white (or black) on its own */
-html.ht-skin-gmail.ht-flip div.nH:not(.bkK, .Hd, .AD),
+html.ht-skin-gmail.ht-flip div.nH:not(.bkK, .Hd, .AD, .aeN),
 html.ht-skin-gmail.ht-flip :is(.nH.if, .aeF, .Bs, .Bu, .ar4, .iY, .AO, .Tm, .aDj, .Kj-JD, .aT5-aOt-I-JX-Jw, .aDP, .bAw, .G-atb, .aqK, .aeH, .aJv) { background-color: transparent !important; }
 html.ht-skin-gmail.ht-flip :is(.J-M, .Kj-JD, .aT5-aOt-I-JX-Jw, .nH.Hd .AD, .aSt, .agP, .aoD, .Am.Al.editable) { background-color: var(--n-surface) !important; color: var(--n-fg) !important; }
 /* search suggestions live in their own table outside the form */
