@@ -31,14 +31,14 @@
       remaps: [
         {
           prefixes: ['--color-'],
-          except: /on-dark|knockout|inverse|on-brand|presence|premium|gold/,
+          except: /on-dark|knockout|inverse|on-brand|presence|premium|gold|overlay|scrim/, // overlays and scrims share text's value but must stay dark
           dark: {
             'rgb(0 0 0/.9)': '#f4f4f4', 'rgb(0 0 0/.75)': 'rgb(244 244 244/.78)', 'rgb(0 0 0/.6)': '#9b9b9b', 'rgb(0 0 0/.3)': '#4d4d4d',
             '#1f1f1f': '#ececec', '#666': '#9b9b9b', '#fff': '#0b0b0b', '#ffffff': '#0b0b0b', '#f4f2ee': '#000', '#eae6df': '#141414',
             '#f2f2f2': '#141414', '#e6e6e6': '#232323', '#d1d1d1': '#2a2a2a', '#b2b2b2': '#5c5c5c', '#8c8c8c': '#7a7a7a',
             'rgb(140 140 140/.2)': '#232323', 'rgb(140 140 140/.4)': '#333', '#1b1f23': '#0b0b0b', '#38434f': '#232323', '#56687a': '#9b9b9b',
             '#0a66c2': '#ff5a60', '#004182': '#ff7a7f', '#70b5f9': '#ff5a60', '#378fe9': '#ff5a60', 'rgba(112,181,249,0.2)': 'rgba(255,90,96,.16)',
-            '#dde7f1': '#141414', '#c2d3e4': '#232323', '#01754f': '#f4f4f4', '#004c33': '#ffffff', '#0f9f6f': '#f4f4f4', '#37c898': '#f4f4f4',
+            '#dde7f1': '#141414', '#c2d3e4': '#232323', '#f8fafd': '#141414', '#edf3f8': '#141414', '#eef3f8': '#141414', '#01754f': '#f4f4f4', '#004c33': '#ffffff', '#0f9f6f': '#f4f4f4', '#37c898': '#f4f4f4',
           },
           light: {
             '#fff': '#fafaf8', '#ffffff': '#fafaf8', '#f4f2ee': '#f2f2ef', '#eae6df': '#ebebe7', 'rgb(140 140 140/.2)': '#d9d9d4',
