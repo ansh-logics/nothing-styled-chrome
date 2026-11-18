@@ -13,7 +13,8 @@
 
 /* ---------- type ---------- */
 html.ht-skin-linkedin body,
-html.ht-skin-linkedin body *:not(code, pre, kbd, samp, li-icon, li-icon *) { font-family: var(--n-sans) !important; }
+html.ht-skin-linkedin body * { font-family: var(--n-sans) !important; }
+html.ht-skin-linkedin :is(code, pre, kbd, samp) { font-family: var(--n-mono) !important; }
 /* mono capitals: small labels, tabs, pills, buttons, metadata */
 html.ht-skin-linkedin :is(
   [data-testid="expandable-text-button"], [role="tab"], [componentkey="feed-tab-host_tab-bar"] p,
@@ -36,7 +37,9 @@ html.ht-skin-linkedin body { background: var(--n-bg) !important; }
 /* newer pages: layout boxes show the Nothing base through. :where() keeps this
    at the lowest specificity, so every card rule below wins. Older pages are
    left alone: their colours come from the token swap. */
-html.ht-skin-linkedin :where(body :is(div, section, aside, main, nav, footer, ul, li):not(.video-js, .video-js *, [role="dialog"], [role="dialog"] *, [role="menu"]:not(main *, aside *), [role="listbox"], [role="tooltip"], [role="alertdialog"], .application-outlet *, #global-nav *, [id^="msg-overlay"], [id^="msg-overlay"] *)) {
+/* (kept cheap on purpose: one compound check per element, no ancestor walks,
+   because LinkedIn's pages are huge and re-style often) */
+html.ht-skin-linkedin :where([data-layout-grid] :is(div, section, aside, main, nav, footer, ul, li):not([role="dialog"], [role="listbox"], [role="tooltip"], [role="alertdialog"])) {
   background-color: transparent !important;
 }
 html.ht-skin-linkedin :is(header, #global-nav) {
@@ -107,6 +110,8 @@ html.ht-skin-linkedin button[aria-label^="Follow"] {
   margin-block: 8px !important;
 }
 html.ht-skin-linkedin button[aria-label^="Follow"] span { color: var(--n-red) !important; }
+/* some Follow buttons (the side column) draw their own ring on the label */
+html.ht-skin-linkedin button[aria-label^="Follow"] > span { box-shadow: none !important; border: 0 !important; padding: 0 !important; background: transparent !important; }
 
 /* older pages: artdeco buttons. Primary = solid pill in the text colour (like
    YouTube's Subscribe), secondary = hairline pill, tertiary = quiet text */
@@ -259,51 +264,12 @@ html.ht-skin-linkedin.ht-li-immersive [data-layout-grid] > :first-child {
 html.ht-skin-linkedin.ht-li-immersive :is([data-layout-grid] > :nth-child(2), [data-layout-grid] > :nth-child(2) > :has(> main)) { grid-row: 1 / -1; grid-column: 1; }
 html.ht-skin-linkedin.ht-li-immersive [data-layout-grid] main { padding-top: 82px !important; scroll-padding-top: 90px; }
 /* search: the filter toolbar is a row above the results, so the whole
-   workspace starts under the dock instead */
-html.ht-skin-linkedin.ht-li-immersive[data-ht-path^="/search/"] [data-layout-grid] :has(> [role="toolbar"]:not(:empty)) { padding-top: 70px !important; }
-html.ht-skin-linkedin.ht-li-immersive[data-ht-path^="/search/"] [data-layout-grid] :has(> [role="toolbar"]:not(:empty)) > main { padding-top: 0 !important; }
-/* elsewhere the toolbar floats over the page once you scroll (the profile's
-   name and buttons): drop it below the dock as a second, slimmer glass pill */
-html.ht-skin-linkedin.ht-li-immersive:not([data-ht-path^="/search/"]) [data-layout-grid] [role="toolbar"] {
-  top: 74px !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  pointer-events: none;
-}
-html.ht-skin-linkedin.ht-li-immersive:not([data-ht-path^="/search/"]) [data-layout-grid] [role="toolbar"] > div { background: transparent !important; border: 0 !important; box-shadow: none !important; }
-html.ht-skin-linkedin.ht-li-immersive:not([data-ht-path^="/search/"]) [data-layout-grid] [role="toolbar"] > div > div {
-  pointer-events: auto;
-  padding: 0 8px 0 10px !important;
-  border-radius: 999px !important;
-  background: color-mix(in srgb, var(--n-surface) 78%, transparent) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-  border: 1px solid var(--n-line) !important;
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .55) !important;
-  animation: ht-li-dock .45s var(--n-ease) both;
-}
-/* the bar itself goes clear; its content row becomes a glass pill */
-html.ht-skin-linkedin.ht-li-immersive :is(header, #global-nav) {
-  background: transparent !important;
-  border-bottom: 0 !important;
-  pointer-events: none;
-}
-html.ht-skin-linkedin.ht-li-immersive #global-nav { height: auto !important; padding-top: 10px !important; }
-html.ht-skin-linkedin.ht-li-immersive header:has([data-testid="primary-nav"]) { padding-top: 10px !important; height: auto !important; }
-html.ht-skin-linkedin.ht-li-immersive [data-testid="primary-nav"] { height: auto !important; background: transparent !important; border: 0 !important; }
-html.ht-skin-linkedin.ht-li-immersive :is([data-testid="primary-nav"] > div, .global-nav__content) {
-  pointer-events: auto;
-  height: 56px !important;
-  padding: 0 10px 0 12px !important;
-  border-radius: 999px !important;
-  background: color-mix(in srgb, var(--n-surface) 72%, transparent) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-  border: 1px solid var(--n-line) !important;
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .04) !important;
-  animation: ht-li-dock .6s var(--n-ease) both;
-}
+   workspace starts under the dock instead (child combinators only, so the
+   browser checks a handful of elements, not the whole page) */
+html.ht-skin-linkedin.ht-li-immersive[data-ht-path^="/search/"] :is([data-layout-grid] > * > :has(> [role="toolbar"]), [data-layout-grid] > * > * > :has(> [role="toolbar"])) { padding-top: 70px !important; }
+html.ht-skin-linkedin.ht-li-immersive[data-ht-path^="/search/"] :is([data-layout-grid] > * > :has(> [role="toolbar"]), [data-layout-grid] > * > * > :has(> [role="toolbar"])) > main { padding-top: 0 !important; }
+/* elsewhere the toolbar is the profile's sticky name bar: the dock is enough */
+html.ht-skin-linkedin.ht-li-immersive:not([data-ht-path^="/search/"]) :is([data-layout-grid] > * > [role="toolbar"], [data-layout-grid] > * > * > [role="toolbar"]) { display: none !important; }
 /* older pages: the page starts a little lower to clear the floating dock */
 html.ht-skin-linkedin.ht-li-immersive .application-outlet { padding-top: 22px !important; }
 /* the LinkedIn mark in the text colour, so the dock stays monochrome */
@@ -324,14 +290,16 @@ html.ht-skin-linkedin.ht-li-immersive :is(.search-global-typeahead__input, [data
 }
 
 /* ---------- motion ---------- */
-/* cards rise in once as they arrive (transform and opacity only) */
-html.ht-skin-linkedin.ht-li-immersive :is([componentkey^="update-card-focus"], [data-ht-card], .artdeco-card, aside section) {
-  animation: ht-li-rise .55s var(--n-ease) both;
-  transition: border-color .25s ease;
+/* cards rise in while a page arrives (html.ht-enter, set by site.js for a
+   moment after load and after in-app navigation). Cards LinkedIn re-renders
+   or adds while you scroll don't animate, so the feed never jumps. */
+html.ht-skin-linkedin.ht-li-immersive.ht-enter :is([componentkey^="update-card-focus"], [data-ht-card], .artdeco-card, aside section) {
+  animation: ht-li-rise .5s var(--n-ease) both;
 }
+html.ht-skin-linkedin.ht-li-immersive :is([componentkey^="update-card-focus"], [data-ht-card], .artdeco-card) { transition: border-color .25s ease; }
 html.ht-skin-linkedin.ht-li-immersive :is([componentkey^="update-card-focus"], [data-ht-card], .artdeco-card):hover { border-color: var(--n-line-2) !important; }
 /* the rails come in a beat after the feed */
-html.ht-skin-linkedin.ht-li-immersive aside :is([data-ht-card], section, .artdeco-card) { animation-delay: .08s; }
+html.ht-skin-linkedin.ht-li-immersive.ht-enter aside :is([data-ht-card], section, .artdeco-card) { animation-delay: .08s; }
 @keyframes ht-li-rise {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }

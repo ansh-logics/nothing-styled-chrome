@@ -63,6 +63,7 @@
       ],
       // extra switches in Settings and the popup, each a class on <html>
       options: { liImmersive: 'ht-li-immersive' },
+      enter: true, // html.ht-enter while a page arrives (entrance motion only then)
       // Rail cards and the composer have only hashed classes: tag them once by
       // LinkedIn's own card outline (a 1px ring shadow) so the skin can style them.
       tag: () => {
@@ -282,6 +283,17 @@
   if (remaps.length) addEventListener('load', () => [1500, 5000].forEach((ms) => setTimeout(() => apply(true), ms)), { once: true });
   // single-page sites can load a page that brings new tokens with it
   if (remaps.length && window.navigation) navigation.addEventListener('currententrychange', () => setTimeout(() => apply(true), 900));
+
+  // entrance motion only while a page arrives: on from the start, off a moment
+  // after load or an in-app navigation, so later re-renders never animate
+  if (skin.enter) {
+    let t = 0;
+    const settle = (ms) => { clearTimeout(t); t = setTimeout(() => classes.set({ 'ht-enter': false }), ms); };
+    classes.set({ 'ht-enter': true });
+    settle(5000); // fallback if load is slow
+    addEventListener('load', () => settle(1200), { once: true });
+    if (window.navigation) navigation.addEventListener('currententrychange', () => { classes.set({ 'ht-enter': true }); settle(1400); });
+  }
 
   // skins that tag a few elements: a handful of one-off scans after load and
   // after in-app navigation (no observers over page content)
