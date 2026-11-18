@@ -270,6 +270,27 @@ html.ht-skin-linkedin.ht-li-immersive[data-ht-path^="/search/"] :is([data-layout
 html.ht-skin-linkedin.ht-li-immersive[data-ht-path^="/search/"] :is([data-layout-grid] > * > :has(> [role="toolbar"]), [data-layout-grid] > * > * > :has(> [role="toolbar"])) > main { padding-top: 0 !important; }
 /* elsewhere the toolbar is the profile's sticky name bar: the dock is enough */
 html.ht-skin-linkedin.ht-li-immersive:not([data-ht-path^="/search/"]) :is([data-layout-grid] > * > [role="toolbar"], [data-layout-grid] > * > * > [role="toolbar"]) { display: none !important; }
+/* the bar itself goes clear; its content row becomes a glass pill */
+html.ht-skin-linkedin.ht-li-immersive :is(header, #global-nav) {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  pointer-events: none;
+}
+html.ht-skin-linkedin.ht-li-immersive #global-nav { height: auto !important; padding-top: 10px !important; }
+html.ht-skin-linkedin.ht-li-immersive header:has([data-testid="primary-nav"]) { padding-top: 10px !important; height: auto !important; }
+html.ht-skin-linkedin.ht-li-immersive [data-testid="primary-nav"] { height: auto !important; background: transparent !important; border: 0 !important; }
+html.ht-skin-linkedin.ht-li-immersive :is([data-testid="primary-nav"] > div, .global-nav__content) {
+  pointer-events: auto;
+  height: 56px !important;
+  padding: 0 10px 0 12px !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--n-surface) 72%, transparent) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid var(--n-line) !important;
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .04) !important;
+  animation: ht-li-dock .6s var(--n-ease) both;
+}
 /* older pages: the page starts a little lower to clear the floating dock */
 html.ht-skin-linkedin.ht-li-immersive .application-outlet { padding-top: 22px !important; }
 /* the LinkedIn mark in the text colour, so the dock stays monochrome */
