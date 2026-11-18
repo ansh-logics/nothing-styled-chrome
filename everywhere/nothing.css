@@ -21,7 +21,7 @@ html.ht-n :focus-visible:not(input, textarea, select, [contenteditable], [conten
 }
 
 /* Monospace headings */
-html.ht-n.ht-n-mono :is(h1, h2, h3) {
+html.ht-n.ht-n-mono:not(.ht-skin) :is(h1, h2, h3) {
   font-family: "Space Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
   letter-spacing: .01em !important;
   font-weight: 700 !important;
