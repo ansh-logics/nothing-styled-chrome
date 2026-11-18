@@ -1,7 +1,10 @@
 /* =====================================================================
    Nothing skin: Gmail
-   Follows Gmail's own light/dark theme (its icons are images), mapped onto
-   Nothing paper or Nothing black. Email bodies keep their own fonts.
+   Follows Home Tab's light/dark (or Gmail's own theme when "Websites match
+   light/dark" is off). When that's the opposite of Gmail's own theme,
+   html.ht-flip is set and the "flip" section below paints the text, flips
+   Gmail's image icons and puts emails on a paper sheet. Email bodies keep
+   their own fonts.
    Selectors use Gmail's long-standing class names (wl, bkK, zA/zE/yO,
    aeN, TO/nZ, T-I-KE, hP, gD, a3s).
    ===================================================================== */
@@ -35,14 +38,24 @@ html.ht-skin-gmail :is(.G-atb, .aeH, .aDP) { background: transparent !important;
 html.ht-skin-gmail .G-atb { border-bottom: 1px solid var(--n-line) !important; }
 
 /* ---------- search ---------- */
+/* 24px, not 999px: the form grows to hold the suggestions, and a full pill
+   radius turned that panel into a giant oval */
 html.ht-skin-gmail form[role="search"] {
   background: transparent !important;
   border: 1px solid var(--n-line) !important;
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   box-shadow: none !important;
   transition: border-color .2s var(--n-ease);
 }
-html.ht-skin-gmail form[role="search"]:focus-within { border-color: var(--n-red) !important; background: var(--n-surface) !important; }
+html.ht-skin-gmail form[role="search"]:focus-within {
+  border-color: var(--n-line-2) !important;
+  background: var(--n-surface) !important;
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, .45) !important;
+}
+/* suggestions: no white panels inside the form */
+html.ht-skin-gmail form[role="search"] :is([role="listbox"], [role="option"], ul, li, .gssb_m, .gssb_e) { background-color: transparent !important; color: var(--n-fg) !important; }
+html.ht-skin-gmail form[role="search"] [role="option"]:hover,
+html.ht-skin-gmail form[role="search"] [role="option"][aria-selected="true"] { background-color: var(--n-hover) !important; }
 html.ht-skin-gmail form[role="search"] input { color: var(--n-fg) !important; }
 html.ht-skin-gmail form[role="search"] input::placeholder {
   font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--n-fg-3) !important;
@@ -60,7 +73,13 @@ html.ht-skin-gmail .TO.nZ::after {
 html.ht-skin-gmail .TO :is(.nU, .nU a) { color: var(--n-fg-2) !important; }
 html.ht-skin-gmail .aeN:not(.bhZ) .bsU { color: var(--n-fg-2) !important; }
 /* collapsed nav: Gmail shows count badges as small red dots (font-size 0); every
-   .bsU rule below is limited to the expanded nav so those dots stay untouched */
+   .bsU rule above is limited to the expanded nav. The dots themselves go
+   neutral: red is kept for the one current place, not every folder */
+html.ht-skin-gmail .aeN.bhZ .bsU { background: var(--n-fg-2) !important; box-shadow: 0 0 0 2px var(--n-bg) !important; }
+/* importance markers in the text colour, not blue */
+html.ht-skin-gmail :is(.pH, .pH-A7) { filter: grayscale(1); opacity: .75; }
+/* collapsed nav: the current folder already has Gmail's filled icon; no extra dot */
+html.ht-skin-gmail .aeN.bhZ .TO.nZ::after { display: none; }
 
 /* compose: a hairline pill with mono caps */
 html.ht-skin-gmail .T-I.T-I-KE {
@@ -131,6 +150,28 @@ html.ht-skin-gmail .J-M { background: var(--n-surface) !important; }
 html.ht-skin-gmail .T-ays {
   background: var(--n-fg) !important; color: var(--n-on-fg) !important;
   font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px !important;
+}
+
+/* ---------- flip: the skin's theme is the opposite of Gmail's own ---------- */
+/* text: Gmail sets its own colours on most of these */
+html.ht-skin-gmail.ht-flip :is(body, .nH, .aeN, header, .G-atb, .Dj, .Dj span, .J-M, .J-N, .J-N-Jz, .aT5-aOt-I, .Kj-JD, .Kj-JD-K7, .Kj-JD-Jz, .aKh, .ha, .hP, .gE, .iv, .gs, .amn, .ams, .bAq, .aXjCH, .afn, .ar, .at, .av, .bsU, .nU, .n0, .CJ, .aio, .TN, .qr, .zA, .bq4, .aJu, .aJw, .aDP, .bBe) { color: var(--n-fg) !important; }
+html.ht-skin-gmail.ht-flip :is(.Dj, .Dj span, .g3, .go, .aKw, .aKz, .J-Ph, .Wr, .Wr .Wn, .Wr .qh) { color: var(--n-fg-2) !important; }
+/* surfaces Gmail paints white (or black) on its own */
+html.ht-skin-gmail.ht-flip div.nH:not(.bkK, .Hd, .AD),
+html.ht-skin-gmail.ht-flip :is(.nH.if, .aeF, .Bs, .Bu, .ar4, .iY, .AO, .Tm, .aDj, .Kj-JD, .aT5-aOt-I-JX-Jw, .aDP, .bAw, .G-atb, .aqK, .aeH, .aJv) { background-color: transparent !important; }
+html.ht-skin-gmail.ht-flip :is(.J-M, .Kj-JD, .aT5-aOt-I-JX-Jw, .nH.Hd .AD, .aSt, .agP, .aoD, .Am.Al.editable) { background-color: var(--n-surface) !important; color: var(--n-fg) !important; }
+/* search suggestions live in their own table outside the form */
+html.ht-skin-gmail.ht-flip :is([class^="gssb_"], [class*=" gssb_"], [class^="gstl_"], .aRp, .aSP, .aq3, .HW, .HY) { background-color: transparent !important; }
+/* Gmail's icons are grey images: flip them (hue-rotate keeps yellow stars yellow) */
+html.ht-skin-gmail.ht-flip :is(.pH, .pH-A7) { filter: invert(1) grayscale(1) !important; }
+html.ht-skin-gmail.ht-flip .T-I.T-I-KE::before { filter: invert(1) hue-rotate(180deg); }
+html.ht-skin-gmail.ht-flip :is(.oZ-jc, li.bqX, .qj, .asor, .gsaq_b, .T-I-J3, .G-asx, .J-JN-M-I-JG, img.qi, .aiz, .pM, .l2, .asa, .brf, .yE, .T-Jo, .aoH, .Ha, .aaA, .bjy, header svg) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+/* emails were written for a white page: read them on a paper sheet */
+html.ht-skin-gmail.ht-flip.ht-dark .ii.gt {
+  background: #f7f7f4 !important; color: #111 !important;
+  border-radius: 14px !important; padding: 16px 18px !important;
 }
 
 /* ---------- dark (Gmail's dark theme underneath) ---------- */

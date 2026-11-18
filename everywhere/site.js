@@ -17,7 +17,10 @@
   // Each skin: which hosts, and how that site says it's in dark mode.
   // Where a site has no flag of its own, follow the system setting.
   const SKINS = [
-    { id: 'gmail', hosts: (h) => h === 'mail.google.com', probe: '.wl, body' }, // follow Gmail's own theme (its icons are images)
+    // Gmail keeps its theme on its servers. The skin reads Gmail's own theme,
+    // then follows Home Tab's light/dark (paint: true); when the two differ it
+    // sets html.ht-flip and gmail.css paints the text and flips the icons.
+    { id: 'gmail', hosts: (h) => h === 'mail.google.com', probe: '.wl, body', paint: true },
     {
       id: 'linkedin', hosts: (h) => h === 'www.linkedin.com' || h === 'linkedin.com',
       // LinkedIn runs two front ends. The older pages (profile, network, jobs,
@@ -246,8 +249,13 @@
       else try { skin.force(want); } catch (e) {}
     }
     let dark = false;
+    let flip = false;
     try { dark = on && (skin.probe ? probeDark() : !!skin.dark()); } catch (e) {}
-    classes.set({ 'ht-skin': on, [`ht-skin-${skin.id}`]: on, 'ht-dark': dark });
+    if (on && skin.paint) {
+      const want = HT.wantDark(state);
+      if (want !== null && want !== dark) { flip = true; dark = want; }
+    }
+    classes.set({ 'ht-skin': on, [`ht-skin-${skin.id}`]: on, 'ht-dark': dark, 'ht-flip': flip });
     if (on) HT.loadFonts();
     if (remap) remap(on ? (dark ? maps.dark : maps.light) : null, { key: dark ? 'dark' : 'light', force: force === true });
     for (const r of remaps) r.run(on ? (dark ? r.dark : r.light) : null, { key: dark ? 'dark' : 'light', force: force === true });
