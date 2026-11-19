@@ -460,8 +460,34 @@ ytd-watch-flexy:not([theater]) #ht-ambient { top: calc(-16% - 64px); height: cal
    soft shade for the icons. YouTube fades #background in once you scroll; that
    layer turns to frosted glass, so the colour still carries up into it. */
 html.ht-yt-glow[dark] #masthead-container::before {
-  content: ''; position: absolute; inset: 0 0 -24px; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, .34), rgba(0, 0, 0, 0));
+  content: ''; position: absolute; inset: 0 0 -32px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .55), rgba(0, 0, 0, .18) 70%, rgba(0, 0, 0, 0));
+}
+/* over the glow, the bar's controls get their own frosted backing so they
+   stay crisp on any colour (otherwise the hairlines and grey text wash out) */
+html.ht-yt-glow[dark] .ytSearchboxComponentInputBox {
+  background: rgba(0, 0, 0, .38) !important;
+  border-color: rgba(255, 255, 255, .18) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html.ht-yt-glow[dark] .ytSearchboxComponentSearchButton {
+  background: rgba(255, 255, 255, .1) !important;
+  border-color: rgba(255, 255, 255, .18) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html.ht-yt-glow[dark] .ytSearchboxComponentInput::placeholder { color: rgba(255, 255, 255, .6) !important; }
+html.ht-yt-glow[dark] .ytSearchboxComponentInputBox:focus-within { border-color: var(--n-red) !important; }
+html.ht-yt-glow[dark] ytd-masthead :is(#voice-search-button button, #buttons yt-button-shape button, #buttons ytd-topbar-menu-button-renderer button) {
+  background: rgba(0, 0, 0, .34) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html.ht-yt-glow[dark] ytd-masthead :is(#voice-search-button, #buttons) :is(button, yt-icon, .yt-spec-button-shape-next__button-text-content) { color: #fff !important; fill: #fff !important; }
+html.ht-yt-glow:not([dark]) .ytSearchboxComponentInputBox,
+html.ht-yt-glow:not([dark]) .ytSearchboxComponentSearchButton {
+  background: rgba(255, 255, 255, .6) !important;
+  border-color: rgba(0, 0, 0, .12) !important;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 html.ht-yt-glow ytd-masthead { position: relative; }
 html.ht-yt-glow ytd-masthead,
