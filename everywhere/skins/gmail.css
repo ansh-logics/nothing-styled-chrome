@@ -149,9 +149,17 @@ html.ht-skin-gmail .ams.bkH, html.ht-skin-gmail .ams.bkI, html.ht-skin-gmail .am
 html.ht-skin-gmail .a3s a, html.ht-skin-gmail .gs a:not([role]) { color: var(--n-link) !important; }
 
 /* ---------- compose window ---------- */
-html.ht-skin-gmail .nH.Hd .AD, html.ht-skin-gmail .aSt { border-radius: 18px 18px 0 0 !important; }
-html.ht-skin-gmail .nH.Hd .AD { background: var(--n-surface) !important; border: 1px solid var(--n-line) !important; }
+/* the window is .nH.Hd itself (older Gmail had an inner .AD) */
+html.ht-skin-gmail :is(.nH.Hd, .nH.Hd .AD, .aSt) { border-radius: 18px 18px 0 0 !important; }
+html.ht-skin-gmail .nH.Hd {
+  background: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .55) !important;
+}
 html.ht-skin-gmail .nH.Hd .aYF { font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .1em; font-size: 12px !important; }
+/* the send-options half of the Send button: a darker red, not Google blue */
+html.ht-skin-gmail .nH.Hd .T-I.hG { background: #a3141b !important; color: #fff !important; border-radius: 0 999px 999px 0 !important; }
 html.ht-skin-gmail .nH.Hd .T-I.aoO {
   background: var(--n-red) !important; color: #fff !important; border-radius: 999px !important;
   font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .1em;
@@ -181,6 +189,17 @@ html.ht-skin-gmail.ht-flip .T-I.T-I-KE::before { filter: invert(1) hue-rotate(18
 html.ht-skin-gmail.ht-flip :is(.oZ-jc, li.bqX, .qj, .asor, .gsaq_b, .T-I-J3, .G-asx, .J-JN-M-I-JG, img.qi, .aiz, .pM, .l2, .asa, .brf, .yE, .T-Jo, .aoH, .Ha, .aaA, .bjy, header svg) {
   filter: invert(1) hue-rotate(180deg) !important;
 }
+/* compose: one surface; header strip, To/Subject rows and body share it,
+   rows split by hairlines (Gmail paints several of these white or light blue) */
+html.ht-skin-gmail.ht-flip .nH.Hd :is(.aaZ, .aGb, .qz, td.Ap, .aoD, .agP, .Am.Al.editable, .aDh, .aDj, .aDg, .GQ, .bAs, .aDl, .iN, .aoI, .fX, .aZ, .wO, .oL, .aB) {
+  background-color: transparent !important; color: var(--n-fg) !important;
+}
+html.ht-skin-gmail.ht-flip .nH.Hd :is(.aoD, .aGb) { border-bottom: 1px solid var(--n-line) !important; }
+html.ht-skin-gmail.ht-flip .nH.Hd :is(.l.m, .aYF) { background-color: var(--n-surface-2) !important; color: var(--n-fg) !important; }
+html.ht-skin-gmail.ht-flip .nH.Hd :is(.agP, .aoT)::placeholder { color: var(--n-fg-3) !important; }
+html.ht-skin-gmail.ht-flip .nH.Hd :is(.oj, .aB, .gO, .vO) { color: var(--n-fg-2) !important; }
+/* the Gmail wordmark is a grey image: flip its brightness, keep the M's colours */
+html.ht-skin-gmail.ht-flip header a[aria-label="Gmail"] img { filter: invert(1) hue-rotate(180deg) saturate(1.4); }
 /* emails were written for a white page: read them on a paper sheet */
 html.ht-skin-gmail.ht-flip.ht-dark .ii.gt {
   background: #f7f7f4 !important; color: #111 !important;
