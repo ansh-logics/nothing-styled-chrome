@@ -53,6 +53,8 @@ An opt-in feature of Home Tab that gives regular websites a light Nothing touch:
 
   It is plain CSS on top of YouTube's own colour and font variables, so it adds no work while you scroll. YouTube changes its page often, so if an update moves things around, a piece of the skin may stop applying until the styles are updated. A small background worker re-registers the styles whenever the extension is reloaded or updated, or the browser starts, and restyles tabs that are already open, so you shouldn't need to reload them.
 
+**The toolbar popup** leads with the site you're on: whether it has the light touch, a full Nothing skin or is off, the switches that only matter there (YouTube's look and glow, LinkedIn's skin and immersive layout, or the skin for Gmail, X and the rest), and one tap to turn it off or back on for that site. Below that, **Appearance** (Auto / Light / Dark) sets Home Tab and every site that follows it, and **All websites** holds the global options, a shortcut to Settings and "Turn off everywhere".
+
 Turn it on in **Settings → Nothing everywhere** or from the toolbar button. Your browser will then ask to let Home Tab "read and change data on all websites". That permission is optional and requested only at this point. The feature only adds styles and toggles classes on the page; it never reads page content. Turning it off unregisters the styles. Browser pages (`chrome://`, the Web Store, the built-in PDF viewer) can't be styled by any extension.
 
 ### 3. Nothing site skins

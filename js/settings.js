@@ -51,6 +51,11 @@ export function initSettings() {
   lightDismiss(dlg);
   $('[data-close]', dlg).addEventListener('click', () => dlg.close());
   $('#btn-settings').addEventListener('click', () => openSettings());
+  // deep link from the toolbar popup ("All settings")
+  if (location.hash === '#settings-everywhere') {
+    history.replaceState(null, '', location.pathname);
+    setTimeout(() => openSettings('everywhere'), 150);
+  }
 
   bindRadios('theme', 'theme');
   bindRadios('mode', 'mode');

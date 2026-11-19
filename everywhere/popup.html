@@ -18,49 +18,57 @@
 
   <!-- shown while the feature is off -->
   <section class="off" id="off" hidden>
-    <p>Give the websites you visit a Nothing touch: red selection and focus rings, slim mono scrollbars, full Nothing skins on 9 favourite sites.</p>
+    <p>Give the websites you visit a Nothing touch: red selection and focus rings, slim mono scrollbars, full Nothing skins on your favourite sites.</p>
     <button type="button" class="cta" id="turn-on">Turn on for websites</button>
     <p class="fine">Your browser will ask to let Home Tab change websites. It only adds styles and never reads what's on a page.</p>
   </section>
 
   <!-- shown while the feature is on -->
-  <section class="on" id="on" hidden>
-    <div class="site">
-      <div class="site-l">
-        <span class="label">This site</span>
-        <span class="host" id="host">—</span>
-        <span class="chip" id="site-chip"><i aria-hidden="true"></i><span id="site-chip-text">Light touch</span></span>
+  <div id="on" hidden>
+    <!-- this site: what's happening here, and the switches that matter here -->
+    <section class="site-card">
+      <div class="site">
+        <div class="site-l">
+          <span class="label">This site</span>
+          <span class="host" id="host">—</span>
+          <span class="chip" id="site-chip"><i aria-hidden="true"></i><span id="site-chip-text">Light touch</span></span>
+        </div>
       </div>
-      <input type="checkbox" class="switch" id="site" aria-label="Use Nothing styles on this site">
-    </div>
-    <p class="fine" id="site-note" hidden>Browser pages like this one can't be styled by any extension.</p>
+      <p class="fine" id="site-note" hidden>Browser pages like this one can't be styled by any extension.</p>
 
-    <div class="group" id="skin-group" hidden>
-      <label class="row" id="skin-row"><span id="skin-label">Nothing skin</span><input type="checkbox" class="switch" id="skin"></label>
-    </div>
+      <!-- switches for this site only (filled by popup.js) -->
+      <div class="group" id="here" hidden></div>
 
-    <div class="group">
-      <span class="sub">Websites</span>
-      <label class="row"><span>Monospace headings</span><input type="checkbox" class="switch" data-k="nMono"></label>
-      <label class="row"><span>B&amp;W images &amp; video</span><input type="checkbox" class="switch" data-k="nMedia"></label>
-      <label class="row"><span>Whole page B&amp;W</span><input type="checkbox" class="switch" data-k="nBW"></label>
-    </div>
+      <button type="button" class="pause" id="pause" hidden>
+        <span class="pause-dot" aria-hidden="true"></span><span id="pause-text">Turn off on this site</span>
+      </button>
+    </section>
 
-    <div class="group">
-      <span class="sub">YouTube</span>
-      <label class="row"><span>Nothing look</span><input type="checkbox" class="switch" data-k="ytSkin" data-default="on"></label>
-      <label class="row"><span>Ambience glow</span><input type="checkbox" class="switch" data-k="ytAmbient" data-default="on"></label>
-    </div>
+    <!-- appearance: drives Home Tab and every site that can follow it -->
+    <section class="appearance">
+      <span class="label">Appearance</span>
+      <div class="seg" role="radiogroup" aria-label="Appearance">
+        <button type="button" role="radio" data-mode="system">Auto</button>
+        <button type="button" role="radio" data-mode="light">Light</button>
+        <button type="button" role="radio" data-mode="dark">Dark</button>
+      </div>
+    </section>
 
-    <div class="group">
-      <span class="sub">LinkedIn</span>
-      <label class="row"><span>Immersive layout</span><input type="checkbox" class="switch" data-k="liImmersive" data-default="on"></label>
-    </div>
-
-    <footer class="foot">
-      <button type="button" class="link" id="turn-off">Turn off everywhere</button>
-    </footer>
-  </section>
+    <!-- everything else, out of the way until needed -->
+    <details class="more">
+      <summary><span>All websites</span><i aria-hidden="true"></i></summary>
+      <div class="group">
+        <label class="row"><span>Websites match light/dark</span><input type="checkbox" class="switch" data-k="sitesMatch" data-default="on"></label>
+        <label class="row"><span>Monospace headings</span><input type="checkbox" class="switch" data-k="nMono"></label>
+        <label class="row"><span>B&amp;W images &amp; video</span><input type="checkbox" class="switch" data-k="nMedia"></label>
+        <label class="row"><span>Whole page B&amp;W</span><input type="checkbox" class="switch" data-k="nBW"></label>
+      </div>
+      <div class="foot">
+        <button type="button" class="link" id="open-settings">Settings</button>
+        <button type="button" class="link danger" id="turn-off">Turn off everywhere</button>
+      </div>
+    </details>
+  </div>
 
   <p class="err" id="err" role="status" aria-live="polite"></p>
 </body>

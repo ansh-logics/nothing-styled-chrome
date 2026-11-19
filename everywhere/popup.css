@@ -95,3 +95,70 @@ section { background: var(--card); border: 1px solid var(--line); border-radius:
 .group + .group, .site + .group { border-top: 1px solid var(--line); margin-top: 8px; }
 .group .sub { border-top: 0; margin: 6px 0 2px; padding-top: 4px; }
 @media (prefers-reduced-motion: reduce) { .strip i, .chip.lit i { animation: none; } }
+
+/* ---------- site-aware popup ---------- */
+/* the popup follows the chosen appearance (Auto = the system's) */
+:root[data-theme="light"] { --bg: #efefec; --fg: #0b0b0b; --fg-2: #6b6b68; --fg-3: #a3a39f; --line: #d8d8d4; --card: #f9f9f7; --knob: #fff; --off: #cfcfcb; }
+:root[data-theme="dark"] { --bg: #000; --fg: #f4f4f4; --fg-2: #9b9b9b; --fg-3: #5c5c5c; --line: #222; --card: #0b0b0b; --knob: #f4f4f4; --off: #2a2a2a; }
+body { color-scheme: light dark; transition: background-color .25s ease, color .25s ease; }
+
+#on { display: flex; flex-direction: column; gap: 8px; }
+#on[hidden] { display: none !important; }
+
+/* this site */
+.site-card { padding: 14px 14px 10px; }
+.site { align-items: flex-start; padding-bottom: 10px; }
+.site-l { width: 100%; }
+.chip { white-space: nowrap; }
+#here { padding-top: 2px; }
+.row.tall { min-height: 48px; padding: 6px 0; }
+.row.tall + .row.tall { border-top: 1px solid var(--line); }
+.row-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.row-t small { font-size: 11.5px; color: var(--fg-2); line-height: 1.3; }
+
+/* one tap: off here / back on here */
+.pause {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 36px; margin-top: 8px;
+  border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer;
+  font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2);
+  transition: border-color .2s, color .2s, background-color .2s, transform .2s cubic-bezier(.3,1.3,.5,1);
+}
+.pause:hover { border-color: var(--fg-2); color: var(--fg); }
+.pause:active { transform: scale(.97); }
+.pause-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fg-3); }
+.pause.resume { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pause.resume .pause-dot { background: var(--accent); }
+
+/* appearance */
+.appearance { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 14px; }
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line); }
+.seg button {
+  height: 26px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-2);
+  transition: background-color .2s, color .2s;
+}
+.seg button:hover { color: var(--fg); }
+.seg button[aria-checked="true"] { background: var(--fg); color: var(--bg); }
+
+/* all websites (collapsed by default) */
+.more { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 0 14px; }
+.more summary {
+  display: flex; align-items: center; justify-content: space-between; height: 44px; cursor: pointer; list-style: none;
+  font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2);
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary:hover { color: var(--fg); }
+.more summary i { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .25s cubic-bezier(.2,.7,.1,1); }
+.more[open] summary i { transform: rotate(-135deg) translateY(-1px); }
+.more .group { padding-top: 0; border-top: 1px solid var(--line); }
+.more .foot { justify-content: space-between; gap: 8px; margin-top: 4px; padding: 8px 0 10px; }
+.more .foot .link { white-space: nowrap; padding: 4px 0; }
+.link.danger:hover { color: var(--accent); }
+.link:not(.danger):hover { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .pause, .more summary i, body { transition: none; } }
+
+/* a vertical scrollbar (when "All websites" is open) must never cause a sideways one */
+html { overflow-x: hidden; }
+/* the dot-matrix site name: heaviest dots so it stays legible on paper too */
+.host { font-weight: 900 !important; }
