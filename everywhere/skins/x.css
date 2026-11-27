@@ -9,7 +9,7 @@
 /* ---------- type (icons are SVG; the font swap is safe) ---------- */
 html.ht-skin-x body,
 html.ht-skin-x body *:not(code, pre) { font-family: var(--n-sans) !important; }
-html.ht-skin-x :is(article time, [data-testid="User-Name"] a[tabindex="-1"] span, [role="tab"] span, [data-testid="trend"] > div > div:first-child span) {
+html.ht-skin-x :is(article time, [data-testid="User-Name"] a[tabindex="-1"] span, [role="tab"] span, [data-testid="trend"] > div > div:first-child:not(:only-child) span) {
   font-family: var(--n-mono) !important;
   font-size: 12px !important;
   letter-spacing: .04em !important;
@@ -77,7 +77,20 @@ html.ht-skin-x [role="tab"][aria-selected="true"] > div > div > div { background
 /* ---------- right column ---------- */
 html.ht-skin-x form[role="search"] div:has(> input),
 html.ht-skin-x [data-testid="SearchBox_Search_Input"] { background-color: transparent !important; }
-html.ht-skin-x form[role="search"] > div > div { border: 1px solid var(--n-line) !important; border-radius: 999px !important; background-color: transparent !important; }
+/* the form holds the input pill (first child) and the results dropdown
+   (second); only the pill is fully round */
+html.ht-skin-x form[role="search"] > div:first-child > div { border: 1px solid var(--n-line) !important; border-radius: 999px !important; background-color: transparent !important; }
+html.ht-skin-x form[role="search"]:focus-within > div:first-child > div { border-color: var(--n-line-2) !important; }
+html.ht-skin-x form[role="search"] > div:nth-child(2) > div {
+  background-color: var(--n-surface) !important;
+  border: 1px solid var(--n-line) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .6) !important;
+  overflow: hidden;
+}
+/* the per-item remove buttons in the dropdown stay quiet; red is for "Clear all" */
+html.ht-skin-x form[role="search"] [role="listbox"] [role="button"] svg { color: var(--n-fg-3) !important; }
+html.ht-skin-x form[role="search"] [role="listbox"] [role="button"]:hover svg { color: var(--n-fg) !important; }
 html.ht-skin-x form[role="search"] input::placeholder { font-family: var(--n-mono) !important; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; }
 html.ht-skin-x [data-testid="sidebarColumn"] :is(section, aside) {
   background-color: var(--n-surface) !important;
