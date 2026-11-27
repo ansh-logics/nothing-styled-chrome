@@ -200,6 +200,18 @@ html.ht-skin-gmail.ht-flip .nH.Hd :is(.agP, .aoT)::placeholder { color: var(--n-
 html.ht-skin-gmail.ht-flip .nH.Hd :is(.oj, .aB, .gO, .vO) { color: var(--n-fg-2) !important; }
 /* the Gmail wordmark is a grey image: flip its brightness, keep the M's colours */
 html.ht-skin-gmail.ht-flip header a[aria-label="Gmail"] img { filter: invert(1) hue-rotate(180deg) saturate(1.4); }
+/* reading pane: label chips, the "to me" line, the quick reply box and its
+   inline editor, suggested replies, and Gmail's newer vector icons */
+html.ht-skin-gmail.ht-flip .hN { background: var(--n-surface-2) !important; color: var(--n-fg) !important; }
+html.ht-skin-gmail.ht-flip :is(.hb, .g2, .iA.g6, .iA.g6 span, .tcJTwd, .gK, .ajB) { color: var(--n-fg-2) !important; }
+html.ht-skin-gmail.ht-flip :is(.amn, .nr, .ip, .adB, .aoP, .M9, .HM, .GP) { background-color: transparent !important; color: var(--n-fg) !important; }
+html.ht-skin-gmail.ht-flip .nr.wR { border: 1px solid var(--n-line) !important; border-radius: 18px !important; }
+html.ht-skin-gmail.ht-flip .jWOS7-JX-I { color: var(--n-fg) !important; box-shadow: inset 0 0 0 1px var(--n-line-2) !important; border-radius: 999px !important; }
+html.ht-skin-gmail.ht-flip .jWOS7-JX-I * { color: inherit !important; }
+html.ht-skin-gmail.ht-flip .bkK :is(.bzc-ank, .notranslate, .pYTkkf-JX-ank-Rtc0Jf, .udN2Pc, .jWOS7-JX-I) :is(svg, svg path) { fill: var(--n-fg-2) !important; }
+html.ht-skin-gmail.ht-flip :is(img.ajz, img.f.gW, .T-KT) { filter: invert(1) hue-rotate(180deg) !important; }
+/* Gmail focuses the subject when a thread opens; no focus ring for that */
+html.ht-skin-gmail h2.hP:focus-visible { outline: none !important; }
 /* emails were written for a white page: read them on a paper sheet */
 html.ht-skin-gmail.ht-flip.ht-dark .ii.gt {
   background: #f7f7f4 !important; color: #111 !important;
