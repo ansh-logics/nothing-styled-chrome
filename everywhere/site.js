@@ -87,6 +87,19 @@
     },
     {
       id: 'x', hosts: (h) => /(^|\.)(x|twitter)\.com$/.test(h),
+      // X's new Chat renders inside open shadow roots that page CSS can't reach.
+      // Its design tokens live on :host there, so add a small sheet that swaps
+      // them (font, X blue -> Nothing red, monochrome badges). Looked up by
+      // data-testid, a few times after load and navigation; no observers.
+      tag: () => {
+        const dark = root.classList.contains('ht-dark');
+        xChatSheet.replaceSync(xChatCss(dark));
+        for (const host of document.querySelectorAll('[data-testid^="xchatEmbed"], body > div')) {
+          const sr = host.shadowRoot;
+          if (sr && !sr.adoptedStyleSheets.includes(xChatSheet)) sr.adoptedStyleSheets = [...sr.adoptedStyleSheets, xChatSheet];
+        }
+      },
+      untag: () => xChatSheet.replaceSync(''),
       dark: () => {
         const cs = (root.style.colorScheme || '').trim();
         if (cs) return cs.includes('dark');
@@ -187,6 +200,23 @@
     }
   }
 
+  const xChatSheet = new CSSStyleSheet();
+  // tokens are redefined below :host (theme wrappers), so set them on every
+  // element in the shadow tree; the font class names TwitterChirp directly
+  const xChatCss = (dark) => `.font-chirp, .font-chirp * { font-family: "HT Grotesk", "Space Grotesk", system-ui, -apple-system, sans-serif !important; }
+  :host, * {
+    --x-font-sans: "HT Grotesk", "Space Grotesk", system-ui, -apple-system, sans-serif !important;
+    --font-mono: "HT Mono", "Space Mono", ui-monospace, monospace !important;
+    --default-mono-font-family: "HT Mono", "Space Mono", ui-monospace, monospace !important;
+    --x-fg-brand: #d71921 !important; --x-blue-500: #d71921 !important;
+    --x-btn-brand: #d71921 !important; --x-btn-brand-hover: #e8333a !important; --x-btn-brand-pressed: #a3141b !important;
+    --x-brand-subtle: color-mix(in srgb, #d71921 14%, ${dark ? '#000' : '#fff'}) !important;
+    --x-brand-wash: color-mix(in srgb, #d71921 58%, transparent) !important;
+    --chat-accent: 357 79% 47% !important; --color-brand: 357 79% 47% !important; --color-blue-500: 357 79% 47% !important;
+    --ring: 357 79% 47% !important; --chart-1: 357 79% 47% !important; --accent: 357 70% 40% !important;
+    --color-badge: ${dark ? '0 0% 96%' : '0 0% 4%'} !important;
+  }`;
+
   function luminance(rgb) {
     const m = rgb.match(/\d+(\.\d+)?/g);
     if (!m) return 1;
@@ -238,6 +268,7 @@
 
   function apply(force = false) {
     const on = HT.siteEnabled(state, skin.id);
+    if (!on && skin.untag) { try { skin.untag(); } catch (e) {} }
     if (skin.force && !forceOff) {
       const want = on ? HT.wantDark(state) : null;
       // if the site keeps switching itself back, stop after a few rounds
